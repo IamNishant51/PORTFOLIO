@@ -284,14 +284,8 @@ export function Act01Arrival() {
         ref={contentRef}
         className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex-1 flex flex-col justify-end"
       >
-        {/* Top Architectural Masthead Strip */}
-        <div className="pt-4 sm:pt-8 flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 pb-3 meta-label text-ink-soft">
-          <span>PORTFOLIO 2027 · {profile.location.toUpperCase()} · {profile.kanji}</span>
-          <span className="hidden sm:inline text-muted">{profile.rolePrimary.toUpperCase()}</span>
-        </div>
-
         {/* Main Content Grid: H1 baseline lands at ~65% */}
-        <div className="pt-8 md:pt-20 lg:pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="pt-10 md:pt-32 lg:pt-36 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Main Title & Subtitle */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <h1 className="display-mega text-ink font-normal leading-[0.92]">
