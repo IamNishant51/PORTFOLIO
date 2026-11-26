@@ -31,17 +31,21 @@ export default function AboutPage() {
 
       {/* Footer Colophon Strip */}
       <footer className="w-full border-t border-hairline py-8 bg-paper">
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 meta-label text-[0.6875rem] text-muted">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 meta-label text-[0.6875rem] text-muted">
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="text-ink hover:text-terracotta transition-colors flex items-center gap-1"
+              className="text-ink hover:text-terracotta transition-colors flex items-center gap-1 py-2 min-h-[44px]"
             >
-              <span>←</span>
+              <span aria-hidden="true">←</span>
               <span>INDEX / PORTFOLIO</span>
             </Link>
             <span aria-hidden="true">·</span>
-            <Link href="/colophon" className="hover:text-ink transition-colors">
+            <Link href="/projects" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
+              PROJECTS
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/colophon" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
               COLOPHON
             </Link>
           </div>

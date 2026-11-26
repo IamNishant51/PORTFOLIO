@@ -17,28 +17,46 @@ export function Act04Sea() {
     }
 
     const ctx = gsap.context(() => {
-      // Staggered card entrance on scroll
-      if (cardsRef.current) {
-        const items = cardsRef.current.children;
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 48, scale: 0.96 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            stagger: 0.1,
-            duration: 0.8,
-            ease: "expo.out",
-            clearProps: "transform",
+      if (!cardsRef.current) return;
+      const items = Array.from(cardsRef.current.children) as HTMLElement[];
+
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 36, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.08,
+          duration: 0.75,
+          ease: "expo.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: "top 84%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      // Gentle Apple-like multi-lane scroll float on desktop
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        items.forEach((item, idx) => {
+          const laneShift = idx % 3 === 1 ? -24 : idx % 3 === 2 ? 20 : 0;
+          if (laneShift === 0) return;
+          gsap.to(item, {
+            y: laneShift,
+            ease: "none",
             scrollTrigger: {
-              trigger: cardsRef.current,
-              start: "top 82%",
-              toggleActions: "play none none reverse",
+              trigger: containerRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
             },
-          }
-        );
-      }
+          });
+        });
+      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -48,29 +66,39 @@ export function Act04Sea() {
     <section
       id="sea"
       ref={containerRef}
-      className="relative min-h-[100svh] w-full py-32 md:py-40 lg:py-48 bg-paper overflow-hidden flex flex-col justify-center"
+      className="relative min-h-[100svh] w-full py-24 sm:py-32 md:py-40 bg-paper-soft border-t border-hairline/70 overflow-hidden flex flex-col justify-center"
       aria-label="Act 04: The Sea"
     >
-      <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex flex-col gap-16 md:gap-20">
-        <ActHeader
-          headlineRegular="Smaller "
-          headlineItalic="boats."
-          headlineSuffix=""
-          sub="Side projects, tools and experiments that didn't need to become companies."
-        />
+      <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex flex-col gap-12 md:gap-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-hairline pb-8">
+          <ActHeader
+            headlineRegular="Smaller "
+            headlineItalic="boats."
+            headlineSuffix=""
+            sub="Side projects, tools and experiments that didn't need to become companies."
+          />
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors py-2 shrink-0 min-h-[44px]"
+          >
+            <span>VIEW ALL {experiments.length} EXPERIMENTS</span>
+            <span className="font-serif text-sm" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </div>
 
-        {/* 6 Experiments Cards: Staggered asymmetric layout.
-            The full catalogue (28) lives on /projects — the homepage shows
-            the first six and links to the rest. */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 pt-6">
+        {/* 6 Experiments in editorial frames (focus-dims siblings on hover) */}
+        <div
+          ref={cardsRef}
+          className="group/grid grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pt-2"
+        >
           {experiments.slice(0, 6).map((item, idx) => (
             <article
               key={item.title}
-              className={`group relative overflow-hidden flex flex-col justify-between p-6 sm:p-7 md:p-8 lg:p-9 rounded-xs border border-hairline bg-paper-soft shadow-[0_4px_24px_rgba(10,11,10,0.04)] transition-[transform,border-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:border-hairline-strong hover:-translate-y-1 ${
-                idx === 1 ? "md:translate-y-6" : idx === 2 ? "md:translate-y-12" : ""
-              }`}
+              className="group relative flex flex-col justify-between pt-5 border-t border-hairline hover:border-ink transition-[opacity,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] md:group-hover/grid:[&:not(:hover)]:opacity-60"
             >
-              <div className="relative z-10 flex flex-col gap-4">
+              <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
                   <span className="meta-label text-terracotta text-xs font-semibold">
                     ( {String(idx + 1).padStart(2, "0")} )
@@ -80,36 +108,41 @@ export function Act04Sea() {
                   </span>
                 </div>
 
-                <h3 className="display-md text-ink font-normal">{item.title}</h3>
-
                 {item.image && (
-                  <div className="relative w-full aspect-[2/3] sm:aspect-[3/4] my-3 overflow-hidden">
-                    <SkeletonImage
-                      src={item.image}
-                      alt={`${item.title} preview`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                      className="object-contain"
-                    />
+                  <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] p-3 bg-paper-edge/65 border border-hairline rounded-xs overflow-hidden">
+                    <div className="relative w-full h-full overflow-hidden">
+                      <SkeletonImage
+                        src={item.image}
+                        alt={`${item.title} preview`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                        className="object-contain transition-transform duration-[var(--dur-slow)] ease-[var(--ease-smooth)] group-hover:scale-[1.03]"
+                      />
+                    </div>
                   </div>
                 )}
 
-                <p className="body-editorial text-body text-[0.9375rem] leading-relaxed">
+                <h3 className="display-md text-ink font-normal group-hover:text-terracotta transition-colors duration-[var(--dur-fast)]">
+                  {item.title}
+                </h3>
+
+                <p className="body-sm text-body leading-relaxed">
                   {item.line}
                 </p>
               </div>
 
-              <div className="relative z-10 pt-6 md:pt-8 flex justify-end">
+              <div className="pt-5 mt-4 border-t border-hairline/60 flex justify-between items-center">
+                <span className="meta-label text-muted text-[0.625rem]">FIELD STUDY</span>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors group/link py-2.5 px-3 -my-2 -mx-3 min-h-[44px]"
+                  className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors group/link py-2 px-2 -my-1 -mr-2 min-h-[44px]"
                   aria-label={`Explore ${item.title}`}
                 >
                   <span>EXPLORE</span>
                   <span
-                    className="transition-transform duration-standard group-hover/link:translate-x-1"
+                    className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover/link:translate-x-1"
                     aria-hidden="true"
                   >
                     ↗
@@ -118,19 +151,6 @@ export function Act04Sea() {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Full catalogue link */}
-        <div className="flex justify-center pt-2">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors py-2 px-3 min-h-[44px]"
-          >
-            <span>VIEW ALL {experiments.length} FIELD EXPERIMENTS</span>
-            <span className="font-serif text-sm" aria-hidden="true">
-              →
-            </span>
-          </Link>
         </div>
       </div>
     </section>

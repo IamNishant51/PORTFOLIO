@@ -10,7 +10,7 @@ import { SmoothScrollProvider } from "@/lib/lenis";
 const instrumentSerif = Instrument_Serif({
   weight: "400",
   subsets: ["latin"],
-  style: ["normal"],
+  style: ["normal", "italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
@@ -30,7 +30,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = getSiteMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#F3F7EE",
+  themeColor: "#F7F3EB",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllWorks, projects } from "@/content/projects";
 import { experiments } from "@/content/experiments";
+import { profile } from "@/content/profile";
 import { ProjectsCatalogue } from "@/components/projects/ProjectsCatalogue";
 
 export const metadata: Metadata = {
@@ -26,73 +27,74 @@ export default function ProjectsPage() {
   const experimentWorks = allWorks.slice(projects.length);
 
   return (
-    <div className="min-h-screen bg-paper text-ink selection:bg-paper-edge selection:text-ink pt-28 sm:pt-36 pb-20 sm:pb-28">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 md:gap-16">
-        {/* Top Utility Strip */}
+    <div className="min-h-screen bg-paper text-ink pt-28 sm:pt-36 pb-20 sm:pb-28">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10 md:gap-14">
+        {/* Top Utility Bar */}
         <div className="flex items-center justify-between border-b border-hairline pb-4">
           <Link
             href="/"
-            className="meta-label text-ink hover:text-ink-soft transition-colors inline-flex items-center gap-2 py-2 pr-3 min-h-[44px]"
+            className="meta-label text-ink hover:text-terracotta transition-colors inline-flex items-center gap-2 py-2 pr-3 min-h-[44px]"
           >
             <span aria-hidden="true">←</span>
             <span>BACK TO PORTFOLIO</span>
           </Link>
-          <span className="font-serif text-xl sm:text-2xl text-muted tabular-nums">
-            {String(allWorks.length).padStart(2, "0")}
+          <span className="meta-label text-muted tabular-nums">
+            ARCHIVE · {String(allWorks.length).padStart(2, "0")} WORKS
           </span>
         </div>
 
-        {/* Summary Metrics Strip */}
-        <header className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pb-8 border-b border-hairline">
-          <div className="flex flex-col gap-1">
-            <span className="numeral text-ink">
-              {String(projects.length).padStart(2, "0")}
-            </span>
-            <span className="meta-label text-muted">FLAGSHIP SYSTEMS</span>
+        {/* Asymmetric Editorial Masthead */}
+        <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-4">
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <span className="meta-label text-terracotta">INDEX · SELECTED WORK</span>
+            <h1 className="display-mega text-ink font-normal leading-[0.92]">
+              Systems built,
+              <br />
+              <em className="font-serif">still maintained.</em>
+            </h1>
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="numeral text-ink">
-              {String(experiments.length).padStart(2, "0")}
-            </span>
-            <span className="meta-label text-muted">FIELD EXPERIMENTS</span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="numeral text-ink">10,340+</span>
-            <span className="meta-label text-muted">COMMUNITY DOWNLOADS</span>
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="numeral text-ink">100%</span>
-            <span className="meta-label text-muted">LOCAL-FIRST CAPABLE</span>
+
+          <div className="lg:col-span-4 flex flex-col gap-5 border-t border-hairline-strong pt-5">
+            <p className="body-sm text-body leading-relaxed">
+              {profile.subPositioning}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 meta-label text-ink-soft pt-1">
+              <span>{String(projects.length).padStart(2, "0")} FLAGSHIPS</span>
+              <span className="text-hairline-strong" aria-hidden="true">·</span>
+              <span>{String(experiments.length).padStart(2, "0")} FIELD NOTES</span>
+              <span className="text-hairline-strong" aria-hidden="true">·</span>
+              <span className="text-terracotta">10,340+ DOWNLOADS</span>
+            </div>
           </div>
         </header>
 
-        {/* Interactive Swiss Catalogue (Shadcn Card + React Bits Magnet + Filter/Index) */}
+        {/* Interactive Editorial Catalogue */}
         <ProjectsCatalogue
           flagships={flagshipWorks}
           experiments={experimentWorks}
         />
 
-        {/* Footer Strip */}
-        <footer className="w-full border-t border-hairline pt-8 mt-4">
+        {/* Editorial Footer Strip */}
+        <footer className="w-full border-t border-hairline pt-8 mt-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 meta-label text-muted">
             <div className="flex items-center gap-4">
               <Link
                 href="/"
-                className="text-ink hover:text-ink-soft transition-colors flex items-center gap-1 py-2 min-h-[44px]"
+                className="text-ink hover:text-terracotta transition-colors flex items-center gap-1 py-2 min-h-[44px]"
               >
                 <span aria-hidden="true">←</span>
                 <span>HOME / PORTFOLIO</span>
               </Link>
               <span aria-hidden="true">·</span>
-              <Link href="/about" className="hover:text-ink transition-colors py-2 min-h-[44px] flex items-center">
+              <Link href="/about" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
                 ABOUT
               </Link>
               <span aria-hidden="true">·</span>
-              <Link href="/colophon" className="hover:text-ink transition-colors py-2 min-h-[44px] flex items-center">
+              <Link href="/colophon" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
                 COLOPHON
               </Link>
             </div>
-            <span>© 2027 NISHANT UNAVANE · PUNE, IN</span>
+            <span>{profile.copyright} · PUNE, IN</span>
           </div>
         </footer>
       </div>

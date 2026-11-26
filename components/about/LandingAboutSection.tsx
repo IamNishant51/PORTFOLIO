@@ -102,8 +102,8 @@ const PLATE_THEMES = [
   // 5: Plate VI — New Arrivals (Unakkul Naane) -> Botanical Warm Gold
   { bg: "#E8B87A", edge: "#D49E58", soft: "#EFC896", isDark: false },
 ];
-const DEFAULT_PAPER = "#F3F7EE";
-const DEFAULT_EDGE = "#DCE5D4";
+const DEFAULT_PAPER = "#F7F3EB";
+const DEFAULT_EDGE = "#E5DDD0";
 
 export function LandingAboutSection() {
   const carouselRef = useRef<FlexCarouselRef>(null);
@@ -131,24 +131,24 @@ export function LandingAboutSection() {
       root.style.backgroundColor = theme.bg;
 
       if (theme.isDark) {
-        root.style.setProperty("--color-ink", "#F9FBF7");
-        root.style.setProperty("--color-ink-soft", "#E6EDE0");
-        root.style.setProperty("--color-body", "#DCE5D4");
-        root.style.setProperty("--color-muted", "#B6C2AB");
+        root.style.setProperty("--color-ink", "#FBF8F2");
+        root.style.setProperty("--color-ink-soft", "#EFE9DD");
+        root.style.setProperty("--color-body", "#E5DDD0");
+        root.style.setProperty("--color-muted", "#C7BCA9");
         root.style.setProperty("--color-hairline", "rgba(255, 255, 255, 0.2)");
         root.style.setProperty("--color-hairline-strong", "rgba(255, 255, 255, 0.35)");
       } else {
-        root.style.setProperty("--color-ink", "#0A0B0A");
-        root.style.setProperty("--color-ink-soft", "#1D201C");
-        root.style.setProperty("--color-body", "#333731");
-        root.style.setProperty("--color-muted", "#555A52");
-        root.style.setProperty("--color-hairline", "rgba(0, 0, 0, 0.15)");
-        root.style.setProperty("--color-hairline-strong", "rgba(0, 0, 0, 0.28)");
+        root.style.setProperty("--color-ink", "#1B1916");
+        root.style.setProperty("--color-ink-soft", "#38342E");
+        root.style.setProperty("--color-body", "#4C473F");
+        root.style.setProperty("--color-muted", "#6B6459");
+        root.style.setProperty("--color-hairline", "rgba(27, 25, 22, 0.14)");
+        root.style.setProperty("--color-hairline-strong", "rgba(27, 25, 22, 0.28)");
       }
     } else {
-      root.style.setProperty("--color-paper", DEFAULT_PAPER);
-      root.style.setProperty("--color-paper-soft", DEFAULT_PAPER);
-      root.style.setProperty("--color-paper-edge", DEFAULT_EDGE);
+      root.style.removeProperty("--color-paper");
+      root.style.removeProperty("--color-paper-soft");
+      root.style.removeProperty("--color-paper-edge");
       body.style.removeProperty("--color-paper");
       body.style.removeProperty("--color-paper-soft");
       body.style.removeProperty("--color-paper-edge");
@@ -163,9 +163,9 @@ export function LandingAboutSection() {
     }
 
     return () => {
-      root.style.setProperty("--color-paper", DEFAULT_PAPER);
-      root.style.setProperty("--color-paper-soft", DEFAULT_PAPER);
-      root.style.setProperty("--color-paper-edge", DEFAULT_EDGE);
+      root.style.removeProperty("--color-paper");
+      root.style.removeProperty("--color-paper-soft");
+      root.style.removeProperty("--color-paper-edge");
       body.style.removeProperty("--color-paper");
       body.style.removeProperty("--color-paper-soft");
       body.style.removeProperty("--color-paper-edge");

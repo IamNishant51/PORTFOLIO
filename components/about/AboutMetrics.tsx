@@ -14,29 +14,26 @@ export function AboutMetrics() {
   };
 
   return (
-    <section className="relative w-full py-20 sm:py-28 bg-paper">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col gap-16">
+    <section className="relative w-full py-20 sm:py-28 bg-paper-deep/80">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-16">
         {/* Section Header */}
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between meta-label text-[0.6875rem]">
-            <span className="text-terracotta tracking-[0.22em]">
-              INDEX · AUDIT & METRICS
-            </span>
-            <span className="text-muted font-mono">VERIFIED DATA</span>
-          </div>
-          <div className="w-full h-[1px] bg-hairline" />
+        <div className="flex items-center justify-between border-b border-hairline-strong pb-4 meta-label text-[0.6875rem]">
+          <span className="text-terracotta tracking-[0.22em]">
+            INDEX · AUDIT & METRICS
+          </span>
+          <span className="text-muted font-mono">VERIFIED DATA</span>
         </div>
 
-        {/* 4 Quantitative Stat Blocks */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4 Quantitative Columns (Hairline Top, Zero Box Clutter) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {aboutData.metrics.map((m, idx) => (
-            <Reveal key={m.label} delay={idx * 0.08}>
-              <div className="flex flex-col p-6 bg-paper-edge border border-hairline-strong rounded-xs gap-3 shadow-[0_2px_12px_rgba(26,24,21,0.03)] h-full justify-between">
+            <Reveal key={m.label} delay={idx * 0.07}>
+              <div className="flex flex-col pt-5 border-t border-hairline-strong gap-3 h-full justify-between">
                 <span className="meta-label text-muted text-[0.6875rem]">{m.label}</span>
-                <div className="font-serif text-5xl sm:text-6xl text-ink font-normal leading-none my-2">
+                <div className="font-serif text-5xl sm:text-6xl text-ink font-normal leading-none tabular-nums">
                   {m.value}
                 </div>
-                <p className="body-sm text-body text-[0.8125rem] leading-snug border-t border-hairline pt-3">
+                <p className="body-sm text-body text-[0.875rem] leading-snug">
                   {m.detail}
                 </p>
               </div>
@@ -44,14 +41,14 @@ export function AboutMetrics() {
           ))}
         </div>
 
-        {/* Contact & Correspondence Terminal */}
-        <Reveal delay={0.2}>
-          <div className="p-5 sm:p-12 bg-paper-edge border border-hairline-strong rounded-xs flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-[0_8px_32px_rgba(26,24,21,0.05)]">
-            <div className="flex flex-col gap-3 max-w-[540px]">
-              <span className="meta-label text-terracotta text-[0.75rem] tracking-[0.2em]">
+        {/* Direct Correspondence Spread */}
+        <Reveal delay={0.18}>
+          <div className="pt-12 border-t border-hairline-strong grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-6 flex flex-col gap-4">
+              <span className="meta-label text-terracotta tracking-[0.2em]">
                 DIRECT CORRESPONDENCE
               </span>
-              <h3 className="display-lg text-ink font-normal leading-[0.98]">
+              <h3 className="display-xl text-ink font-normal leading-[0.96]">
                 Open for <em className="font-serif">collaboration.</em>
               </h3>
               <p className="body-editorial text-body text-base">
@@ -60,77 +57,52 @@ export function AboutMetrics() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 font-mono text-[0.8125rem]">
-              {/* Primary Email Pill */}
-              <div className="flex items-center justify-between gap-4 p-3 bg-paper border border-hairline-strong rounded-xs">
-                <div className="flex flex-col min-w-0">
-                  <span className="meta-label text-[0.625rem] text-muted">PRIMARY GMAIL</span>
-                  <span className="text-ink font-medium select-all break-all">
+            <div className="lg:col-span-6 flex flex-col gap-5 border-t border-hairline lg:border-t-0 pt-6 lg:pt-0">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline-strong pb-4">
+                <div className="flex flex-col gap-1 min-w-0">
+                  <span className="meta-label text-[0.625rem] text-muted">DIRECT EMAIL</span>
+                  <a
+                    href={`mailto:${aboutData.emails.primary}`}
+                    className="font-serif text-2xl sm:text-3xl text-ink hover:text-terracotta transition-colors break-all"
+                  >
                     {aboutData.emails.primary}
-                  </span>
+                  </a>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleCopy(aboutData.emails.primary)}
-                  className="px-3 py-1.5 border border-hairline-strong rounded-full text-[0.6875rem] hover:border-ink hover:bg-paper-soft transition-colors cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-pill border border-hairline-strong bg-paper-soft hover:border-ink hover:bg-ink hover:text-on-ink meta-label text-[0.6875rem] transition-colors cursor-pointer shrink-0 min-h-[40px]"
                 >
-                  {copiedEmail === aboutData.emails.primary ? "COPIED ✓" : "COPY"}
+                  {copiedEmail === aboutData.emails.primary ? "COPIED ✓" : "COPY ADDRESS"}
                 </button>
               </div>
 
-              {/* Secondary Email Pill */}
-              <div className="flex items-center justify-between gap-4 p-3 bg-paper border border-hairline-strong rounded-xs">
-                <div className="flex flex-col min-w-0">
-                  <span className="meta-label text-[0.625rem] text-muted">SECONDARY GMAIL</span>
-                  <span className="text-ink select-all break-all">
-                    {aboutData.emails.secondary}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(aboutData.emails.secondary)}
-                  className="px-3 py-1.5 border border-hairline-strong rounded-full text-[0.6875rem] hover:border-ink hover:bg-paper-soft transition-colors cursor-pointer shrink-0"
-                >
-                  {copiedEmail === aboutData.emails.secondary ? "COPIED ✓" : "COPY"}
-                </button>
-              </div>
-
-              {/* Profiles Row */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 meta-label text-[0.75rem]">
+              <div className="flex flex-wrap items-center gap-5 meta-label text-xs">
                 <a
                   href={aboutData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors"
+                  className="text-ink hover:text-terracotta transition-colors py-1"
                 >
                   GITHUB ↗
                 </a>
-                <span className="text-hairline-strong">·</span>
+                <span className="text-hairline-strong" aria-hidden="true">·</span>
                 <a
                   href={aboutData.socials.devto}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors"
+                  className="text-ink hover:text-terracotta transition-colors py-1"
                 >
                   DEV.TO ↗
                 </a>
-                <span className="text-hairline-strong">·</span>
+                <span className="text-hairline-strong" aria-hidden="true">·</span>
                 <a
                   href={aboutData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors"
+                  className="text-ink hover:text-terracotta transition-colors py-1"
                 >
                   LINKEDIN ↗
-                </a>
-                <span className="text-hairline-strong">·</span>
-                <a
-                  href={aboutData.socials.portfolio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-terracotta hover:underline font-semibold"
-                >
-                  PORTFOLIO ↗
                 </a>
               </div>
             </div>

@@ -125,6 +125,18 @@ export function Act01Arrival() {
             },
           });
         }
+        if (portraitWrapperRef.current) {
+          gsap.to(portraitWrapperRef.current, {
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.9,
+            },
+          });
+        }
         if (contentRef.current) {
           gsap.to(contentRef.current, {
             y: -30,
@@ -179,6 +191,18 @@ export function Act01Arrival() {
               start: "top top",
               end: "bottom top",
               scrub: 0.8,
+            },
+          });
+        }
+        if (portraitWrapperRef.current) {
+          gsap.to(portraitWrapperRef.current, {
+            yPercent: -6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.9,
             },
           });
         }
@@ -260,8 +284,14 @@ export function Act01Arrival() {
         ref={contentRef}
         className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex-1 flex flex-col justify-end"
       >
+        {/* Top Architectural Masthead Strip */}
+        <div className="pt-4 sm:pt-8 flex flex-wrap items-center justify-between gap-3 border-b border-hairline/70 pb-3 meta-label text-ink-soft">
+          <span>PORTFOLIO 2027 · {profile.location.toUpperCase()} · {profile.kanji}</span>
+          <span className="hidden sm:inline text-muted">{profile.rolePrimary.toUpperCase()}</span>
+        </div>
+
         {/* Main Content Grid: H1 baseline lands at ~65% */}
-        <div className="pt-10 md:pt-32 lg:pt-36 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="pt-8 md:pt-20 lg:pt-24 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           {/* Main Title & Subtitle */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <h1 className="display-mega text-ink font-normal leading-[0.92]">
@@ -293,7 +323,7 @@ export function Act01Arrival() {
               <button
                 type="button"
                 onClick={() => scrollToSection("work")}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-semibold text-[0.875rem] hover:bg-ink-soft transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-semibold text-[0.875rem] hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
               >
                 <span>View the work</span>
                 <span
@@ -326,7 +356,7 @@ export function Act01Arrival() {
             <div className="w-full max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[430px]">
               <figure className="w-full flex flex-col gap-2.5 min-w-0">
                 <div
-                  className="w-full p-[10px] bg-[#E7DFCE] border border-[#C9BEA8] rounded-xs overflow-hidden relative shadow-[0_4px_24px_rgba(26,24,21,0.06)]"
+                  className="w-full p-[10px] bg-paper-edge border border-hairline-strong rounded-xs overflow-hidden relative shadow-[0_8px_32px_rgba(27,25,22,0.08)]"
                   style={{ aspectRatio: "3/4" }}
                 >
                   <div className="relative w-full h-full overflow-hidden rounded-[1px]">

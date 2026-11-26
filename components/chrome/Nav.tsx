@@ -82,11 +82,11 @@ export function Nav() {
 
   const isWorkRoute = pathname === "/projects" || pathname.startsWith("/work");
 
-  // Transparent nav bar that seamlessly blends with the active section background
+  // Translucent warm-linen nav bar when scrolled so underlying plates stay crisp
   const navBg = mobileMenuOpen
-    ? "bg-paper border-b border-hairline/60"
+    ? "bg-paper border-b border-hairline/75"
     : scrolled
-    ? "bg-transparent backdrop-blur-md border-b border-hairline/40"
+    ? "bg-paper/82 backdrop-blur-md border-b border-hairline/70"
     : "bg-transparent border-b border-transparent";
 
   return (
