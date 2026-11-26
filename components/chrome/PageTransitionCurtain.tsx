@@ -25,32 +25,32 @@ export function PageTransitionCurtain() {
     if (!curtainRef.current) return;
 
     const tl = gsap.timeline();
-    // Curtain slides down, pauses for instant route render, then sweeps down out of view
-    tl.set(curtainRef.current, { yPercent: -100, display: "flex" })
+    // Curtain slides down with SwiftUI-style asymmetric enter/exit curves
+    tl.set(curtainRef.current, { yPercent: -100, display: "flex", willChange: "transform" })
       .to(curtainRef.current, {
         yPercent: 0,
-        duration: 0.45,
-        ease: "power3.inOut",
+        duration: 0.34,
+        ease: "expo.out",
       })
       .fromTo(
         monogramRef.current,
-        { scale: 0.8, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.25, ease: "power2.out" },
-        "-=0.15"
+        { scale: 0.9, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.22, ease: "expo.out" },
+        "-=0.14"
       )
       .to(monogramRef.current, {
-        scale: 1.1,
+        scale: 1.04,
         opacity: 0,
-        duration: 0.2,
+        duration: 0.16,
         ease: "power2.in",
-        delay: 0.1,
+        delay: 0.06,
       })
       .to(curtainRef.current, {
         yPercent: 100,
-        duration: 0.5,
-        ease: "power3.inOut",
+        duration: 0.4,
+        ease: "expo.inOut",
       })
-      .set(curtainRef.current, { display: "none" });
+      .set(curtainRef.current, { display: "none", clearProps: "willChange,transform" });
 
     return () => {
       tl.kill();

@@ -9,7 +9,7 @@ const Card = React.forwardRef<
     ref={ref}
     data-slot="card"
     className={cn(
-      "group relative flex flex-col justify-between overflow-hidden rounded-xs border border-hairline bg-paper-soft/80 text-ink transition-all duration-calm hover:border-hairline-strong hover:bg-paper hover:shadow-[0_8px_30px_rgba(26,24,21,0.06)] hover:-translate-y-0.5",
+      "group relative flex flex-col justify-between overflow-hidden rounded-xs border border-hairline bg-paper-soft/80 text-ink transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:border-hairline-strong hover:bg-paper hover:-translate-y-0.5",
       className
     )}
     {...props}

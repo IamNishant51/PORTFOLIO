@@ -90,16 +90,17 @@ export function Act06Horizon() {
         }
       });
 
-      // 4. Headline reveal
+      // 4. Headline reveal (compositor clip-path wipe)
       if (headlineRef.current) {
         gsap.fromTo(
           headlineRef.current,
-          { opacity: 0, y: 50 },
+          { opacity: 0, clipPath: "inset(0 0 100% 0)" },
           {
             opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power3.out",
+            clipPath: "inset(0 0 0% 0)",
+            duration: 0.75,
+            ease: "expo.out",
+            clearProps: "clipPath,willChange",
             scrollTrigger: {
               trigger: headlineRef.current,
               start: "top 85%",
@@ -173,7 +174,7 @@ export function Act06Horizon() {
               <div>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-serif text-[1.375rem] min-[400px]:text-2xl sm:text-3xl md:text-4xl lg:display-lg text-ink hover:text-ink-soft underline decoration-hairline-strong underline-offset-8 break-words inline-block hover:translate-x-1 transition-all duration-hoverIn"
+                  className="font-serif text-[1.375rem] min-[400px]:text-2xl sm:text-3xl md:text-4xl lg:display-lg text-ink hover:text-ink-soft underline decoration-hairline-strong underline-offset-8 break-words inline-block hover:translate-x-1 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]"
                   aria-label={`Send email to ${profile.email}`}
                 >
                   {profile.email}

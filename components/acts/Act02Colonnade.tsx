@@ -33,16 +33,17 @@ export function Act02Colonnade() {
           cards,
           {
             opacity: 0,
-            y: 40,
+            y: 36,
             scale: 0.98,
           },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            stagger: 0.12,
-            duration: 0.85,
-            ease: "power3.out",
+            stagger: 0.1,
+            duration: 0.75,
+            ease: "expo.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: cardsContainerRef.current,
               start: "top 82%",
@@ -56,13 +57,14 @@ export function Act02Colonnade() {
       if (capitalPlateRef.current) {
         gsap.fromTo(
           capitalPlateRef.current,
-          { opacity: 0, y: 30, scale: 0.95 },
+          { opacity: 0, y: 28, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.8,
-            ease: "power2.out",
+            duration: 0.75,
+            ease: "expo.out",
+            clearProps: "transform,willChange",
             scrollTrigger: {
               trigger: capitalPlateRef.current,
               start: "top 88%",
@@ -100,7 +102,7 @@ export function Act02Colonnade() {
           {capabilities.map((item, idx) => (
             <Card
               key={item.numeral}
-              className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-all duration-calm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(26,24,21,0.06)] rounded-xs"
+              className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:-translate-y-1 rounded-xs"
             >
               {/* Subtle top architectural highlight */}
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent group-hover:bg-terracotta/80 transition-colors duration-calm" />
@@ -137,7 +139,7 @@ export function Act02Colonnade() {
                 <span className="meta-label text-[0.625rem] tracking-[0.18em]">
                   DISCIPLINE
                 </span>
-                <span className="font-serif text-sm text-muted group-hover:text-terracotta group-hover:translate-x-1 transition-all duration-calm">
+                <span className="font-serif text-sm text-muted group-hover:text-terracotta group-hover:translate-x-1 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]">
                   →
                 </span>
               </CardFooter>

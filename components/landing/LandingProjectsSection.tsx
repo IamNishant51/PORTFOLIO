@@ -12,7 +12,7 @@ export function LandingProjectsSection() {
     <div className="pointer-events-auto">
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-all font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
+        className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-[transform,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
       >
         <span>ALL PROJECTS</span>
         <span className="font-serif text-sm">→</span>
@@ -48,7 +48,7 @@ export function LandingProjectsSection() {
         <div className="pointer-events-auto">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-all font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-[transform,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
           >
             <span>ALL PROJECTS</span>
             <span className="font-serif text-sm">→</span>

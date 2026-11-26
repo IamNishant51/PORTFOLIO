@@ -50,13 +50,14 @@ export function ProjectRow({
       if (contentRef.current) {
         gsap.fromTo(
           contentRef.current,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            delay: 0.1,
+            duration: 0.7,
+            ease: "expo.out",
+            delay: 0.08,
+            clearProps: "transform,willChange",
             scrollTrigger: {
               trigger: rowRef.current,
               start: "top 85%",
@@ -71,7 +72,13 @@ export function ProjectRow({
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!previewRef.current || !rowRef.current) return;
+    if (
+      !previewRef.current ||
+      !rowRef.current ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const rect = rowRef.current.getBoundingClientRect();
     const offsetY = e.clientY - rect.top - rect.height / 2;
     gsap.to(previewRef.current, {
@@ -111,7 +118,7 @@ export function ProjectRow({
           <div className="flex items-center gap-3">
             <Link
               href={`/work/${project.slug}`}
-              className="display-lg text-ink group-hover:text-ink hover:underline underline-offset-4 decoration-hairline transition-all duration-standard group-hover:translate-x-2"
+              className="display-lg text-ink group-hover:text-ink hover:underline underline-offset-4 decoration-hairline transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover:translate-x-2"
             >
               {project.title}
             </Link>
@@ -196,7 +203,7 @@ export function ProjectRow({
             </div>
             <Link
               href={`/work/${project.slug}`}
-              className="inline-flex items-center justify-center w-11 h-11 md:w-8 md:h-8 rounded-full border border-hairline-strong group-hover:border-ink group-hover:bg-ink group-hover:text-on-ink transition-all"
+              className="inline-flex items-center justify-center w-11 h-11 md:w-8 md:h-8 rounded-full border border-hairline-strong group-hover:border-ink group-hover:bg-ink group-hover:text-on-ink transition-[border-color,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-smooth)]"
               aria-label={`Read case study for ${project.title}`}
             >
               <span className="text-sm transition-transform duration-standard group-hover:translate-x-0.5">
@@ -210,7 +217,7 @@ export function ProjectRow({
       {/* Desktop hover thumbnail preview with smooth inertia */}
       <div
         ref={previewRef}
-        className={`hidden md:block pointer-events-none absolute right-20 top-1/2 -translate-y-1/2 w-48 aspect-[2/3] z-20 overflow-hidden rounded-xs border border-hairline-strong bg-paper-edge shadow-2xl transition-all duration-calm will-change-transform ${
+        className={`hidden md:block pointer-events-none absolute right-20 top-1/2 -translate-y-1/2 w-48 aspect-[2/3] z-20 overflow-hidden rounded-xs border border-hairline-strong bg-paper-edge shadow-2xl transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-snappy)] ${
           isHovered
             ? "opacity-100 translate-x-0 scale-100"
             : "opacity-0 translate-x-12 scale-90 pointer-events-none"

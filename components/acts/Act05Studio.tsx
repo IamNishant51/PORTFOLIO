@@ -49,8 +49,8 @@ export function Act05Studio() {
             const obj = { count: 0 };
             gsap.to(obj, {
               count: item.val,
-              duration: 1.8,
-              ease: "power2.out",
+              duration: 1.5,
+              ease: "expo.out",
               onUpdate: () => {
                 targetEl.textContent = item.format(obj.count);
               },
@@ -65,14 +65,15 @@ export function Act05Studio() {
         const cards = methodContainerRef.current.children;
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 40, scale: 0.98 },
+          { opacity: 0, y: 32, scale: 0.98 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            stagger: 0.12,
-            duration: 0.8,
-            ease: "power3.out",
+            stagger: 0.09,
+            duration: 0.75,
+            ease: "expo.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: methodContainerRef.current,
               start: "top 82%",
@@ -87,14 +88,15 @@ export function Act05Studio() {
         const items = timelineContainerRef.current.children;
         gsap.fromTo(
           items,
-          { opacity: 0, y: 40, scale: 0.98 },
+          { opacity: 0, y: 32, scale: 0.98 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            stagger: 0.14,
-            duration: 0.8,
-            ease: "power3.out",
+            stagger: 0.1,
+            duration: 0.75,
+            ease: "expo.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: timelineContainerRef.current,
               start: "top 85%",
@@ -194,7 +196,7 @@ export function Act05Studio() {
             {methodSteps.map((step, idx) => (
               <Card
                 key={step.step}
-                className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-all duration-calm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(26,24,21,0.06)] rounded-xs"
+                className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:-translate-y-1 rounded-xs"
               >
                 {/* Subtle top architectural highlight */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent group-hover:bg-terracotta/80 transition-colors duration-calm" />
@@ -252,7 +254,7 @@ export function Act05Studio() {
             {timeline.map((entry, idx) => (
               <Card
                 key={idx}
-                className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-all duration-calm hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(26,24,21,0.06)] rounded-xs"
+                className="group relative flex flex-col justify-between overflow-hidden border border-hairline bg-paper-soft/75 hover:bg-paper hover:border-hairline-strong transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:-translate-y-1 rounded-xs"
               >
                 {/* Subtle top architectural highlight */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent group-hover:bg-terracotta/80 transition-colors duration-calm" />
@@ -283,7 +285,7 @@ export function Act05Studio() {
                   <span className="meta-label text-[0.625rem] tracking-[0.16em]">
                     EXPERIENCE
                   </span>
-                  <span className="font-serif text-sm text-muted group-hover:text-terracotta group-hover:translate-x-1 transition-all duration-calm">
+                  <span className="font-serif text-sm text-muted group-hover:text-terracotta group-hover:translate-x-1 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]">
                     →
                   </span>
                 </CardFooter>

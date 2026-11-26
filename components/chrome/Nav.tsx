@@ -92,7 +92,7 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-all duration-calm ${navBg}`}
+        className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${navBg}`}
       >
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
         {/* Left: Brand Monogram + Name */}
@@ -113,7 +113,7 @@ export function Nav() {
               alt=""
               width={16}
               height={16}
-              className={`w-4 h-4 transition-all ${isDark ? "brightness-200" : ""}`}
+              className={`w-4 h-4 transition-[filter] duration-[var(--dur-fast)] ${isDark ? "brightness-200" : ""}`}
               priority
             />
           </span>
@@ -189,7 +189,7 @@ export function Nav() {
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center px-4 py-2 border rounded-pill text-[0.8125rem] font-medium transition-all ${
+            className={`inline-flex items-center justify-center px-4 py-2 border rounded-pill text-[0.8125rem] font-medium transition-[transform,border-color,background-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] ${
               isDark
                 ? "border-white/25 text-on-dark hover:border-white hover:bg-white/10"
                 : "border-hairline-strong text-ink hover:border-ink hover:bg-paper-soft"
@@ -215,12 +215,12 @@ export function Nav() {
           aria-label="Toggle navigation menu"
         >
           <span
-            className={`block w-4 h-[1.5px] transition-all duration-standard ${
+            className={`block w-4 h-[1.5px] transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] ${
               isDark ? "bg-on-dark" : "bg-ink"
             } ${mobileMenuOpen ? "rotate-45 translate-y-[3.5px]" : "mb-1"}`}
           />
           <span
-            className={`block w-4 h-[1.5px] transition-all duration-standard ${
+            className={`block w-4 h-[1.5px] transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] ${
               isDark ? "bg-on-dark" : "bg-ink"
             } ${mobileMenuOpen ? "-rotate-45 -translate-y-[2px]" : ""}`}
           />
@@ -231,7 +231,7 @@ export function Nav() {
     {/* Mobile paper sheet navigation overlay - rendered outside header containing block */}
     {mobileMenuOpen && (
       <div
-        className={`md:hidden fixed inset-x-0 top-[72px] bottom-0 z-50 flex flex-col px-8 py-8 border-t overflow-y-auto pb-[calc(2.5rem+env(safe-area-inset-bottom))] transition-colors ${
+        className={`mobile-sheet-enter md:hidden fixed inset-x-0 top-[72px] bottom-0 z-50 flex flex-col px-8 py-8 border-t overflow-y-auto pb-[calc(2.5rem+env(safe-area-inset-bottom))] ${
           isDark ? "bg-navy text-on-dark border-white/15" : "bg-paper text-ink border-hairline"
         }`}
         style={{ height: "calc(100dvh - 72px)", maxHeight: "calc(100dvh - 72px)" }}

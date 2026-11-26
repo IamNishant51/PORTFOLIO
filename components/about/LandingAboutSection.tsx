@@ -291,7 +291,7 @@ export function LandingAboutSection() {
             <Reveal delay={0.12}>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline-strong bg-ink text-on-ink font-semibold font-mono text-[0.8125rem] tracking-wider uppercase hover:bg-terracotta transition-all duration-200 whitespace-nowrap self-start md:self-end group shadow-sm focus-visible:outline-ink focus-visible:outline-2"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline-strong bg-ink text-on-ink font-semibold font-mono text-[0.8125rem] tracking-wider uppercase hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] whitespace-nowrap self-start md:self-end group shadow-sm focus-visible:outline-ink focus-visible:outline-2"
                 aria-label="Explore full dossier on Nishant Unavane"
               >
                 <span>EXPLORE FULL DOSSIER</span>
@@ -358,9 +358,9 @@ export function LandingAboutSection() {
                         transformStyle: "preserve-3d",
                         WebkitTransformStyle: "preserve-3d",
                         transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
-                        transition: "transform 0.75s cubic-bezier(0.34, 1.25, 0.64, 1), opacity 0.2s ease-out",
+                        transition: "transform 520ms var(--ease-bouncy), opacity var(--dur-fast) ease-out",
                       }}
-                      className={`relative w-full h-full cursor-pointer rounded-xs transition-shadow duration-500 ${
+                      className={`relative w-full h-full cursor-pointer rounded-xs ${
                         isFlipped
                           ? "shadow-[0_28px_70px_rgba(26,24,21,0.28)]"
                           : "shadow-[0_20px_50px_rgba(26,24,21,0.18)]"
@@ -386,7 +386,7 @@ export function LandingAboutSection() {
                           priority
                         />
                         {/* Interactive Flip Badge Pill */}
-                        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-paper/95 backdrop-blur-xs border border-hairline-strong text-[0.625rem] font-mono text-ink group-hover:border-terracotta group-hover:text-terracotta transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-paper/95 backdrop-blur-xs border border-hairline-strong text-[0.625rem] font-mono text-ink group-hover:border-terracotta group-hover:text-terracotta transition-[border-color,color] duration-[var(--dur-fast)] flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                           <span className="text-terracotta">⟳</span>
                           <span>FLIP TO ALBUM COVER</span>
                         </div>
@@ -434,7 +434,7 @@ export function LandingAboutSection() {
                         </div>
 
                         {/* Interactive Flip Back Badge Pill */}
-                        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-paper/95 text-ink border border-hairline-strong text-[0.625rem] font-mono group-hover:border-terracotta group-hover:text-terracotta transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-paper/95 text-ink border border-hairline-strong text-[0.625rem] font-mono group-hover:border-terracotta group-hover:text-terracotta transition-[border-color,color] duration-[var(--dur-fast)] flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                           <span className="text-terracotta">⟳</span>
                           <span>FLIP TO ARTWORK</span>
                         </div>

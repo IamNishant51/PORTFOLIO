@@ -19,6 +19,9 @@ export function MarqueeStrip({ items }: MarqueeStripProps) {
     let xPos = 0;
     let speed = 0.8;
     let targetSpeed = 0.8;
+    let isVisible = true;
+    let isHovered = false;
+    let rafId = 0;
 
     const onScrollUpdate = (self: ScrollTrigger) => {
       const v = self.getVelocity();
@@ -32,15 +35,17 @@ export function MarqueeStrip({ items }: MarqueeStripProps) {
       onUpdate: onScrollUpdate,
     });
 
-    let rafId: number;
     const ticker = () => {
+      if (!isVisible || document.hidden || isHovered) {
+        rafId = 0;
+        return;
+      }
       // Lerp speed back to resting 0.8
       speed += (targetSpeed - speed) * 0.08;
       targetSpeed += (0.8 - targetSpeed) * 0.04;
 
       xPos -= speed;
       if (trackRef.current) {
-        // Half-width reset
         if (xPos <= -50) {
           xPos = 0;
         }
@@ -48,10 +53,45 @@ export function MarqueeStrip({ items }: MarqueeStripProps) {
       }
       rafId = requestAnimationFrame(ticker);
     };
-    rafId = requestAnimationFrame(ticker);
+
+    const startLoop = () => {
+      if (!rafId && isVisible && !document.hidden && !isHovered) {
+        rafId = requestAnimationFrame(ticker);
+      }
+    };
+
+    const container = containerRef.current;
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) startLoop();
+      },
+      { rootMargin: "100px" }
+    );
+    if (container) io.observe(container);
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    const onEnter = () => {
+      isHovered = true;
+    };
+    const onLeave = () => {
+      isHovered = false;
+      startLoop();
+    };
+
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    container?.addEventListener("mouseenter", onEnter);
+    container?.addEventListener("mouseleave", onLeave);
+    startLoop();
 
     return () => {
       cancelAnimationFrame(rafId);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      container?.removeEventListener("mouseenter", onEnter);
+      container?.removeEventListener("mouseleave", onLeave);
       st.kill();
     };
   }, []);

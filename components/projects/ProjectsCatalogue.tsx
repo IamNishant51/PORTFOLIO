@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { Project } from "@/content/projects";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
@@ -43,6 +44,20 @@ function classifyWork(item: Project, isFlagship: boolean): Exclude<FilterKey, "a
 export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueProps) {
   const [filter, setFilter] = useState<FilterKey>("all");
   const [view, setView] = useState<ViewMode>("grid");
+
+  const runViewTransition = (update: () => void) => {
+    if (
+      typeof document === "undefined" ||
+      !("startViewTransition" in document) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      update();
+      return;
+    }
+    (document as Document & { startViewTransition: (cb: () => void) => void }).startViewTransition(
+      () => flushSync(update)
+    );
+  };
 
   const allItems = useMemo(() => {
     const f = flagships.map((item) => ({
@@ -103,7 +118,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setFilter(tab.key)}
+                onClick={() => runViewTransition(() => setFilter(tab.key))}
                 className={`px-3.5 py-2 text-xs font-mono tracking-[0.12em] uppercase transition-colors cursor-pointer min-h-[40px] border ${
                   active
                     ? "bg-ink text-on-ink border-ink font-semibold"
@@ -124,7 +139,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
         >
           <button
             type="button"
-            onClick={() => setView("grid")}
+            onClick={() => runViewTransition(() => setView("grid"))}
             aria-pressed={view === "grid"}
             className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-[40px] ${
               view === "grid"
@@ -136,7 +151,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
           </button>
           <button
             type="button"
-            onClick={() => setView("index")}
+            onClick={() => runViewTransition(() => setView("index"))}
             aria-pressed={view === "index"}
             className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-[40px] border-l border-hairline-strong ${
               view === "index"
@@ -287,7 +302,12 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                         </div>
 
                         <div className="flex flex-col gap-2">
-                          <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-ink leading-[1.02]">
+                          <h3
+                            className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-ink leading-[1.02]"
+                            style={{
+                              viewTransitionName: `project-title-${project.slug.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+                            }}
+                          >
                             {project.title}
                           </h3>
                           <p className="font-serif text-xl sm:text-2xl text-ink-soft">

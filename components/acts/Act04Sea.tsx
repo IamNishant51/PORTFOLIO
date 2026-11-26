@@ -22,14 +22,15 @@ export function Act04Sea() {
         const items = cardsRef.current.children;
         gsap.fromTo(
           items,
-          { opacity: 0, y: 70, scale: 0.95 },
+          { opacity: 0, y: 48, scale: 0.96 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            stagger: 0.15,
-            duration: 0.9,
-            ease: "power3.out",
+            stagger: 0.1,
+            duration: 0.8,
+            ease: "expo.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: cardsRef.current,
               start: "top 82%",
@@ -65,7 +66,7 @@ export function Act04Sea() {
           {experiments.slice(0, 6).map((item, idx) => (
             <article
               key={item.title}
-              className={`group relative overflow-hidden flex flex-col justify-between p-6 sm:p-7 md:p-8 lg:p-9 rounded-xs border border-hairline bg-paper-soft shadow-[0_4px_24px_rgba(10,11,10,0.04)] ${
+              className={`group relative overflow-hidden flex flex-col justify-between p-6 sm:p-7 md:p-8 lg:p-9 rounded-xs border border-hairline bg-paper-soft shadow-[0_4px_24px_rgba(10,11,10,0.04)] transition-[transform,border-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] hover:border-hairline-strong hover:-translate-y-1 ${
                 idx === 1 ? "md:translate-y-6" : idx === 2 ? "md:translate-y-12" : ""
               }`}
             >

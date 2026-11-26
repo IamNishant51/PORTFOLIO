@@ -227,7 +227,7 @@ export function SpotifyPlatePlayer({
 
   return (
     <div
-      className="w-full rounded-xs border border-hairline-strong bg-paper shadow-[0_4px_24px_rgba(26,24,21,0.06)] px-4 sm:px-6 py-4 flex flex-col gap-3 select-none transition-all duration-300"
+      className="w-full rounded-xs border border-hairline-strong bg-paper shadow-[0_4px_24px_rgba(26,24,21,0.06)] px-4 sm:px-6 py-4 flex flex-col gap-3 select-none transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)]"
       role="region"
       aria-label="Spotify Archival Audio Player"
     >
@@ -269,20 +269,20 @@ export function SpotifyPlatePlayer({
               <span className="font-serif text-base sm:text-lg text-ink font-normal leading-tight truncate">
                 {currentTrack.songTitle}
               </span>
-              {/* Equalizer Waveform Bars when playing */}
+              {/* Equalizer Waveform Bars when playing (compositor scaleY) */}
               {isPlaying && (
                 <div
                   className="flex items-end gap-0.5 h-3 flex-shrink-0"
                   aria-label="Playing audio"
                 >
-                  <span className="w-0.5 h-3 bg-terracotta animate-pulse" />
+                  <span className="w-0.5 h-3 bg-terracotta animate-eq" />
                   <span
-                    className="w-0.5 h-2 bg-terracotta animate-pulse"
-                    style={{ animationDelay: "150ms" }}
+                    className="w-0.5 h-3 bg-terracotta animate-eq"
+                    style={{ animationDelay: "180ms" }}
                   />
                   <span
-                    className="w-0.5 h-3 bg-terracotta animate-pulse"
-                    style={{ animationDelay: "300ms" }}
+                    className="w-0.5 h-3 bg-terracotta animate-eq"
+                    style={{ animationDelay: "360ms" }}
                   />
                 </div>
               )}
@@ -365,7 +365,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={togglePlay}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ink text-paper hover:bg-terracotta hover:text-white transition-all duration-200 flex items-center justify-center cursor-pointer shadow-md active:scale-95 focus-visible:outline-ink focus-visible:outline-2"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ink text-paper hover:bg-terracotta hover:text-white transition-[transform,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] flex items-center justify-center cursor-pointer shadow-md active:scale-95 focus-visible:outline-ink focus-visible:outline-2"
               aria-label={isPlaying ? "Pause audio and exit focus" : "Play audio and enter focus lens"}
               title={isPlaying ? "Pause song" : "Play song & focus plate"}
             >
@@ -421,11 +421,11 @@ export function SpotifyPlatePlayer({
           <div className="flex items-center gap-2.5 w-full font-mono text-[0.6875rem] text-body">
             <span className="w-9 text-right tabular-nums text-body">{formatTime(currentTime)}</span>
             <div className="relative flex-1 flex items-center group cursor-pointer h-5">
-              {/* Background Track */}
+              {/* Background Track (compositor scaleX, zero layout reflow) */}
               <div className="w-full h-1 bg-hairline-strong rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-ink group-hover:bg-terracotta transition-all duration-100"
-                  style={{ width: `${progressPercent}%` }}
+                  className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out"
+                  style={{ transform: `scaleX(${progressPercent / 100})` }}
                 />
               </div>
               {/* Scrubber Range Input */}
@@ -466,8 +466,8 @@ export function SpotifyPlatePlayer({
             </button>
             <div className="relative w-16 sm:w-20 h-1 bg-hairline-strong rounded-full overflow-hidden group">
               <div
-                className="h-full bg-ink group-hover:bg-terracotta transition-colors"
-                style={{ width: `${isMuted ? 0 : volume * 100}%` }}
+                className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out"
+                style={{ transform: `scaleX(${isMuted ? 0 : volume})` }}
               />
               <input
                 type="range"
@@ -489,7 +489,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={onToggleFlip}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-all cursor-pointer focus-visible:outline-ink active:scale-95 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-[transform,border-color,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer focus-visible:outline-ink active:scale-95 ${
                 isFlipped
                   ? "border-terracotta bg-terracotta/15 text-terracotta font-semibold"
                   : "border-hairline-strong bg-paper text-ink hover:border-terracotta hover:text-terracotta"
@@ -497,7 +497,7 @@ export function SpotifyPlatePlayer({
               title={isFlipped ? "Flip back to Nishant's artwork plate" : "Spin and flip card to reveal song album cover"}
               aria-label={isFlipped ? "Flip back to Nishant's artwork plate" : "Flip card to song album cover"}
             >
-              <span className={`transition-transform duration-500 ${isFlipped ? "rotate-180" : ""}`}>⟳</span>
+              <span className={`transition-transform duration-[var(--dur-spring)] ease-[var(--ease-snappy)] ${isFlipped ? "rotate-180" : ""}`}>⟳</span>
               <span>{isFlipped ? "ARTWORK" : "ALBUM COVER"}</span>
             </button>
           )}
@@ -506,7 +506,7 @@ export function SpotifyPlatePlayer({
           <button
             type="button"
             onClick={onToggleFocus}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-all cursor-pointer focus-visible:outline-ink active:scale-95 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-[transform,border-color,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer focus-visible:outline-ink active:scale-95 ${
               isFocusOpen
                 ? "border-terracotta bg-terracotta/15 text-terracotta font-semibold"
                 : "border-hairline-strong bg-paper text-ink hover:border-terracotta hover:text-terracotta"

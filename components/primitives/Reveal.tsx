@@ -31,13 +31,14 @@ export function Reveal({
 
     const anim = gsap.fromTo(
       el,
-      { opacity: 0, y: 28 },
+      { opacity: 0, y: 24 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.75,
+        duration: 0.7,
         delay,
-        ease: "power3.out",
+        ease: "expo.out",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: el,
           start: "top 85%",
@@ -52,7 +53,7 @@ export function Reveal({
   }, [delay]);
 
   return (
-    <Component ref={ref} className={`will-change-transform ${className}`}>
+    <Component ref={ref} className={className}>
       {children}
     </Component>
   );

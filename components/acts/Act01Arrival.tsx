@@ -35,43 +35,45 @@ export function Act01Arrival() {
         introTl
           .fromTo(
             line1Ref.current,
-            { yPercent: 120, rotateX: 25, opacity: 0 },
+            { clipPath: "inset(0 0 100% 0)", yPercent: 18, opacity: 0 },
             {
+              clipPath: "inset(0 0 0% 0)",
               yPercent: 0,
-              rotateX: 0,
               opacity: 1,
-              duration: 1.1,
-              ease: "power4.out",
+              duration: 0.85,
+              ease: "expo.out",
+              clearProps: "clipPath,transform,willChange",
             }
           )
           .fromTo(
             line2Ref.current,
-            { yPercent: 120, rotateX: 25, opacity: 0 },
+            { clipPath: "inset(0 0 100% 0)", yPercent: 18, opacity: 0 },
             {
+              clipPath: "inset(0 0 0% 0)",
               yPercent: 0,
-              rotateX: 0,
               opacity: 1,
-              duration: 1.1,
-              ease: "power4.out",
+              duration: 0.85,
+              ease: "expo.out",
+              clearProps: "clipPath,transform,willChange",
             },
-            "-=0.85"
+            "-=0.7"
           );
       }
 
       if (subRef.current) {
         introTl.fromTo(
           subRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-          "-=0.6"
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" },
+          "-=0.55"
         );
       }
 
       if (ctasRef.current) {
         introTl.fromTo(
           ctasRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.65, ease: "expo.out", clearProps: "transform" },
           "-=0.5"
         );
       }
@@ -79,8 +81,15 @@ export function Act01Arrival() {
       if (portraitWrapperRef.current) {
         introTl.fromTo(
           portraitWrapperRef.current,
-          { opacity: 0, y: 28, scale: 0.97 },
-          { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: "power3.out" },
+          { opacity: 0, y: 24, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.9,
+            ease: "expo.out",
+            clearProps: "transform,willChange",
+          },
           "-=0.6"
         );
       }
@@ -284,11 +293,11 @@ export function Act01Arrival() {
               <button
                 type="button"
                 onClick={() => scrollToSection("work")}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-semibold text-[0.875rem] hover:bg-ink-soft transition-all min-h-[44px] shadow-sm group cursor-pointer"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-semibold text-[0.875rem] hover:bg-ink-soft transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
               >
                 <span>View the work</span>
                 <span
-                  className="ml-2 font-serif text-sm transition-transform duration-standard group-hover:translate-x-1"
+                  className="ml-2 font-serif text-sm transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover:translate-x-1"
                   aria-hidden="true"
                 >
                   →
@@ -299,7 +308,7 @@ export function Act01Arrival() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-pill border border-hairline-strong hover:border-ink bg-transparent text-ink font-semibold text-[0.875rem] transition-all hover:bg-paper-soft min-h-[44px]"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-pill border border-hairline-strong hover:border-ink bg-transparent text-ink font-semibold text-[0.875rem] transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] hover:bg-paper-soft min-h-[44px]"
               >
                 <span>Résumé</span>
                 <span className="ml-1 text-xs" aria-hidden="true">

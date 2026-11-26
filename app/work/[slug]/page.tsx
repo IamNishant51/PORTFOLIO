@@ -84,7 +84,12 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           {/* Left Content Stream */}
           <div className="lg:col-span-7 flex flex-col gap-10">
             <header className="flex flex-col gap-5">
-              <h1 className="display-xl text-ink font-normal leading-[0.96]">
+              <h1
+                className="display-xl text-ink font-normal leading-[0.96]"
+                style={{
+                  viewTransitionName: `project-title-${project.slug.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+                }}
+              >
                 {project.title}
               </h1>
               {showSubtitle && (

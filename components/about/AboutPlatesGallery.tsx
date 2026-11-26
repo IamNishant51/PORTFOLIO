@@ -5,34 +5,53 @@ import { aboutData, AboutPlate } from "@/content/about";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { Reveal } from "@/components/primitives/Reveal";
-import { gsap } from "@/lib/gsap";
 
 export function AboutPlatesGallery() {
   const [activeIdx, setActiveIdx] = useState(0);
   const activePlate = aboutData.plates[activeIdx];
   const inspectorImageRef = useRef<HTMLDivElement>(null);
   const inspectorMetaRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
-  // GSAP crossfade transition on plate change
+  // Interruptible WAAPI spring crossfade on plate change
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
+    const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+    const anims: Animation[] = [];
+
     if (inspectorImageRef.current) {
-      gsap.fromTo(
-        inspectorImageRef.current,
-        { opacity: 0.6, scale: 0.98 },
-        { opacity: 1, scale: 1, duration: 0.45, ease: "power2.out" }
+      anims.push(
+        inspectorImageRef.current.animate(
+          [
+            { opacity: 0.6, transform: "scale(0.98)" },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 360, easing }
+        )
       );
     }
     if (inspectorMetaRef.current) {
-      gsap.fromTo(
-        inspectorMetaRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      anims.push(
+        inspectorMetaRef.current.animate(
+          [
+            { opacity: 0, transform: "translate3d(0, 10px, 0)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)" },
+          ],
+          { duration: 320, easing }
+        )
       );
     }
+
+    return () => {
+      anims.forEach((a) => a.cancel());
+    };
   }, [activeIdx]);
 
   return (
@@ -123,7 +142,7 @@ export function AboutPlatesGallery() {
                       key={plate.id}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      className={`relative aspect-[3/4] overflow-hidden transition-all cursor-pointer group focus-visible:outline-ink focus-visible:outline-2 ${
+                      className={`relative aspect-[3/4] overflow-hidden transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-snappy)] cursor-pointer group focus-visible:outline-ink focus-visible:outline-2 ${
                         isSelected
                           ? "opacity-100 scale-[1.03]"
                           : "opacity-65 hover:opacity-100"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 interface MagnetProps {
   children: React.ReactNode;
@@ -22,8 +22,7 @@ export function Magnet({
   className = "",
 }: MagnetProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isActive, setIsActive] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const innerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (disabled) return;
@@ -34,9 +33,12 @@ export function Magnet({
       return;
     }
 
+    let wasActive = false;
+
     const handleMouseMove = (e: MouseEvent) => {
       const el = ref.current;
-      if (!el) return;
+      const inner = innerRef.current;
+      if (!el || !inner) return;
       const rect = el.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -44,14 +46,15 @@ export function Magnet({
       const dy = Math.abs(cy - e.clientY);
 
       if (dx < rect.width / 2 + padding && dy < rect.height / 2 + padding) {
-        setIsActive(true);
-        setPos({
-          x: (e.clientX - cx) / magnetStrength,
-          y: (e.clientY - cy) / magnetStrength,
-        });
-      } else {
-        setIsActive(false);
-        setPos({ x: 0, y: 0 });
+        if (!wasActive) {
+          inner.style.transition = "transform var(--dur-fast) var(--ease-smooth)";
+          wasActive = true;
+        }
+        inner.style.transform = `translate3d(${(e.clientX - cx) / magnetStrength}px, ${(e.clientY - cy) / magnetStrength}px, 0)`;
+      } else if (wasActive) {
+        wasActive = false;
+        inner.style.transition = "transform var(--dur-spring) var(--ease-snappy)";
+        inner.style.transform = "translate3d(0, 0, 0)";
       }
     };
 
@@ -61,16 +64,7 @@ export function Magnet({
 
   return (
     <div ref={ref} className={`inline-block ${className}`}>
-      <div
-        style={{
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
-          transition: isActive
-            ? "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)"
-            : "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
-      >
-        {children}
-      </div>
+      <div ref={innerRef}>{children}</div>
     </div>
   );
 }
