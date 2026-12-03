@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
@@ -95,28 +94,12 @@ export function Nav() {
         className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${navBg}`}
       >
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
-        {/* Left: Brand Monogram + Name */}
+        {/* Left: Name */}
         <Link
           href="/"
-          className="flex items-center gap-3 group focus-visible:outline-ink focus-visible:outline-2"
+          className="flex items-center group focus-visible:outline-ink focus-visible:outline-2"
           aria-label={`${profile.name} — Home`}
         >
-          <span
-            className={`relative w-7 h-7 flex items-center justify-center border rounded-xs transition-colors ${
-              isDark
-                ? "border-white/20 bg-white/10 group-hover:border-white"
-                : "border-hairline-strong bg-paper-edge group-hover:border-ink"
-            }`}
-          >
-            <Image
-              src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/09-brand/monogram.svg"
-              alt=""
-              width={16}
-              height={16}
-              className={`w-4 h-4 transition-[filter] duration-[var(--dur-fast)] ${isDark ? "brightness-200" : ""}`}
-              priority
-            />
-          </span>
           <span
             className={`meta-label tracking-[0.2em] font-medium text-[0.75rem] transition-colors ${
               isDark ? "text-on-dark" : "text-ink"

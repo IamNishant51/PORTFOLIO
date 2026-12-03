@@ -8,6 +8,7 @@ import { gsap } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
+import { HairlineFolio } from "@/components/primitives/HairlineFolio";
 
 export function Act06Horizon() {
   const containerRef = useRef<HTMLElement>(null);
@@ -124,8 +125,6 @@ export function Act06Horizon() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           {/* Left: Invitation Copy & Contact */}
           <div className="lg:col-span-8 flex flex-col gap-6 sm:gap-8">
-            <span className="meta-label text-terracotta">CLOSING · THE HORIZON</span>
-
             <h2
               ref={headlineRef}
               className="display-mega text-ink font-normal leading-[0.94] will-change-transform"
@@ -177,27 +176,31 @@ export function Act06Horizon() {
             </div>
           </div>
 
-          {/* Right: Editorial Dispatch Note (replaces dark 3D Lanyard moved to /about) */}
-          <div className="lg:col-span-4 flex flex-col gap-4 border-t border-hairline-strong pt-5 lg:mb-2">
-            <span className="meta-label text-muted">DISPATCH · {profile.location.toUpperCase()}</span>
-            <p className="body-sm text-body leading-relaxed">
-              {profile.status}. Explore full system breakdowns in Work or the interactive pass on About.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-hairline-strong bg-paper/90 hover:border-terracotta hover:text-terracotta text-ink meta-label text-[0.6875rem] transition-colors min-h-[40px]"
-              >
-                <span>ABOUT & PASS</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta meta-label text-[0.6875rem] transition-colors min-h-[40px]"
-              >
-                <span>ALL PROJECTS</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+          {/* Right: Interactive Hairline Folio + Editorial Dispatch Note */}
+          <div className="lg:col-span-4 flex flex-col gap-5 lg:mb-2">
+            <HairlineFolio />
+
+            <div className="flex flex-col gap-4 border-t border-hairline-strong pt-5">
+              <span className="meta-label text-muted">DISPATCH · {profile.location.toUpperCase()}</span>
+              <p className="body-sm text-body leading-relaxed">
+                {profile.status}. Explore full system breakdowns in Work or the interactive pass on About.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-hairline-strong bg-paper/90 hover:border-terracotta hover:text-terracotta text-ink meta-label text-[0.6875rem] transition-colors min-h-[40px]"
+                >
+                  <span>ABOUT & PASS</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta meta-label text-[0.6875rem] transition-colors min-h-[40px]"
+                >
+                  <span>ALL PROJECTS</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

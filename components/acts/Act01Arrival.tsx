@@ -15,6 +15,7 @@ export function Act01Arrival() {
   const contentRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
+  const handStrokeRef = useRef<SVGPathElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const portraitWrapperRef = useRef<HTMLDivElement>(null);
@@ -58,6 +59,21 @@ export function Act01Arrival() {
             },
             "-=0.7"
           );
+      }
+
+      if (handStrokeRef.current) {
+        const len = handStrokeRef.current.getTotalLength();
+        introTl.fromTo(
+          handStrokeRef.current,
+          { strokeDasharray: len, strokeDashoffset: len, opacity: 0 },
+          {
+            strokeDashoffset: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "expo.out",
+          },
+          "-=0.45"
+        );
       }
 
       if (subRef.current) {
@@ -294,9 +310,27 @@ export function Act01Arrival() {
                   Software,
                 </span>
               </span>
-              <span className="block overflow-hidden pb-1">
+              <span className="block overflow-hidden pb-3">
                 <span ref={line2Ref} className="block will-change-transform">
-                  made by <em className="font-serif">hand.</em>
+                  made by{" "}
+                  <em className="relative inline-block font-serif italic font-medium text-terracotta pr-[0.04em]">
+                    hand.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 180 14"
+                      preserveAspectRatio="none"
+                      className="absolute left-0 -bottom-[0.04em] w-full h-[0.14em] text-terracotta/85 pointer-events-none"
+                    >
+                      <path
+                        ref={handStrokeRef}
+                        d="M3 10.5 C 48 4.2, 118 2.8, 177 8.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </em>
                 </span>
               </span>
             </h1>

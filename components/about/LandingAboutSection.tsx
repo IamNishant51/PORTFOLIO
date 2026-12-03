@@ -269,7 +269,7 @@ export function LandingAboutSection() {
   return (
     <section
       id="about"
-      className="relative w-full py-24 sm:py-32 border-b border-hairline bg-paper scroll-mt-20 overflow-hidden transition-colors duration-700 ease-out"
+      className="relative w-full py-24 sm:py-32 bg-paper scroll-mt-20 overflow-hidden transition-colors duration-700 ease-out"
       style={{
         backgroundColor: isPlaying ? (PLATE_THEMES[activeIdx]?.bg || DEFAULT_PAPER) : undefined,
       }}

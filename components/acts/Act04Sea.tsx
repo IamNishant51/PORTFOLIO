@@ -66,7 +66,7 @@ export function Act04Sea() {
     <section
       id="sea"
       ref={containerRef}
-      className="relative min-h-[100svh] w-full py-24 sm:py-32 md:py-40 bg-paper-soft border-t border-hairline/70 overflow-hidden flex flex-col justify-center"
+      className="relative min-h-[100svh] w-full py-24 sm:py-32 md:py-40 bg-paper-soft overflow-hidden flex flex-col justify-center"
       aria-label="Act 04: The Sea"
     >
       <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex flex-col gap-12 md:gap-16">

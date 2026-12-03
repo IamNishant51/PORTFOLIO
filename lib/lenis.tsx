@@ -31,7 +31,7 @@ export function scrollToSection(id: string): void {
   if (activeLenis && !prefersReducedMotion) {
     activeLenis.scrollTo(el, {
       offset: -80,
-      duration: 0.85,
+      duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
     return;
@@ -56,11 +56,11 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      lerp: 0.125,
+      lerp: 0.068,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 1.25,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.2,
       autoResize: true,
       stopInertiaOnNavigate: true,
     });
@@ -95,7 +95,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         e.preventDefault();
         lenis.scrollTo(el, {
           offset: -80,
-          duration: 0.85,
+          duration: 1.15,
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         });
       }
@@ -144,7 +144,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
           if (target instanceof HTMLElement) {
             lenis?.scrollTo(target, {
               offset: -80,
-              duration: 0.85,
+              duration: 1.15,
               easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             });
           }

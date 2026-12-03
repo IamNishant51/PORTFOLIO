@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { getSiteMetadata, generatePersonJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/chrome/Nav";
@@ -7,30 +7,26 @@ import { Grain } from "@/components/chrome/Grain";
 import { PageTransitionCurtain } from "@/components/chrome/PageTransitionCurtain";
 import { SmoothScrollProvider } from "@/lib/lenis";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-cormorant-garamond",
   display: "swap",
 });
 
-const geistSans = Geist({
+const ibmPlexSans = IBM_Plex_Sans({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
-  variable: "--font-geist-sans",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+  style: ["normal", "italic"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = getSiteMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#F7F3EB",
+  themeColor: "#FEFEF9",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -47,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${cormorantGaramond.variable} ${ibmPlexSans.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="anonymous" />

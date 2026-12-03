@@ -100,7 +100,7 @@ export function Act05Studio() {
     <section
       id="studio"
       ref={sectionRef}
-      className="relative min-h-[100svh] w-full py-24 sm:py-32 md:py-40 bg-paper-deep text-ink border-t border-b border-hairline overflow-hidden"
+      className="relative min-h-[100svh] w-full py-24 sm:py-32 md:py-40 bg-paper text-ink overflow-hidden"
       aria-label="Act 05: The Studio"
     >
       <div className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex flex-col gap-16 md:gap-20">
