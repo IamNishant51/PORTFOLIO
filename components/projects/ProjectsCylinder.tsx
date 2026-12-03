@@ -8,9 +8,9 @@ import { Project } from "@/content/projects";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 
-const RADIAL_SEGMENTS = 72;
+const RADIAL_SEGMENTS = 64;
 const PARTICLE_COUNT = 12;
-const PARTICLE_SEGMENTS = 20;
+const PARTICLE_SEGMENTS = 18;
 const PARTICLE_ANGLE_SPAN = 0.3;
 const FULL_TURNS = 2;
 
@@ -27,7 +27,7 @@ const CYLINDER_VERT = /* glsl */ `
 `;
 
 const CYLINDER_FRAG = /* glsl */ `
-  precision highp float;
+  precision mediump float;
   uniform sampler2D tMap;
   varying vec2 vUv;
   void main() {
@@ -45,7 +45,7 @@ const PARTICLE_VERT = /* glsl */ `
 `;
 
 const PARTICLE_FRAG = /* glsl */ `
-  precision highp float;
+  precision mediump float;
   uniform vec3 uColor;
   uniform float uOpacity;
   void main() {
@@ -53,9 +53,11 @@ const PARTICLE_FRAG = /* glsl */ `
   }
 `;
 
-function toAtlasImageUrl(src: string): string {
+function toAtlasImageUrl(src: string, mobile: boolean): string {
   if (!src.includes("ik.imagekit.io") || src.includes("tr=")) return src;
-  return `${src}${src.includes("?") ? "&" : "?"}tr=w-520,q-82,f-webp`;
+  const w = mobile ? 360 : 520;
+  const q = mobile ? 78 : 82;
+  return `${src}${src.includes("?") ? "&" : "?"}tr=w-${w},q-${q},f-webp`;
 }
 
 function drawPlateCover(
@@ -93,41 +95,49 @@ function drawPlateCover(
 }
 
 function createCylinderGeometry(gl: Renderer["gl"], radius: number, height: number) {
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
+  const positions = new Float32Array((RADIAL_SEGMENTS + 1) * 2 * 3);
+  const uvs = new Float32Array((RADIAL_SEGMENTS + 1) * 2 * 2);
+  const indices = new Uint16Array(RADIAL_SEGMENTS * 6);
 
+  let pIdx = 0;
+  let uIdx = 0;
   for (let y = 0; y <= 1; y++) {
-    const v = y;
-    const yPos = (v - 0.5) * height;
+    const yPos = (y - 0.5) * height;
     for (let x = 0; x <= RADIAL_SEGMENTS; x++) {
       const u = x / RADIAL_SEGMENTS;
       const theta = u * Math.PI * 2;
-      const xPos = Math.sin(theta) * radius;
-      const zPos = Math.cos(theta) * radius;
-      positions.push(xPos, yPos, zPos);
-      uvs.push(u, 1 - v);
+      positions[pIdx++] = Math.sin(theta) * radius;
+      positions[pIdx++] = yPos;
+      positions[pIdx++] = Math.cos(theta) * radius;
+      uvs[uIdx++] = u;
+      uvs[uIdx++] = 1 - y;
     }
   }
 
+  let iIdx = 0;
   for (let x = 0; x < RADIAL_SEGMENTS; x++) {
     const a = x;
     const b = a + RADIAL_SEGMENTS + 1;
     const c = a + 1;
     const d = b + 1;
-    indices.push(a, b, c, b, d, c);
+    indices[iIdx++] = a;
+    indices[iIdx++] = b;
+    indices[iIdx++] = c;
+    indices[iIdx++] = b;
+    indices[iIdx++] = d;
+    indices[iIdx++] = c;
   }
 
   return new Geometry(gl, {
-    position: { size: 3, data: new Float32Array(positions) },
-    uv: { size: 2, data: new Float32Array(uvs) },
-    index: { data: new Uint16Array(indices) },
+    position: { size: 3, data: positions },
+    uv: { size: 2, data: uvs },
+    index: { data: indices },
   });
 }
 
 function createOrbitalArc(gl: Renderer["gl"], index: number, radius: number, height: number) {
   const particleRadius = radius + 0.65;
-  const linePositions: number[] = [];
+  const linePositions = new Float32Array((PARTICLE_SEGMENTS + 1) * 3);
   const startAngle = (index / PARTICLE_COUNT) * Math.PI * 2;
   const isTopHalf = index < PARTICLE_COUNT / 2;
   const yPos = isTopHalf
@@ -135,15 +145,14 @@ function createOrbitalArc(gl: Renderer["gl"], index: number, radius: number, hei
     : -height * 0.78 + (index % 3) * height * 0.14;
 
   for (let j = 0; j <= PARTICLE_SEGMENTS; j++) {
-    const t = j / PARTICLE_SEGMENTS;
-    const angle = startAngle + PARTICLE_ANGLE_SPAN * t;
-    linePositions.push(Math.sin(angle) * particleRadius, yPos, Math.cos(angle) * particleRadius);
+    const angle = startAngle + PARTICLE_ANGLE_SPAN * (j / PARTICLE_SEGMENTS);
+    linePositions[j * 3] = Math.sin(angle) * particleRadius;
+    linePositions[j * 3 + 1] = yPos;
+    linePositions[j * 3 + 2] = Math.cos(angle) * particleRadius;
   }
 
   return {
-    geometry: new Geometry(gl, {
-      position: { size: 3, data: new Float32Array(linePositions) },
-    }),
+    geometry: new Geometry(gl, { position: { size: 3, data: linePositions } }),
     baseAngle: startAngle,
     yPos,
     speed: 0.55 + (index % 4) * 0.28,
@@ -166,6 +175,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
   const dragTargetRef = useRef(0);
   const isDraggingRef = useRef(false);
   const movedDistRef = useRef(0);
+  const wakeRef = useRef<(() => void) | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sourceProjects = useMemo(
@@ -204,36 +214,40 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     let isActive = true;
     let rafId: number | undefined;
     let isInView = true;
+    let needsRender = true;
+    let uploadTimer: number | undefined;
 
     const numPanels = panels.length;
-    // Wide, bold cylinder so each project panel reads large and cinematic on both mobile & desktop
     const radius = Math.min(3.8, Math.max(2.5, (numPanels * 1.02) / (Math.PI * 2)));
     const panelWidth = (Math.PI * 2 * radius) / numPanels;
-    const panelHeight = Math.min(2.1, Math.max(1.55, panelWidth * 1.65));
+    const baseHeight = Math.min(2.1, Math.max(1.55, panelWidth * 1.65));
+    const initW = stageEl.clientWidth || window.innerWidth;
+    const panelHeight = initW < 640 ? Math.min(2.05, Math.max(1.45, baseHeight * 1.15)) : baseHeight;
 
     const renderer = new Renderer({
       canvas: canvasEl,
-      width: stageEl.clientWidth || window.innerWidth,
+      width: initW,
       height: stageEl.clientHeight || window.innerHeight * 0.7,
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: true,
       antialias: true,
+      powerPreference: "high-performance",
     });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.disable(gl.CULL_FACE);
 
     const getResponsiveDims = () => {
-      const w = stageEl.clientWidth || window.innerWidth;
-      const h = stageEl.clientHeight || window.innerHeight * 0.68;
-      const aspect = Math.max(0.45, w / Math.max(1, h));
+      const w = Math.max(240, stageEl.clientWidth || window.innerWidth);
+      const h = Math.max(160, stageEl.clientHeight || window.innerHeight * 0.65);
+      const aspect = Math.max(0.42, w / h);
       const isMobile = w < 768;
-      const fov = isMobile ? 48 : 45;
+      const isCompactH = h < 340;
+      const fov = isMobile ? (aspect < 0.7 ? 48 : 44) : 45;
       const halfTan = Math.tan((fov * Math.PI) / 360);
-      // Position camera close to the curved front face so cards fill the viewport dramatically
       const frontViewDesktop = radius + Math.max(2.7, panelHeight * 1.55);
-      const frontViewMobile = radius + Math.max(3.6, (panelWidth * 2.15) / (halfTan * aspect));
-      const minVerticalDist = radius + (panelHeight * 0.85) / halfTan;
+      const frontViewMobile = radius + Math.max(3.3, (panelWidth * 2.05) / (halfTan * aspect));
+      const minVerticalDist = radius + (panelHeight * (isCompactH ? 0.96 : 0.85)) / halfTan;
       const camZ = Math.max(minVerticalDist, isMobile ? frontViewMobile : frontViewDesktop);
       return { w, h, aspect, fov, camZ, isMobile };
     };
@@ -248,7 +262,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     const safeTexLimit = Math.min(maxTex, dims.isMobile ? 4096 : 8192);
     const tileW = Math.max(128, Math.floor(safeTexLimit / numPanels));
     const atlasW = tileW * numPanels;
-    const atlasH = Math.min(896, Math.max(320, Math.round(tileW * 1.45)));
+    const atlasH = Math.min(dims.isMobile ? 512 : 896, Math.max(256, Math.round(tileW * 1.45)));
 
     const atlas = document.createElement("canvas");
     atlas.width = atlasW;
@@ -293,6 +307,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
 
     const particles: Array<{
       mesh: Mesh;
+      program: Program;
       baseAngle: number;
       yPos: number;
       speed: number;
@@ -317,25 +332,46 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
         mode: gl.LINE_STRIP,
       });
       mesh.setParent(scene);
-      particles.push({ mesh, baseAngle: arc.baseAngle, yPos: arc.yPos, speed: arc.speed, radius: arc.radius });
+      particles.push({
+        mesh,
+        program: lineProgram,
+        baseAngle: arc.baseAngle,
+        yPos: arc.yPos,
+        speed: arc.speed,
+        radius: arc.radius,
+      });
     }
 
     const cameraAnim = { x: 0, y: 0, z: dims.camZ };
     const orbitScale = dims.isMobile ? 0.52 : 1;
     const totalSpin = -(Math.PI * 2 * FULL_TURNS);
 
+    let lastRotY = startRotY;
+    let lastCamX = 0;
+    let lastCamY = 0;
+    let lastCamZ = dims.camZ;
+
+    const wake = () => {
+      needsRender = true;
+      if (isActive && isInView && rafId === undefined) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+    wakeRef.current = wake;
+
     const tl = gsap.timeline({
+      onUpdate: wake,
       scrollTrigger: {
         trigger: trackEl,
         start: "top 120px",
         end: "bottom bottom",
         scrub: 1,
         invalidateOnRefresh: true,
+        onUpdate: wake,
       },
     });
     tlRef.current = tl;
 
-    // Sweeping SushCinematicCarousel 5-beat camera orbit scaled cleanly around the cylinder radius
     tl.to(cameraAnim, { x: 0, y: 0, z: dims.camZ, duration: 0.8, ease: "sine.inOut" })
       .to(cameraAnim, { x: 0, y: 3.4 * orbitScale, z: Math.max(radius + 2.1, dims.camZ * 0.9), duration: 1.4, ease: "power2.inOut" })
       .to(cameraAnim, { x: 1.4 * orbitScale, y: 1.4 * orbitScale, z: radius + 1.85, duration: 2.0, ease: "power1.inOut" })
@@ -345,29 +381,44 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     tl.to(scrollState, { rot: startRotY + totalSpin, duration: 8.5, ease: "none" }, 0);
     ScrollTrigger.refresh();
 
-    let lastRotY = startRotY;
     const updateDims = () => {
-      const prevW = dims.w;
-      dims = getResponsiveDims();
-      if (dims.isMobile && Math.abs(dims.w - prevW) < 2) return;
+      const next = getResponsiveDims();
+      if (Math.abs(next.w - dims.w) < 2 && Math.abs(next.h - dims.h) < 40 && dims.isMobile) return;
+      dims = next;
       renderer.setSize(dims.w, dims.h);
       camera.perspective({ fov: dims.fov, aspect: dims.aspect });
-      cameraAnim.z = dims.camZ;
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener("resize", updateDims, { passive: true });
-
-    const animate = () => {
-      if (!isActive) return;
-      if (!isInView) {
-        rafId = undefined;
-        return;
+      if (!tl.scrollTrigger || tl.scrollTrigger.progress === 0) {
+        cameraAnim.z = dims.camZ;
       }
-      rafId = requestAnimationFrame(animate);
+      ScrollTrigger.refresh();
+      wake();
+    };
 
-      dragOffsetRef.current += (dragTargetRef.current - dragOffsetRef.current) * 0.14;
+    const resizeObserver = new ResizeObserver(updateDims);
+    resizeObserver.observe(stageEl);
+
+    function animate() {
+      rafId = undefined;
+      if (!isActive || !isInView) return;
+
+      const dragDiff = dragTargetRef.current - dragOffsetRef.current;
+      const dragSettling = Math.abs(dragDiff) > 1e-4;
+      if (dragSettling) {
+        dragOffsetRef.current += dragDiff * 0.14;
+      } else {
+        dragOffsetRef.current = dragTargetRef.current;
+      }
+
       const rotY = scrollState.rot + dragOffsetRef.current;
       cylinderMesh.rotation.y = rotY;
+
+      const camMoved =
+        Math.abs(cameraAnim.x - lastCamX) > 1e-4 ||
+        Math.abs(cameraAnim.y - lastCamY) > 1e-4 ||
+        Math.abs(cameraAnim.z - lastCamZ) > 1e-4;
+      lastCamX = cameraAnim.x;
+      lastCamY = cameraAnim.y;
+      lastCamZ = cameraAnim.z;
 
       camera.position.set(cameraAnim.x, cameraAnim.y, cameraAnim.z);
       camera.lookAt([0, 0, 0]);
@@ -385,16 +436,19 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
         setActiveIndex(srcIdx);
       }
 
+      let particlesActive = false;
       particles.forEach((p) => {
         const targetOp = rotating ? Math.min(speed * 1.8, 0.22) : 0;
-        const curOp = p.mesh.program.uniforms.uOpacity.value as number;
-        p.mesh.program.uniforms.uOpacity.value = curOp + (targetOp - curOp) * 0.15;
+        const curOp = p.program.uniforms.uOpacity.value as number;
+        const nextOp = curOp + (targetOp - curOp) * 0.15;
+        p.program.uniforms.uOpacity.value = nextOp < 0.002 && targetOp === 0 ? 0 : nextOp;
+        if (p.program.uniforms.uOpacity.value > 0) particlesActive = true;
+
         if (rotating) {
           p.baseAngle += delta * p.speed * 1.5;
           const pos = p.mesh.geometry.attributes.position.data as Float32Array;
           for (let j = 0; j <= PARTICLE_SEGMENTS; j++) {
-            const t = j / PARTICLE_SEGMENTS;
-            const a = p.baseAngle + PARTICLE_ANGLE_SPAN * t;
+            const a = p.baseAngle + PARTICLE_ANGLE_SPAN * (j / PARTICLE_SEGMENTS);
             pos[j * 3] = Math.sin(a) * p.radius;
             pos[j * 3 + 1] = p.yPos;
             pos[j * 3 + 2] = Math.cos(a) * p.radius;
@@ -403,20 +457,40 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
         }
       });
 
-      renderer.render({ scene, camera });
-    };
+      if (needsRender || rotating || dragSettling || camMoved || particlesActive) {
+        renderer.render({ scene, camera });
+        needsRender = false;
+      }
+
+      // Sleep rAF loop completely once motion and fade-outs settle
+      if (rotating || dragSettling || camMoved || particlesActive) {
+        rafId = requestAnimationFrame(animate);
+      }
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         isInView = entry.isIntersecting;
-        if (isInView && isActive && rafId === undefined) animate();
+        if (isInView) wake();
       },
       { threshold: 0 }
     );
     observer.observe(canvasEl);
-    animate();
+    wake();
+
+    // Coalesce GPU texture uploads so 23 image loads only trigger ~3-4 texImage2D calls
+    const flushTexture = () => {
+      if (!isActive) return;
+      if (uploadTimer !== undefined) return;
+      uploadTimer = window.setTimeout(() => {
+        uploadTimer = undefined;
+        if (!isActive) return;
+        textureObj.needsUpdate = true;
+        wake();
+      }, 64);
+    };
 
     const imageTags: HTMLImageElement[] = [];
     const paintPanel = (idx: number, imgEl: HTMLImageElement) => {
@@ -424,12 +498,12 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
       const x0 = Math.floor((idx / numPanels) * atlasW);
       const x1 = Math.floor(((idx + 1) / numPanels) * atlasW);
       drawPlateCover(ctx, imgEl, x0, 0, x1 - x0, atlasH);
-      textureObj.needsUpdate = true;
+      flushTexture();
     };
 
     const byUrl = new Map<string, HTMLImageElement>();
     panels.forEach((panel, idx) => {
-      const src = toAtlasImageUrl(panel.project.image!);
+      const src = toAtlasImageUrl(panel.project.image!, dims.isMobile);
       const existing = byUrl.get(src);
       if (existing) {
         if (existing.complete && existing.naturalWidth > 0) paintPanel(idx, existing);
@@ -456,7 +530,8 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
       if (!isDraggingRef.current) return;
       const dx = e.clientX - startX;
       movedDistRef.current = Math.max(movedDistRef.current, Math.abs(dx));
-      dragTargetRef.current = startTarget + (dx / Math.max(240, stageEl.clientWidth)) * Math.PI * 1.4;
+      dragTargetRef.current = startTarget + (dx / Math.max(220, stageEl.clientWidth)) * Math.PI * 1.4;
+      wake();
     };
     const onPointerUp = () => {
       isDraggingRef.current = false;
@@ -464,15 +539,19 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     stageEl.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", onPointerUp, { passive: true });
 
     return () => {
       isActive = false;
+      wakeRef.current = null;
       if (rafId !== undefined) cancelAnimationFrame(rafId);
+      if (uploadTimer !== undefined) clearTimeout(uploadTimer);
       observer.disconnect();
-      window.removeEventListener("resize", updateDims);
+      resizeObserver.disconnect();
       stageEl.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
       imageTags.forEach((img) => {
         img.onload = null;
         img.src = "";
@@ -481,7 +560,12 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
       tl.kill();
       if (tlRef.current === tl) tlRef.current = null;
       geometry.remove();
-      particles.forEach((p) => p.mesh.geometry.remove());
+      program.remove();
+      if (textureObj.texture) gl.deleteTexture(textureObj.texture);
+      particles.forEach((p) => {
+        p.mesh.geometry.remove();
+        p.program.remove();
+      });
     };
   }, [panels]);
 
@@ -494,8 +578,8 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     const total = sourceProjects.length;
     const clamped = ((nextIdx % total) + total) % total;
     dragTargetRef.current = 0;
+    wakeRef.current?.();
 
-    // One panel step along the FULL_TURNS runway lands dead-center on panel `clamped`
     const panelProgress = clamped / (panels.length * FULL_TURNS);
     const startY = st ? st.start : track.getBoundingClientRect().top + window.scrollY - 120;
     const endY = st ? st.end : track.getBoundingClientRect().top + window.scrollY + Math.max(1, track.offsetHeight - window.innerHeight);
@@ -515,10 +599,10 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     <section
       ref={trackRef}
       aria-label="Projects 3D Cylinder Showcase"
-      className="relative w-full h-[380svh] sm:h-[460svh] bg-paper"
+      className="relative w-full h-[360svh] sm:h-[440svh] bg-paper"
     >
-      <div className="sticky top-[68px] sm:top-[76px] h-[calc(100svh-68px)] sm:h-[calc(100svh-76px)] w-full flex flex-col justify-between bg-paper overflow-hidden pb-4 sm:pb-6">
-        <div className="flex items-center justify-between pt-2 sm:pt-3 meta-label text-muted shrink-0">
+      <div className="sticky top-[68px] sm:top-[76px] h-[calc(100svh-68px)] sm:h-[calc(100svh-76px)] w-full flex flex-col justify-between bg-paper overflow-hidden pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-6">
+        <div className="flex items-center justify-between pt-1.5 sm:pt-3 meta-label text-muted shrink-0">
           <span className="tabular-nums text-ink">
             {String(activeIndex + 1).padStart(2, "0")} / {String(sourceProjects.length).padStart(2, "0")}
           </span>
@@ -545,15 +629,17 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
           <canvas ref={canvasRef} className="w-full h-full block" />
         </div>
 
-        <div className="shrink-0 border-t border-hairline pt-2.5 sm:pt-4 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-5 bg-paper">
+        <div className="shrink-0 border-t border-hairline pt-2 sm:pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-5 bg-paper">
           <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <span className="font-serif text-lg sm:text-2xl text-terracotta tabular-nums">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="font-serif text-base min-[380px]:text-lg sm:text-2xl text-terracotta tabular-nums">
                 {activeProject.index}
               </span>
-              <span className="meta-label text-muted truncate">{activeProject.category}</span>
+              <span className="meta-label text-muted truncate text-[0.625rem] sm:text-[0.6875rem]">
+                {activeProject.category}
+              </span>
             </div>
-            <h2 className="font-serif text-xl sm:text-3xl md:text-4xl text-ink font-normal leading-tight truncate">
+            <h2 className="font-serif text-xl min-[380px]:text-2xl sm:text-3xl md:text-4xl text-ink font-normal leading-tight truncate">
               {activeProject.title}
             </h2>
             <p className="body-sm text-body text-xs sm:text-[0.9375rem] line-clamp-1 max-w-[58ch]">
@@ -561,13 +647,13 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-3 shrink-0">
             <div className="inline-flex items-center rounded-pill border border-hairline-strong bg-paper-soft overflow-hidden">
               <button
                 type="button"
                 onClick={() => stepToIndex(activeIndex - 1)}
                 aria-label="Previous project"
-                className="px-3 sm:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
+                className="px-2.5 min-[380px]:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
               >
                 ←
               </button>
@@ -575,7 +661,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
                 type="button"
                 onClick={() => stepToIndex(activeIndex + 1)}
                 aria-label="Next project"
-                className="px-3 sm:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
+                className="px-2.5 min-[380px]:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
               >
                 →
               </button>
@@ -583,7 +669,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
 
             <Link
               href={`/work/${activeProject.slug}`}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase transition-colors min-h-[38px] sm:min-h-[40px]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 min-[380px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta text-[0.625rem] min-[380px]:text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase transition-colors min-h-[38px] sm:min-h-[40px] whitespace-nowrap"
             >
               <span>CASE STUDY</span>
               <span aria-hidden="true">→</span>
@@ -594,7 +680,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
                 href={activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-pill border border-hairline-strong hover:border-ink bg-paper-soft text-ink text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider transition-colors min-h-[38px] sm:min-h-[40px]"
+                className="inline-flex items-center gap-1 px-2.5 min-[380px]:px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-pill border border-hairline-strong hover:border-ink bg-paper-soft text-ink text-[0.625rem] min-[380px]:text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider transition-colors min-h-[38px] sm:min-h-[40px] whitespace-nowrap"
               >
                 <span>OPEN</span>
                 <span aria-hidden="true">↗</span>
