@@ -319,13 +319,13 @@ export function Act01Arrival() {
               <span className="block overflow-hidden pb-3">
                 <span ref={line2Ref} className="block will-change-transform">
                   made by{" "}
-                  <em className="relative inline-block font-serif italic font-medium text-terracotta pr-[0.04em]">
+                  <em className="relative inline-block font-serif italic font-medium text-hero-hand pr-[0.04em]">
                     hand.
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 180 14"
                       preserveAspectRatio="none"
-                      className="absolute left-0 -bottom-[0.04em] w-full h-[0.14em] text-terracotta/85 pointer-events-none"
+                      className="absolute left-0 -bottom-[0.04em] w-full h-[0.14em] text-hero-hand/85 pointer-events-none"
                     >
                       <path
                         ref={handStrokeRef}

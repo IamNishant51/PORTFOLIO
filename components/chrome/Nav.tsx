@@ -1,31 +1,158 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
+
+function buildCapsuleRefractionMap(width: number, height: number, bezel = 16): string {
+  const w = Math.max(120, Math.round(width));
+  const h = Math.max(40, Math.round(height));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "";
+
+  const img = ctx.createImageData(w, h);
+  const data = img.data;
+  const hw = w / 2;
+  const hh = h / 2;
+  const r = hh;
+
+  const sdf = (x: number, y: number) => {
+    const qx = Math.abs(x - hw) - (hw - r);
+    const qy = Math.abs(y - hh) - (hh - r);
+    const ox = Math.max(qx, 0);
+    const oy = Math.max(qy, 0);
+    return Math.min(Math.max(qx, qy), 0) + Math.hypot(ox, oy) - r;
+  };
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      const distIn = -sdf(x + 0.5, y + 0.5);
+      let dx = 0;
+      let dy = 0;
+
+      if (distIn >= 0 && distIn < bezel) {
+        const t = distIn / bezel;
+        // Convex glass edge curve: strong refraction near the rim, flattening smoothly into the plateau
+        const mag = Math.pow(1 - t, 1.5);
+        const gx = sdf(x + 1.5, y + 0.5) - sdf(x - 0.5, y + 0.5);
+        const gy = sdf(x + 0.5, y + 1.5) - sdf(x + 0.5, y - 0.5);
+        const len = Math.hypot(gx, gy) || 1;
+        dx = (gx / len) * mag;
+        dy = (gy / len) * mag;
+      }
+
+      data[idx] = Math.round(128 + dx * 127);
+      data[idx + 1] = Math.round(128 + dy * 127);
+      data[idx + 2] = 128;
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  return canvas.toDataURL("image/png");
+}
 
 export function Nav() {
   const pathname = usePathname();
   const router = useRouter();
-  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
+  const leftGroupRef = useRef<HTMLAnchorElement>(null);
+  const centerNavRef = useRef<HTMLElement>(null);
+  const rightGroupRef = useRef<HTMLDivElement>(null);
+  const mobileBtnRef = useRef<HTMLButtonElement>(null);
+  const shiftRef = useRef<{ x: number }>({ x: 0 });
+  const isScrolledRef = useRef(false);
   const [activeSection, setActiveSection] = useState<string>("arrival");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dispMapUrl, setDispMapUrl] = useState<string>("");
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 30);
-          ticking = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const computeShift = () => {
+      const hdr = headerRef.current;
+      const glass = glassRef.current;
+      if (!hdr || !glass) return 0;
+      const vw = hdr.clientWidth;
+      const gw = glass.offsetWidth;
+      const padOuter = window.innerWidth >= 768 ? 48 : 24;
+      const padInner = window.innerWidth >= 640 ? 26 : 18;
+      return Math.max(0, (vw - gw) / 2 + padInner - padOuter);
+    };
+
+    const applyImmediate = (active: boolean) => {
+      const s = active ? shiftRef.current.x : 0;
+      const y = active ? 2 : 0;
+      if (glassRef.current) {
+        gsap.set(glassRef.current, { opacity: active ? 1 : 0, scaleX: active ? 1 : 1.04, y: active ? 0 : -4 });
+      }
+      if (leftGroupRef.current) gsap.set(leftGroupRef.current, { x: s, y });
+      if (rightGroupRef.current) gsap.set(rightGroupRef.current, { x: -s, y });
+      if (centerNavRef.current) gsap.set(centerNavRef.current, { y });
+      if (mobileBtnRef.current) gsap.set(mobileBtnRef.current, { x: -s, y });
+    };
+
+    const morphTo = (active: boolean) => {
+      isScrolledRef.current = active;
+      shiftRef.current.x = computeShift();
+      if (reduced) {
+        applyImmediate(active);
+        return;
+      }
+      const s = active ? shiftRef.current.x : 0;
+      const y = active ? 2 : 0;
+      const duration = active ? 0.72 : 0.62;
+      const ease = "power3.out";
+
+      if (glassRef.current) {
+        gsap.to(glassRef.current, {
+          opacity: active ? 1 : 0,
+          scaleX: active ? 1 : 1.04,
+          y: active ? 0 : -4,
+          duration,
+          ease,
+          overwrite: "auto",
         });
-        ticking = true;
+      }
+      if (leftGroupRef.current) {
+        gsap.to(leftGroupRef.current, { x: s, y, duration, ease, overwrite: "auto" });
+      }
+      if (rightGroupRef.current) {
+        gsap.to(rightGroupRef.current, { x: -s, y, duration, ease, overwrite: "auto" });
+      }
+      if (centerNavRef.current) {
+        gsap.to(centerNavRef.current, { y, duration, ease, overwrite: "auto" });
+      }
+      if (mobileBtnRef.current) {
+        gsap.to(mobileBtnRef.current, { x: -s, y, duration, ease, overwrite: "auto" });
       }
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+
+    shiftRef.current.x = computeShift();
+    const initialActive = window.scrollY > 24;
+    isScrolledRef.current = initialActive;
+    applyImmediate(initialActive);
+
+    const st = ScrollTrigger.create({
+      start: 24,
+      end: "max",
+      onEnter: () => morphTo(true),
+      onLeaveBack: () => morphTo(false),
+    });
+
+    const onResize = () => {
+      shiftRef.current.x = computeShift();
+      applyImmediate(isScrolledRef.current);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
     // IntersectionObserver for active section detection (zero layout reflow)
     const sections = ["arrival", "work", "sea", "about", "studio", "contact"];
@@ -46,9 +173,28 @@ export function Nav() {
     });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      st.kill();
+      window.removeEventListener("resize", onResize);
+      gsap.killTweensOf([
+        glassRef.current,
+        leftGroupRef.current,
+        rightGroupRef.current,
+        centerNavRef.current,
+        mobileBtnRef.current,
+      ]);
       observer.disconnect();
     };
+  }, []);
+
+  // Build capsule SDF lens refraction map matching capsule dimensions
+  useEffect(() => {
+    const updateMap = () => {
+      const gw = glassRef.current?.offsetWidth ?? Math.min(window.innerWidth - 32, 1120);
+      setDispMapUrl(buildCapsuleRefractionMap(Math.min(gw, 560), 54, 15));
+    };
+    updateMap();
+    window.addEventListener("resize", updateMap, { passive: true });
+    return () => window.removeEventListener("resize", updateMap);
   }, []);
 
   // Lock body scroll and pause Lenis when mobile sheet is open
@@ -81,54 +227,59 @@ export function Nav() {
 
   const isWorkRoute = pathname === "/projects" || pathname.startsWith("/work");
 
-  // Clear optical Liquid Glass when scrolled (no opaque white fill, no border line)
-  const navBg = mobileMenuOpen
-    ? "bg-paper border-b border-hairline/75"
-    : scrolled
-    ? "nav-liquid-glass"
-    : "bg-transparent";
-
   return (
     <>
-      <svg
-        className="absolute w-0 h-0 pointer-events-none"
-        aria-hidden="true"
-      >
-        <defs>
-          <filter
-            id="nav-liquid-glass"
-            x="-8%"
-            y="-8%"
-            width="116%"
-            height="116%"
-            colorInterpolationFilters="sRGB"
-          >
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.004 0.016"
-              numOctaves="2"
-              seed="7"
-              result="noise"
-            />
-            <feGaussianBlur in="noise" stdDeviation="7" result="lens" />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="lens"
-              scale="24"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
+      {dispMapUrl && (
+        <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+          <defs>
+            <filter
+              id="nav-liquid-glass"
+              x="-4%"
+              y="-18%"
+              width="108%"
+              height="136%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feImage
+                href={dispMapUrl}
+                x="0%"
+                y="0%"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="none"
+                result="dispMap"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="dispMap"
+                scale="22"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
+      )}
       <header
-        className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-[background,box-shadow,backdrop-filter] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${navBg}`}
+        ref={headerRef}
+        className={`fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 ${
+          mobileMenuOpen ? "bg-paper border-b border-hairline/75" : ""
+        }`}
       >
-        <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
+        {!mobileMenuOpen && (
+          <div
+            ref={glassRef}
+            aria-hidden="true"
+            className="absolute inset-x-0 mx-auto top-[11px] w-[calc(100%-24px)] sm:w-[calc(100%-48px)] max-w-[1120px] h-[54px] rounded-[27px] pointer-events-none nav-liquid-glass will-change-transform"
+            style={{ opacity: 0 }}
+          />
+        )}
+        <div className="relative z-10 h-full px-6 md:px-12 flex items-center justify-between">
         {/* Left: Name */}
         <Link
+          ref={leftGroupRef}
           href="/"
-          className="flex items-center group focus-visible:outline-ink focus-visible:outline-2"
+          className="flex items-center group focus-visible:outline-ink focus-visible:outline-2 will-change-transform"
           aria-label={`${profile.name} — Home`}
         >
           <span
@@ -142,7 +293,8 @@ export function Nav() {
 
         {/* Center: Editorial Nav Links (Desktop) */}
         <nav
-          className="hidden md:flex items-center gap-6 lg:gap-8 text-[0.875rem] font-medium text-ink transition-colors"
+          ref={centerNavRef}
+          className="hidden md:flex items-center gap-6 lg:gap-8 text-[0.875rem] font-medium text-ink transition-colors will-change-transform"
           aria-label="Primary navigation"
         >
           <Link
@@ -190,11 +342,11 @@ export function Nav() {
         </nav>
 
         {/* Right: Resume Pill Button & Colophon Link */}
-        <div className="hidden md:flex items-center gap-4">
+        <div ref={rightGroupRef} className="hidden md:flex items-center gap-4 will-change-transform">
           <Link
             href="/colophon"
             className={`meta-label transition-colors text-[0.6875rem] ${
-              isDark ? "text-white/60 hover:text-white" : "text-muted hover:text-ink"
+              isDark ? "text-white/60 hover:text-white" : "text-ink-soft hover:text-terracotta"
             }`}
           >
             Colophon
@@ -206,7 +358,7 @@ export function Nav() {
             className={`inline-flex items-center justify-center px-4 py-2 border rounded-pill text-[0.8125rem] font-medium transition-[transform,border-color,background-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] ${
               isDark
                 ? "border-white/25 text-on-dark hover:border-white hover:bg-white/10"
-                : "border-hairline-strong text-ink hover:border-ink hover:bg-paper-soft"
+                : "border-ink/25 bg-paper-soft/45 text-ink hover:border-ink hover:bg-paper-soft/80"
             }`}
           >
             <span>Résumé</span>
@@ -218,12 +370,11 @@ export function Nav() {
 
         {/* Mobile menu button (44x44px accessible touch target) */}
         <button
+          ref={mobileBtnRef}
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`md:hidden flex flex-col justify-center items-center w-11 h-11 border rounded-xs focus-visible:outline-ink focus-visible:outline-2 transition-colors ${
-            isDark
-              ? "border-white/20 bg-white/10"
-              : "border-hairline-strong bg-paper-soft"
+          className={`md:hidden flex flex-col justify-center items-center w-11 h-11 border focus-visible:outline-ink focus-visible:outline-2 transition-[border-radius,background-color] duration-300 will-change-transform ${
+            !mobileMenuOpen ? "rounded-full border-ink/20 bg-paper-soft/45" : "rounded-xs border-hairline-strong bg-paper-soft"
           }`}
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"

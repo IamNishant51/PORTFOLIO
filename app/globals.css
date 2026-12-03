@@ -23,6 +23,7 @@
   --color-sand: #DDD0B8;
   --color-sand-deep: #BFA882;
   --color-terracotta: #C25A3D;
+  --color-hero-hand: #274557;
   --color-rose: #D9B4A9;
   --color-navy: #1E2631;
   --color-success: #4F6E47;
@@ -124,20 +125,23 @@ html[data-route="work"] {
   background-color: var(--color-paper-static);
 }
 
-/* Apple-style optical Liquid Glass navigation surface (zero opaque fill, zero border/drop-shadow line) */
+/* Apple-style optical Liquid Glass floating capsule (100% GPU-composited fixed shell, SDF bevel refraction) */
 .nav-liquid-glass {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-paper-soft) 14%, transparent) 0%,
-    color-mix(in srgb, var(--color-paper-soft) 2%, transparent) 55%,
-    color-mix(in srgb, var(--color-paper-soft) 10%, transparent) 100%
+    color-mix(in srgb, var(--color-paper-soft) 56%, transparent) 0%,
+    color-mix(in srgb, var(--color-paper-soft) 38%, transparent) 52%,
+    color-mix(in srgb, var(--color-paper-soft) 48%, transparent) 100%
   );
-  -webkit-backdrop-filter: blur(4px) saturate(1.9) contrast(1.08) brightness(1.03);
-  backdrop-filter: url(#nav-liquid-glass) blur(3.5px) saturate(1.9) contrast(1.08) brightness(1.03);
+  -webkit-backdrop-filter: blur(12px) saturate(1.85) contrast(1.06) brightness(1.06);
+  backdrop-filter: url(#nav-liquid-glass) blur(10px) saturate(1.9) contrast(1.06) brightness(1.06);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-on-ink) 65%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--color-on-ink) 28%, transparent);
-  text-shadow: 0 1px 10px color-mix(in srgb, var(--color-paper) 65%, transparent);
+    inset 0 1.5px 1px color-mix(in srgb, var(--color-on-ink) 92%, transparent),
+    inset 0 -1.5px 2px color-mix(in srgb, var(--color-on-ink) 52%, transparent),
+    inset 1.5px 0 1.5px color-mix(in srgb, var(--color-on-ink) 60%, transparent),
+    inset -1.5px 0 1.5px color-mix(in srgb, var(--color-on-ink) 60%, transparent),
+    0 12px 34px -14px color-mix(in srgb, var(--color-ink) 16%, transparent),
+    0 2px 8px -2px color-mix(in srgb, var(--color-ink) 6%, transparent);
 }
 
 .fade-to-paper-bottom {
