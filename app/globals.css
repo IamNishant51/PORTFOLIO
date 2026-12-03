@@ -124,6 +124,46 @@ html[data-route="work"] {
   background-color: var(--color-paper-static);
 }
 
+/* Apple-style optical Liquid Glass navigation surface (zero opaque fill, zero border/drop-shadow line) */
+.nav-liquid-glass {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-paper-soft) 14%, transparent) 0%,
+    color-mix(in srgb, var(--color-paper-soft) 2%, transparent) 55%,
+    color-mix(in srgb, var(--color-paper-soft) 10%, transparent) 100%
+  );
+  -webkit-backdrop-filter: blur(4px) saturate(1.9) contrast(1.08) brightness(1.03);
+  backdrop-filter: url(#nav-liquid-glass) blur(3.5px) saturate(1.9) contrast(1.08) brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-on-ink) 65%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-on-ink) 28%, transparent);
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--color-paper) 65%, transparent);
+}
+
+.fade-to-paper-bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-paper-static) 10%, transparent) 22%,
+    color-mix(in srgb, var(--color-paper-static) 38%, transparent) 48%,
+    color-mix(in srgb, var(--color-paper-static) 76%, transparent) 74%,
+    var(--color-paper-static) 95%,
+    var(--color-paper-static) 100%
+  );
+}
+
+.fade-from-paper-top {
+  background: linear-gradient(
+    to bottom,
+    var(--color-paper-static) 0%,
+    var(--color-paper-static) 10%,
+    color-mix(in srgb, var(--color-paper-static) 78%, transparent) 32%,
+    color-mix(in srgb, var(--color-paper-static) 40%, transparent) 58%,
+    color-mix(in srgb, var(--color-paper-static) 12%, transparent) 82%,
+    transparent 100%
+  );
+}
+
 [data-hairline="folio"] {
   --hl-plate: var(--color-paper-soft);
   --hl-edge: var(--color-muted);

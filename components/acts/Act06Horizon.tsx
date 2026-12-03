@@ -85,10 +85,10 @@ export function Act06Horizon() {
       className="relative min-h-[92svh] w-full pt-20 sm:pt-28 md:pt-32 pb-[max(2rem,env(safe-area-inset-bottom))] sm:pb-[max(2.5rem,env(safe-area-inset-bottom))] bg-paper-static overflow-hidden flex flex-col justify-between"
       aria-label="Act 06: The Horizon and Footer"
     >
-      {/* Background horizon plate with soft top veil — desktop */}
+      {/* Background horizon plate — desktop */}
       <div
         ref={plateRef}
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0 scale-[1.03] will-change-transform hidden md:block"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-45 z-0 scale-[1.03] will-change-transform hidden md:block"
       >
         <Image
           src="https://ik.imagekit.io/9pfz6g8ri/footer.png"
@@ -97,13 +97,13 @@ export function Act06Horizon() {
           sizes="100vw"
           className="object-cover object-bottom"
         />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: "linear-gradient(to bottom, var(--color-paper-static) 0%, transparent 28%)",
-          }}
-        />
       </div>
+
+      {/* Fixed top dissolve veil (outside parallax plateRef so no edge ever shows) */}
+      <div
+        className="absolute inset-x-0 top-0 h-[44%] min-h-[240px] pointer-events-none z-10 fade-from-paper-top hidden md:block"
+        aria-hidden="true"
+      />
 
       {/* Birds drifting in flight — desktop only */}
       <div

@@ -280,6 +280,12 @@ export function Act01Arrival() {
         />
       </div>
 
+      {/* Seamless bottom dissolve into #FEFEF9 paper */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-44 sm:h-56 md:h-64 pointer-events-none z-[15] fade-to-paper-bottom"
+        aria-hidden="true"
+      />
+
       {/* Heron floating top right */}
       <div
         ref={heronRef}

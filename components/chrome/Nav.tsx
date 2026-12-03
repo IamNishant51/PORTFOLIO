@@ -81,17 +81,48 @@ export function Nav() {
 
   const isWorkRoute = pathname === "/projects" || pathname.startsWith("/work");
 
-  // Translucent warm-linen nav bar when scrolled so underlying plates stay crisp
+  // Clear optical Liquid Glass when scrolled (no opaque white fill, no border line)
   const navBg = mobileMenuOpen
     ? "bg-paper border-b border-hairline/75"
     : scrolled
-    ? "bg-paper/82 backdrop-blur-md border-b border-hairline/70"
-    : "bg-transparent border-b border-transparent";
+    ? "nav-liquid-glass"
+    : "bg-transparent";
 
   return (
     <>
+      <svg
+        className="absolute w-0 h-0 pointer-events-none"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter
+            id="nav-liquid-glass"
+            x="-8%"
+            y="-8%"
+            width="116%"
+            height="116%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.004 0.016"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="7" result="lens" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="lens"
+              scale="24"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
       <header
-        className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${navBg}`}
+        className={`fixed top-0 left-0 right-0 h-[72px] z-50 transition-[background,box-shadow,backdrop-filter] duration-[var(--dur-base)] ease-[var(--ease-smooth)] ${navBg}`}
       >
         <div className="max-w-[1440px] mx-auto h-full px-6 md:px-12 flex items-center justify-between">
         {/* Left: Name */}
