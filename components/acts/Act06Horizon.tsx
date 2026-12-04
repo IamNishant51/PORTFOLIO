@@ -8,7 +8,6 @@ import { gsap } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
-import { HairlineFolio } from "@/components/primitives/HairlineFolio";
 
 export function Act06Horizon() {
   const containerRef = useRef<HTMLElement>(null);
@@ -176,14 +175,12 @@ export function Act06Horizon() {
             </div>
           </div>
 
-          {/* Right: Interactive Hairline Folio + Editorial Dispatch Note */}
+          {/* Right: Editorial Dispatch Note */}
           <div className="lg:col-span-4 flex flex-col gap-5 lg:mb-2">
-            <HairlineFolio />
-
             <div className="flex flex-col gap-4 border-t border-hairline-strong pt-5">
               <span className="meta-label text-muted">DISPATCH · {profile.location.toUpperCase()}</span>
               <p className="body-sm text-body leading-relaxed">
-                {profile.status}. Explore full system breakdowns in Work or the interactive pass on About.
+                Open to full-stack and creative-engineering roles. Based in Pune, working remotely.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link

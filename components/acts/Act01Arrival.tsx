@@ -345,8 +345,8 @@ export function Act01Arrival() {
               ref={subRef}
               className="body-editorial text-body text-lg md:text-xl max-w-[58ch] leading-relaxed"
             >
-              Full-stack developer and agentic systems engineer. I build interfaces,
-              developer tools, and the coding agents that use them.
+              I build interfaces, developer tools, and local-first coding agents.
+              15+ shipped tools with 10,340 community downloads.
             </p>
 
             {/* CTAs */}

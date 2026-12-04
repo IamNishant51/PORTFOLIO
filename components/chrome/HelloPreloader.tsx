@@ -4,12 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 
-const SESSION_KEY = "hello-preloader-seen";
 const HELLO_PENDING_ATTR = "helloPending";
 
 /**
- * First-visit "Hello" preloader using GSAP + an SVG mask aperture.
- * Activated before paint only when JS runs on a fresh session with motion allowed.
+ * Initial load & browser reload "Hello" preloader using GSAP + an SVG mask aperture.
+ * RootLayout stays mounted across client links, so this replays only on hard load/reload.
  */
 export function HelloPreloader() {
   const maskId = useId().replace(/:/g, "");
@@ -72,11 +71,6 @@ export function HelloPreloader() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: () => {
-          try {
-            sessionStorage.setItem(SESSION_KEY, "1");
-          } catch {
-            // Ignore private-browsing storage restrictions
-          }
           delete root.dataset[HELLO_PENDING_ATTR];
           lenis?.start();
           setDone(true);
@@ -147,7 +141,6 @@ export function HelloPreloader() {
 
     return () => {
       ctx.revert();
-      delete root.dataset[HELLO_PENDING_ATTR];
       lenis?.start();
     };
   }, []);

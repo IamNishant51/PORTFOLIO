@@ -10,16 +10,16 @@ export const timeline: TimelineEntry[] = [
   {
     years: "2024 — Present",
     title: "Full-Stack Developer",
-    body: "Building modern web applications with React, Next.js and TypeScript. Creating VS Code extensions that improve developer productivity.",
+    body: "Shipping Next.js and TypeScript web applications, VS Code extensions, and local-first AI coding agents.",
   },
   {
     years: "2023",
     title: "Frontend Developer",
-    body: "Modern frontend frameworks and tooling. Started contributing to open source and building developer tools.",
+    body: "Built open-source UI libraries and developer tools in React and TypeScript.",
   },
   {
     years: "2022",
     title: "Learning journey",
-    body: "Learned JavaScript and React, built projects to solidify fundamentals.",
+    body: "Learned JavaScript and React by building and shipping small web applications from scratch.",
   },
 ];

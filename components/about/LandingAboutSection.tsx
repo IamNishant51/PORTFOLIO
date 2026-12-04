@@ -294,7 +294,7 @@ export function LandingAboutSection() {
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-hairline-strong bg-ink text-on-ink font-semibold font-mono text-[0.8125rem] tracking-wider uppercase hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] whitespace-nowrap self-start md:self-end group shadow-sm focus-visible:outline-ink focus-visible:outline-2"
                 aria-label="Explore full dossier on Nishant Unavane"
               >
-                <span>EXPLORE FULL DOSSIER</span>
+                <span>ABOUT &amp; PROCESS</span>
                 <span
                   className="transition-transform group-hover:translate-x-1"
                   aria-hidden="true"

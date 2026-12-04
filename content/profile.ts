@@ -29,7 +29,7 @@ export const profile: Profile = {
   rolePrimary: "Full-Stack Developer & Agentic AI Systems Engineer",
   roleShort: "Full-Stack Developer",
   location: "Pune, India",
-  status: "Available for high-impact roles & creative engineering",
+  status: "Open to full-stack and creative-engineering roles. Working remotely.",
   email: "nishantunawne0007@gmail.com",
   github: "https://github.com/IamNishant51",
   linkedin: "https://www.linkedin.com/in/nishant-unavane-008291275/",

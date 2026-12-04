@@ -56,7 +56,7 @@ export const aboutData: AboutData = {
   location: "Pune, Maharashtra, India",
   coordinates: "18°31'12\" N · 73°51'22\" E",
   role: "Full-Stack Developer & Agentic AI Systems Engineer",
-  status: "Open to high-impact technical roles & creative engineering collaborations",
+  status: "Open to full-stack and creative-engineering roles. Based in Pune, working remotely.",
   emails: {
     primary: "nishantunawne0007@gmail.com",
     secondary: "anonymouslucifer400@gmail.com",
@@ -70,9 +70,9 @@ export const aboutData: AboutData = {
   bioLead:
     "An engineer who treats software like editorial printmaking: local-first runtimes, persistent cognitive graphs, and typography with architectural weight.",
   bioParagraphs: [
-    "Born on January 3, 2006 in Pune, India, Nishant Unavane builds autonomous coding agents, VS Code context engines, and typographic web applications. His engineering centers on a simple conviction: tools should think with you, preserve privacy by default, and never waste a millisecond of your focus.",
-    "Across published developer tools like Carto, Ollama Agent, and the Atlas MCP Server (33 tools in one runtime), his software has earned over 10,340 community downloads and active use by engineers demanding offline-first autonomy.",
-    "His interface craft balances classical proportion with modern runtime mechanics: fluid GSAP scroll choreographies, Three.js spatial simulations, and rigorous Next.js architectures that load instantly and perform without drift.",
+    "Born on January 3, 2006 in Pune, India, I build autonomous coding agents, VS Code context engines, and typographic web applications. Good developer tools think alongside the engineer, stay private on disk, and get out of the way.",
+    "Across published tools like Carto, Ollama Agent, and the Atlas MCP Server (33 tools in one runtime), my software has crossed 10,340 community downloads from developers who prefer offline-first workflows.",
+    "My interface work pairs classical typographic proportion with fast runtimes: scroll-driven GSAP choreographies, Three.js simulations, and Next.js applications tuned for low latency.",
   ],
   metrics: [
     {
@@ -107,7 +107,7 @@ export const aboutData: AboutData = {
       index: "02",
       title: "Memory Over Storage",
       statement:
-        "Agents do not need larger context dumps; they need cognitive memory graphs that resolve conflicts, track temporal state, and learn over time.",
+        "Agents improve when cognitive memory graphs resolve conflicts, track temporal state, and learn across runs.",
     },
     {
       index: "03",

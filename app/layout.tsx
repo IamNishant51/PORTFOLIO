@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const personJsonLd = generatePersonJsonLd();
-  const helloInitScript = `try{if(!sessionStorage.getItem('hello-preloader-seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.helloPending='1'}}catch(e){}`;
+  const helloInitScript = `try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.helloPending='1'}}catch(e){}`;
 
   return (
     <html
