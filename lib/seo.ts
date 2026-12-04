@@ -7,7 +7,7 @@ const siteUrl = "https://nishantunavane.qzz.io";
 export function getSiteMetadata(title?: string, description?: string): Metadata {
   const pageTitle = title
     ? `${title} — ${profile.name}`
-    : `${profile.name} — Full-Stack Developer & Agentic Systems Engineer`;
+    : profile.name;
   const pageDescription =
     description ||
     "Full-stack web applications, VS Code extensions, and autonomous agent systems engineered with Next.js, React 19, TypeScript, and modern MCP tooling.";
