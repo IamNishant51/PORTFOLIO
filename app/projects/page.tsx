@@ -28,9 +28,9 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-paper text-ink pt-28 sm:pt-36 pb-20 sm:pb-28">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10 md:gap-14">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-4 md:gap-6">
         {/* Top Utility Bar */}
-        <div className="flex items-center justify-between border-b border-hairline pb-4">
+        <div className="flex items-center justify-between">
           <Link
             href="/"
             className="meta-label text-ink hover:text-terracotta transition-colors inline-flex items-center gap-2 py-2 pr-3 min-h-[44px]"
@@ -43,30 +43,7 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        {/* Asymmetric Editorial Masthead */}
-        <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-4">
-          <div className="lg:col-span-8 flex flex-col gap-4">
-            <span className="meta-label text-terracotta">INDEX · SELECTED WORK</span>
-            <h1 className="display-mega text-ink font-normal leading-[0.92]">
-              Systems built,
-              <br />
-              <em className="font-serif">still maintained.</em>
-            </h1>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-col gap-5 border-t border-hairline-strong pt-5">
-            <p className="body-sm text-body leading-relaxed">
-              {profile.subPositioning}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 meta-label text-ink-soft pt-1">
-              <span>{String(projects.length).padStart(2, "0")} FLAGSHIPS</span>
-              <span className="text-hairline-strong" aria-hidden="true">·</span>
-              <span>{String(experiments.length).padStart(2, "0")} FIELD NOTES</span>
-              <span className="text-hairline-strong" aria-hidden="true">·</span>
-              <span className="text-terracotta">10,340+ DOWNLOADS</span>
-            </div>
-          </div>
-        </header>
+        <h1 className="sr-only">Selected Works</h1>
 
         {/* Interactive Editorial Catalogue */}
         <ProjectsCatalogue

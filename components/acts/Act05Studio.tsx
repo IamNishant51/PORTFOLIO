@@ -109,7 +109,7 @@ export function Act05Studio() {
           <div className="lg:col-span-7 flex flex-col gap-4">
             <span className="meta-label text-terracotta">THE STUDIO · PRACTICE</span>
             <h2 className="display-xl text-ink font-normal">
-              How the work <em className="font-serif">gets made.</em>
+              How work <em className="font-serif">gets done.</em>
             </h2>
           </div>
           <p className="lg:col-span-5 body-editorial text-body text-lg max-w-[54ch]">
