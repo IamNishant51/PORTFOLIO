@@ -4,22 +4,20 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { profile } from "@/content/profile";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { SunsetSkylineHero } from "@/components/ui/sunset-skyline-hero";
+import { gsap } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 
+const SKY_PLATE =
+  "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-sky-plate.webp";
+
 export function Act01Arrival() {
-  const containerRef = useRef<HTMLElement>(null);
-  const skyRef = useRef<HTMLDivElement>(null);
-  const cloudsFarRef = useRef<HTMLDivElement>(null);
-  const heronRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
   const handStrokeRef = useRef<SVGPathElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const portraitWrapperRef = useRef<HTMLDivElement>(null);
-  const introTlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -27,12 +25,11 @@ export function Act01Arrival() {
     }
 
     const ctx = gsap.context(() => {
-      // 1. Entrance timeline: Line-by-line clip wipe for Instrument Serif headline
+      // Entrance timeline: line-by-line clip wipe for the serif headline.
       // Coordinate with HelloPreloader's "o" portal opening when landing fresh.
       const pendingPreloader =
         document.documentElement.dataset.helloPending === "1";
-      introTlRef.current = gsap.timeline({ paused: pendingPreloader });
-      const introTl = introTlRef.current;
+      const introTl = gsap.timeline({ paused: pendingPreloader });
 
       if (line1Ref.current && line2Ref.current) {
         introTl
@@ -126,134 +123,7 @@ export function Act01Arrival() {
           window.clearTimeout(fallbackTimer);
         };
       }
-
-      // 2. Scroll-driven multiplane camera choreography
-      const mm = gsap.matchMedia();
-
-      // Mobile
-      mm.add("(max-width: 767px)", () => {
-        if (skyRef.current) {
-          gsap.to(skyRef.current, {
-            scale: 1.1,
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-        if (cloudsFarRef.current) {
-          gsap.to(cloudsFarRef.current, {
-            yPercent: -12,
-            xPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-        if (portraitWrapperRef.current) {
-          gsap.to(portraitWrapperRef.current, {
-            yPercent: -6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.9,
-            },
-          });
-        }
-        if (contentRef.current) {
-          gsap.to(contentRef.current, {
-            y: -30,
-            opacity: 0.25,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "30% top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-      });
-
-      // Desktop
-      mm.add("(min-width: 768px)", () => {
-        if (skyRef.current) {
-          gsap.to(skyRef.current, {
-            scale: 1.18,
-            yPercent: 14,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-        if (cloudsFarRef.current) {
-          gsap.to(cloudsFarRef.current, {
-            yPercent: -28,
-            xPercent: 12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-        if (heronRef.current) {
-          gsap.to(heronRef.current, {
-            xPercent: 45,
-            yPercent: -35,
-            rotate: 8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-        if (portraitWrapperRef.current) {
-          gsap.to(portraitWrapperRef.current, {
-            yPercent: -6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.9,
-            },
-          });
-        }
-        if (contentRef.current) {
-          gsap.to(contentRef.current, {
-            y: -70,
-            opacity: 0.15,
-            ease: "none",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "35% top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          });
-        }
-      });
-    }, containerRef);
+    });
 
     return () => {
       ctx.revert();
@@ -261,75 +131,50 @@ export function Act01Arrival() {
   }, []);
 
   return (
-    <section
+    <SunsetSkylineHero
       id="arrival"
-      ref={containerRef}
-      className="relative min-h-[100svh] w-full bg-paper-static overflow-hidden flex flex-col justify-between pt-[72px] pb-16"
-      aria-label="Act 01: Arrival"
+      ariaLabel="Act 01: Arrival"
+      imageSrc={SKY_PLATE}
+      imageAlt="John Constable atmospheric sky study with warm horizon and luminous cloud banks"
+      brandMark={profile.name}
+      backdrop={
+        <>
+          {/* Cloud layer: Far (bottom-left) */}
+          <div
+            className="pointer-events-none absolute -bottom-8 -left-12 h-[200px] w-[320px] opacity-80 sm:h-[300px] sm:w-[480px] md:h-[380px] md:w-[650px]"
+            aria-hidden="true"
+          >
+            <Image
+              src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-clouds-far.webp"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 480px, 650px"
+              className="object-contain"
+            />
+          </div>
+
+          {/* Heron floating top right */}
+          <div
+            className="pointer-events-none absolute right-6 top-20 h-16 w-16 opacity-85 sm:h-20 sm:w-20 md:right-[12%] md:top-28 md:h-32 md:w-32"
+            aria-hidden="true"
+          >
+            <Image
+              src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-heron.webp"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 80px, 128px"
+              className="object-contain"
+            />
+          </div>
+        </>
+      }
     >
-      {/* Background Constable painted sky plate */}
-      <div
-        ref={skyRef}
-        className="absolute inset-0 -top-16 -bottom-16 w-full h-[120%] pointer-events-none z-0 scale-[1.04] will-change-transform"
-      >
-        <Image
-          src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-sky-plate.webp"
-          alt="John Constable atmospheric sky study with warm horizon and luminous cloud banks"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-top opacity-95"
-        />
-      </div>
-
-      {/* Cloud layer: Far (bottom-left) */}
-      <div
-        ref={cloudsFarRef}
-        className="absolute -bottom-8 -left-12 w-[320px] sm:w-[480px] md:w-[650px] h-[200px] sm:h-[300px] md:h-[380px] pointer-events-none z-10 opacity-80 will-change-transform"
-        aria-hidden="true"
-      >
-        <Image
-          src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-clouds-far.webp"
-          alt=""
-          fill
-          sizes="(max-width: 768px) 480px, 650px"
-          className="object-contain"
-        />
-      </div>
-
-      {/* Seamless bottom dissolve into #FEFEF9 paper */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-44 sm:h-56 md:h-64 pointer-events-none z-[15] fade-to-paper-bottom"
-        aria-hidden="true"
-      />
-
-      {/* Heron floating top right */}
-      <div
-        ref={heronRef}
-        className="absolute top-20 md:top-28 right-6 md:right-[12%] w-16 h-16 sm:w-20 sm:h-20 md:w-32 md:h-32 pointer-events-none z-10 opacity-85 will-change-transform"
-        aria-hidden="true"
-      >
-        <Image
-          src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-heron.webp"
-          alt=""
-          fill
-          sizes="(max-width: 768px) 80px, 128px"
-          className="object-contain"
-        />
-      </div>
-
       {/* Content Container: Asymmetric 12-column layout */}
-      <div
-        ref={contentRef}
-        className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex-1 flex flex-col justify-end"
-      >
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-6 pb-16 pt-[72px] md:px-12">
         {/* Main Content Grid: H1 baseline lands at ~65% */}
-        <div
-          data-hero-stage
-          className="pt-10 md:pt-32 lg:pt-36 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end will-change-transform"
-        >
+        <div className="grid grid-cols-1 items-end gap-10 pb-8 pt-10 md:pt-32 lg:grid-cols-12 lg:pt-24">
           {/* Main Title & Subtitle */}
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="flex flex-col gap-6 lg:col-span-7">
             <h1 className="display-mega text-ink font-normal leading-[0.92]">
               <span className="block overflow-hidden pb-1">
                 <span ref={line1Ref} className="block will-change-transform">
@@ -407,7 +252,7 @@ export function Act01Arrival() {
             ref={portraitWrapperRef}
             className="lg:col-span-5 flex justify-center lg:justify-end pb-2 pt-6 lg:pt-0 will-change-transform"
           >
-            <div className="w-full max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[430px]">
+            <div className="w-full max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[360px]">
               <figure className="w-full flex flex-col gap-2.5 min-w-0">
                 <div
                   className="w-full p-[10px] bg-paper-edge border border-hairline-strong rounded-xs overflow-hidden relative shadow-[0_8px_32px_rgba(27,25,22,0.08)]"
@@ -429,6 +274,6 @@ export function Act01Arrival() {
           </div>
         </div>
       </div>
-    </section>
+    </SunsetSkylineHero>
   );
 }
