@@ -467,19 +467,13 @@ em, .italic {
   animation: eq-bar 680ms var(--ease-smooth) infinite;
 }
 
-/* First-visit "Hello" preloader visibility gate (disabled when JS off or reduced motion) */
+/* Preloader visibility gate (stays hidden when JS is disabled) */
 .hello-preloader {
   display: none;
 }
 
 html[data-hello-pending="1"] .hello-preloader {
   display: flex;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-hello-pending="1"] .hello-preloader {
-    display: none;
-  }
 }
 
 .mobile-sheet-enter {
@@ -489,22 +483,7 @@ html[data-hello-pending="1"] .hello-preloader {
 }
 
 @starting-style {
-  /* First-visit "Hello" preloader visibility gate (disabled when JS off or reduced motion) */
-.hello-preloader {
-  display: none;
-}
-
-html[data-hello-pending="1"] .hello-preloader {
-  display: flex;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-hello-pending="1"] .hello-preloader {
-    display: none;
-  }
-}
-
-.mobile-sheet-enter {
+  .mobile-sheet-enter {
     opacity: 0;
     transform: translateY(-10px);
   }

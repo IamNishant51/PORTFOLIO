@@ -28,8 +28,10 @@ export function Act01Arrival() {
 
     const ctx = gsap.context(() => {
       // 1. Entrance timeline: Line-by-line clip wipe for Instrument Serif headline
-      // No loading screen: the entrance plays as soon as the hero mounts.
-      introTlRef.current = gsap.timeline();
+      // Coordinate with HelloPreloader's "o" portal opening when landing fresh.
+      const pendingPreloader =
+        document.documentElement.dataset.helloPending === "1";
+      introTlRef.current = gsap.timeline({ paused: pendingPreloader });
       const introTl = introTlRef.current;
 
       if (line1Ref.current && line2Ref.current) {
@@ -108,6 +110,21 @@ export function Act01Arrival() {
           },
           "-=0.6"
         );
+      }
+
+      if (pendingPreloader) {
+        const playPortalReveal = () => {
+          introTl.play();
+        };
+        window.addEventListener("hello:portal-open", playPortalReveal, { once: true });
+        // Safety fallback so hero content always completes even if preloader bails
+        const fallbackTimer = window.setTimeout(() => {
+          if (introTl.paused()) introTl.play();
+        }, 2600);
+        return () => {
+          window.removeEventListener("hello:portal-open", playPortalReveal);
+          window.clearTimeout(fallbackTimer);
+        };
       }
 
       // 2. Scroll-driven multiplane camera choreography
@@ -307,7 +324,10 @@ export function Act01Arrival() {
         className="relative z-20 max-w-[1440px] mx-auto w-full px-6 md:px-12 flex-1 flex flex-col justify-end"
       >
         {/* Main Content Grid: H1 baseline lands at ~65% */}
-        <div className="pt-10 md:pt-32 lg:pt-36 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div
+          data-hero-stage
+          className="pt-10 md:pt-32 lg:pt-36 pb-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end will-change-transform"
+        >
           {/* Main Title & Subtitle */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <h1 className="display-mega text-ink font-normal leading-[0.92]">

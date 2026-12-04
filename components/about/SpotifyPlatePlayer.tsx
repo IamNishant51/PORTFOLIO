@@ -436,6 +436,7 @@ export function SpotifyPlatePlayer({
                 step="0.1"
                 value={currentTime}
                 onChange={handleSeek}
+                suppressHydrationWarning
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 aria-label="Seek audio position"
               />
@@ -476,6 +477,7 @@ export function SpotifyPlatePlayer({
                 step="0.05"
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
+                suppressHydrationWarning
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                 aria-label="Adjust volume"
               />

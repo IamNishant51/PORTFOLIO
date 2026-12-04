@@ -1,19 +1,33 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 
 const HELLO_PENDING_ATTR = "helloPending";
 
+function buildBackdropPath(vw: number, vh: number, cx: number, cy: number, r: number): string {
+  const outer = `M0,0 H${vw} V${vh} H0 Z`;
+  if (r <= 0.25) return outer;
+  const rr = r.toFixed(2);
+  const startX = (cx - r).toFixed(2);
+  const startY = cy.toFixed(2);
+  const diameter = (r * 2).toFixed(2);
+  return `${outer} M${startX},${startY} a${rr},${rr} 0 1,0 ${diameter},0 a${rr},${rr} 0 1,0 -${diameter},0 Z`;
+}
+
 /**
- * Initial load & browser reload "Hello" preloader using GSAP + an SVG mask aperture.
- * RootLayout stays mounted across client links, so this replays only on hard load/reload.
+ * Initial load & browser reload "Hello" portal preloader:
+ * 1. "Hello" rises smoothly from behind an invisible baseline mask.
+ * 2. The whole word glides left until "o" docks at viewport center.
+ * 3. "o" holds dead-center while "Hell" peels further left and fades out.
+ * 4. "o" expands continuously with an even-odd SVG aperture revealing the hero inside.
  */
 export function HelloPreloader() {
-  const maskId = useId().replace(/:/g, "");
   const overlayRef = useRef<HTMLDivElement>(null);
-  const holeRef = useRef<SVGCircleElement>(null);
+  const backdropPathRef = useRef<SVGPathElement>(null);
+  const portalRingRef = useRef<SVGCircleElement>(null);
+  const riseMaskRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
   const hellRef = useRef<HTMLSpanElement>(null);
   const oRef = useRef<HTMLSpanElement>(null);
@@ -21,22 +35,19 @@ export function HelloPreloader() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const shouldPlay =
-      root.dataset[HELLO_PENDING_ATTR] === "1" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!shouldPlay) {
-      delete root.dataset[HELLO_PENDING_ATTR];
+    if (root.dataset[HELLO_PENDING_ATTR] !== "1") {
       setDone(true);
       return;
     }
 
     const overlay = overlayRef.current;
-    const hole = holeRef.current;
+    const backdropPath = backdropPathRef.current;
+    const portalRing = portalRingRef.current;
+    const riseMask = riseMaskRef.current;
     const word = wordRef.current;
     const hell = hellRef.current;
     const oEl = oRef.current;
-    if (!overlay || !hole || !word || !hell || !oEl) {
+    if (!overlay || !backdropPath || !portalRing || !riseMask || !word || !hell || !oEl) {
       delete root.dataset[HELLO_PENDING_ATTR];
       setDone(true);
       return;
@@ -52,23 +63,41 @@ export function HelloPreloader() {
     const oCy = oRect.top + oRect.height / 2;
     const dx = vw / 2 - oCx;
     const dy = vh / 2 - oCy;
-    // Matches SVG <circle cx="50" cy="50" r="37" strokeWidth="22"> inner aperture (37 - 11 = 26)
-    const baseInnerR = Math.max(8, oRect.width * 0.26);
-    const midScale = 2.35;
     const maxViewportR = Math.hypot(vw, vh) * 0.62;
-    const finalScale = maxViewportR / baseInnerR;
+    // Matches SVG <circle cx="50" cy="50" r="37"> tapering from strokeWidth 22 -> 6 (final inner = 34%)
+    const finalScale = maxViewportR / Math.max(8, oRect.width * 0.34);
 
-    const holeState = { cx: oCx, cy: oCy, r: 0 };
-    const ringState = { scale: midScale };
+    const ringState = { scale: 1, sw: 22 };
 
-    const syncHole = () => {
-      hole.setAttribute("cx", holeState.cx.toFixed(2));
-      hole.setAttribute("cy", holeState.cy.toFixed(2));
-      hole.setAttribute("r", holeState.r.toFixed(2));
+    const syncPortal = () => {
+      const centerR = oRect.width * 0.37 * ringState.scale;
+      const strokeW = (oRect.width * (ringState.sw / 100)) * ringState.scale;
+      const innerR = Math.max(0, centerR - strokeW / 2);
+      const iris = Math.min(1, Math.max(0, (ringState.scale - 1) / 0.35));
+      const holeR = innerR * iris;
+
+      portalRing.setAttribute("cx", (vw / 2).toFixed(2));
+      portalRing.setAttribute("cy", (vh / 2).toFixed(2));
+      portalRing.setAttribute("r", centerR.toFixed(2));
+      portalRing.setAttribute("stroke-width", strokeW.toFixed(2));
+      backdropPath.setAttribute("d", buildBackdropPath(vw, vh, vw / 2, vh / 2, holeR));
     };
-    syncHole();
+
+    backdropPath.setAttribute("d", buildBackdropPath(vw, vh, vw / 2, vh / 2, 0));
+    portalRing.setAttribute("cx", (vw / 2).toFixed(2));
+    portalRing.setAttribute("cy", (vh / 2).toFixed(2));
+    portalRing.setAttribute("r", (oRect.width * 0.37).toFixed(2));
+    portalRing.setAttribute("stroke-width", (oRect.width * 0.22).toFixed(2));
+
+    const heroStage = document.querySelector<HTMLElement>("[data-hero-stage]");
 
     const ctx = gsap.context(() => {
+      // Measure happened at true resting y=0 while word had opacity-0; now tuck below mask & show
+      gsap.set(word, { yPercent: 118, opacity: 1 });
+      if (heroStage) {
+        gsap.set(heroStage, { scale: 1.04 });
+      }
+
       const tl = gsap.timeline({
         onComplete: () => {
           delete root.dataset[HELLO_PENDING_ATTR];
@@ -77,66 +106,88 @@ export function HelloPreloader() {
         },
       });
 
-      // Beat 1: Crisp editorial settle of "Hello" (avoids opacity blink on hydration)
-      tl.from(word, { scale: 0.94, duration: 0.36, ease: "expo.out" })
-        // Beat 2: "Hell" slides aside while "o" glides to center & enlarges with an inner peephole
+      // Beat 1: Whole "Hello" rises smoothly from below its baseline mask
+      tl.to(word, {
+        yPercent: 0,
+        duration: 0.72,
+        ease: "power3.out",
+      })
+        // Release baseline mask cleanly before horizontal travel & portal scale
+        .set(riseMask, { overflow: "visible" })
+        // Beat 2: Whole "Hello" glides left until "o" reaches viewport center
         .to(
-          hell,
-          {
-            xPercent: -115,
-            opacity: 0,
-            duration: 0.44,
-            ease: "power3.inOut",
-          },
-          "+=0.14"
-        )
-        .to(
-          oEl,
+          word,
           {
             x: dx,
             y: dy,
-            scale: midScale,
-            duration: 0.48,
-            ease: "expo.inOut",
+            duration: 0.74,
+            ease: "power3.inOut",
           },
-          "<"
+          "+=0.05"
+        )
+        // Beat 3: "o" stays anchored dead-center while "Hell" glides left & fades away
+        .to(
+          hell,
+          {
+            x: -Math.min(180, vw * 0.24),
+            opacity: 0,
+            duration: 0.66,
+            ease: "power2.inOut",
+          },
+          "-=0.14"
+        )
+        // Beat 4: Hand off centered "o" to pure-vector portal ring & expand continuously
+        .call(
+          () => {
+            gsap.set(oEl, { opacity: 0 });
+            gsap.set(portalRing, { opacity: 1 });
+            window.dispatchEvent(new CustomEvent("hello:portal-open"));
+          },
+          undefined,
+          "-=0.26"
         )
         .to(
-          holeState,
+          ringState,
           {
-            cx: vw / 2,
-            cy: vh / 2,
-            r: baseInnerR * midScale,
-            duration: 0.46,
-            ease: "expo.inOut",
-            onUpdate: syncHole,
+            sw: 6,
+            duration: 1.32,
+            ease: "power2.out",
           },
           "<"
         )
-        // Beat 3: Expanding "o" scales across the screen so the website emerges out of it
         .to(
           ringState,
           {
             scale: finalScale,
-            duration: 0.82,
-            ease: "expo.inOut",
-            onUpdate: () => {
-              gsap.set(oEl, { scale: ringState.scale });
-              holeState.r = baseInnerR * ringState.scale;
-              syncHole();
-            },
+            duration: 1.32,
+            ease: "power3.inOut",
+            onUpdate: syncPortal,
           },
-          "+=0.14"
-        )
-        .to(
-          oEl,
-          {
-            opacity: 0,
-            duration: 0.22,
-            ease: "power1.out",
-          },
-          "-=0.22"
+          "<"
         );
+
+      if (heroStage) {
+        tl.to(
+          heroStage,
+          {
+            scale: 1,
+            duration: 1.25,
+            ease: "power3.out",
+            clearProps: "transform",
+          },
+          "<+0.08"
+        );
+      }
+
+      tl.to(
+        portalRing,
+        {
+          opacity: 0,
+          duration: 0.36,
+          ease: "power1.out",
+        },
+        "-=0.36"
+      );
     }, overlay);
 
     return () => {
@@ -154,44 +205,47 @@ export function HelloPreloader() {
       aria-hidden="true"
     >
       <svg className="absolute inset-0 w-full h-full" aria-hidden="true">
-        <defs>
-          <mask id={maskId}>
-            <rect width="100%" height="100%" fill="white" />
-            <circle ref={holeRef} cx="50%" cy="50%" r={0} fill="black" />
-          </mask>
-        </defs>
-        <rect
-          width="100%"
-          height="100%"
+        <path
+          ref={backdropPathRef}
+          d="M0,0 H9999 V9999 H0 Z"
           fill="var(--color-paper)"
-          mask={`url(#${maskId})`}
+          fillRule="evenodd"
+        />
+        <circle
+          ref={portalRingRef}
+          cx="50%"
+          cy="50%"
+          r={0}
+          fill="none"
+          stroke="var(--color-ink)"
+          opacity={0}
         />
       </svg>
 
-      <div
-        ref={wordRef}
-        className="relative flex items-baseline font-sans font-semibold text-ink tracking-[-0.045em] leading-none text-[clamp(4.25rem,15vw,11.5rem)]"
-      >
-        <span className="inline-block overflow-hidden pr-[0.025em]">
-          <span ref={hellRef} className="inline-block will-change-transform">
+      <div ref={riseMaskRef} className="relative overflow-hidden py-[0.12em] px-[0.04em]">
+        <div
+          ref={wordRef}
+          className="relative flex items-baseline font-sans font-semibold text-ink tracking-[-0.045em] leading-none text-[clamp(4.25rem,15vw,11.5rem)] opacity-0 will-change-transform"
+        >
+          <span ref={hellRef} className="inline-block pr-[0.025em] will-change-transform">
             Hell
           </span>
-        </span>
-        <span
-          ref={oRef}
-          className="relative top-[0.02em] inline-flex items-center justify-center w-[0.58em] h-[0.58em] ml-[0.015em] will-change-transform"
-        >
-          <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible" aria-hidden="true">
-            <circle
-              cx="50"
-              cy="50"
-              r="37"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="22"
-            />
-          </svg>
-        </span>
+          <span
+            ref={oRef}
+            className="relative top-[0.02em] inline-flex items-center justify-center w-[0.58em] h-[0.58em] ml-[0.015em] will-change-transform"
+          >
+            <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible" aria-hidden="true">
+              <circle
+                cx="50"
+                cy="50"
+                r="37"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="22"
+              />
+            </svg>
+          </span>
+        </div>
       </div>
     </div>
   );
