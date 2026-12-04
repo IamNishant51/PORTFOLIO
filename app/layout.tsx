@@ -4,6 +4,7 @@ import "./globals.css";
 import { getSiteMetadata, generatePersonJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/chrome/Nav";
 import { Grain } from "@/components/chrome/Grain";
+import { HelloPreloader } from "@/components/chrome/HelloPreloader";
 import { PageTransitionCurtain } from "@/components/chrome/PageTransitionCurtain";
 import { SmoothScrollProvider } from "@/lib/lenis";
 
@@ -39,13 +40,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const personJsonLd = generatePersonJsonLd();
+  const helloInitScript = `try{if(!sessionStorage.getItem('hello-preloader-seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.helloPending='1'}}catch(e){}`;
 
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorantGaramond.variable} ${ibmPlexSans.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: helloInitScript }} />
         <link rel="preconnect" href="https://ik.imagekit.io" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://ik.imagekit.io" />
         <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -63,6 +67,7 @@ export default function RootLayout({
       </head>
       <body className="bg-paper text-ink selection:bg-paper-edge selection:text-ink min-h-screen antialiased">
         <SmoothScrollProvider>
+          <HelloPreloader />
           <PageTransitionCurtain />
           <Grain />
           <Nav />
