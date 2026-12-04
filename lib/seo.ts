@@ -21,10 +21,17 @@ export function getSiteMetadata(title?: string, description?: string): Metadata 
     },
     icons: {
       icon: [
-        { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-        { url: "/favicon.svg", type: "image/svg+xml" },
+        {
+          url: "/favicon-light.png",
+          type: "image/png",
+          media: "(prefers-color-scheme: dark)",
+        },
+        {
+          url: "/favicon-dark.png",
+          type: "image/png",
+          media: "(prefers-color-scheme: light)",
+        },
       ],
-      shortcut: "/favicon.ico",
       apple: [
         { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
       ],
