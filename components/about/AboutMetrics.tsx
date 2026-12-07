@@ -4,6 +4,8 @@ import { useState } from "react";
 import { aboutData } from "@/content/about";
 import { Reveal } from "@/components/primitives/Reveal";
 
+const METRIC_DELAYS = [0, 0.05, 0.09, 0.12] as const;
+
 export function AboutMetrics() {
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
 
@@ -14,26 +16,18 @@ export function AboutMetrics() {
   };
 
   return (
-    <section className="relative w-full py-20 sm:py-28 bg-paper-deep/80">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-16">
-        {/* Section Header */}
-        <div className="flex items-center justify-between border-b border-hairline-strong pb-4 meta-label text-[0.6875rem]">
-          <span className="text-terracotta tracking-[0.22em]">
-            INDEX · AUDIT & METRICS
-          </span>
-          <span className="text-muted font-mono">VERIFIED DATA</span>
-        </div>
-
-        {/* 4 Quantitative Columns (Hairline Top, Zero Box Clutter) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+    <section className="relative w-full py-20 sm:py-28 bg-paper-deep/55">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12 sm:gap-14">
+        {/* 4 Soft Rounded Stat Surfaces (Zero Divider Lines) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {aboutData.metrics.map((m, idx) => (
-            <Reveal key={m.label} delay={idx * 0.07}>
-              <div className="flex flex-col pt-5 border-t border-hairline-strong gap-3 h-full justify-between">
-                <span className="meta-label text-muted text-[0.6875rem]">{m.label}</span>
+            <Reveal key={m.label} delay={METRIC_DELAYS[idx] ?? 0.12}>
+              <div className="rounded-[20px] bg-paper p-6 sm:p-7 shadow-[0_14px_38px_-20px_rgba(26,24,21,0.12)] flex flex-col gap-3 h-full justify-between transition-transform duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] hover:-translate-y-0.5 ease-[var(--ease-move)]">
+                <span className="meta-label text-muted">{m.label}</span>
                 <div className="font-serif text-5xl sm:text-6xl text-ink font-normal leading-none tabular-nums">
                   {m.value}
                 </div>
-                <p className="body-sm text-body text-[0.875rem] leading-snug">
+                <p className="body-sm text-body leading-snug">
                   {m.detail}
                 </p>
               </div>
@@ -41,68 +35,59 @@ export function AboutMetrics() {
           ))}
         </div>
 
-        {/* Direct Correspondence Spread */}
-        <Reveal delay={0.18}>
-          <div className="pt-12 border-t border-hairline-strong grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              <span className="meta-label text-terracotta tracking-[0.2em]">
-                DIRECT CORRESPONDENCE
-              </span>
+        {/* Soft Collaboration Card (Zero Lines) */}
+        <Reveal delay={0.14}>
+          <div className="rounded-[24px] bg-paper p-8 sm:p-10 shadow-[0_18px_48px_-24px_rgba(26,24,21,0.12)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-6 flex flex-col gap-3">
               <h3 className="display-xl text-ink font-normal leading-[0.96]">
                 Open for <em className="font-serif">collaboration.</em>
               </h3>
-              <p className="body-editorial text-body text-base">
-                For agent systems engineering, full-stack architectures, or technical leadership.
-                Based in Pune, India, working across global time zones.
+              <p className="body-sm text-body max-w-[44ch]">
+                Full-stack and agentic systems engineering. Based in Pune, working remotely.
               </p>
             </div>
 
-            <div className="lg:col-span-6 flex flex-col gap-5 border-t border-hairline lg:border-t-0 pt-6 lg:pt-0">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline-strong pb-4">
-                <div className="flex flex-col gap-1 min-w-0">
-                  <span className="meta-label text-[0.625rem] text-muted">DIRECT EMAIL</span>
-                  <a
-                    href={`mailto:${aboutData.emails.primary}`}
-                    className="font-serif text-2xl sm:text-3xl text-ink hover:text-terracotta transition-colors break-all"
-                  >
-                    {aboutData.emails.primary}
-                  </a>
-                </div>
+            <div className="lg:col-span-6 flex flex-col gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <a
+                  href={`mailto:${aboutData.emails.primary}`}
+                  className="font-serif text-2xl sm:text-3xl text-ink hover:text-terracotta transition-colors break-all"
+                >
+                  {aboutData.emails.primary}
+                </a>
                 <button
                   type="button"
                   onClick={() => handleCopy(aboutData.emails.primary)}
-                  className="px-4 py-2 rounded-pill border border-hairline-strong bg-paper-soft hover:border-ink hover:bg-ink hover:text-on-ink meta-label text-[0.6875rem] transition-colors cursor-pointer shrink-0 min-h-[40px]"
+                  className="px-5 py-2.5 rounded-full bg-ink text-on-ink hover:bg-terracotta text-[0.875rem] font-medium transition-[background-color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] cursor-pointer shrink-0 min-h-[40px] active:scale-[0.97]"
                 >
-                  {copiedEmail === aboutData.emails.primary ? "COPIED ✓" : "COPY ADDRESS"}
+                  {copiedEmail === aboutData.emails.primary ? "Copied ✓" : "Copy address"}
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 meta-label text-xs">
+              <div className="flex flex-wrap items-center gap-5 text-[0.875rem] font-medium">
                 <a
                   href={aboutData.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors py-1"
+                  className="text-ink hover:text-terracotta transition-colors py-1 underline underline-offset-4 decoration-hairline-strong hover:decoration-terracotta"
                 >
-                  GITHUB ↗
+                  GitHub ↗
                 </a>
-                <span className="text-hairline-strong" aria-hidden="true">·</span>
                 <a
                   href={aboutData.socials.devto}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors py-1"
+                  className="text-ink hover:text-terracotta transition-colors py-1 underline underline-offset-4 decoration-hairline-strong hover:decoration-terracotta"
                 >
-                  DEV.TO ↗
+                  Dev.to ↗
                 </a>
-                <span className="text-hairline-strong" aria-hidden="true">·</span>
                 <a
                   href={aboutData.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-ink hover:text-terracotta transition-colors py-1"
+                  className="text-ink hover:text-terracotta transition-colors py-1 underline underline-offset-4 decoration-hairline-strong hover:decoration-terracotta"
                 >
-                  LINKEDIN ↗
+                  LinkedIn ↗
                 </a>
               </div>
             </div>

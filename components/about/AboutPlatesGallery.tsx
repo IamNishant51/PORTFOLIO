@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { aboutData } from "@/content/about";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
+import { Reveal } from "@/components/primitives/Reveal";
 
 export function AboutPlatesGallery() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -12,7 +13,7 @@ export function AboutPlatesGallery() {
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const isFirstRender = useRef(true);
 
-  // Sync sticky viewer when user scrolls through plates on desktop
+  // Sync sticky viewer when scrolling through plates on desktop
   useEffect(() => {
     if (typeof window === "undefined" || window.innerWidth < 1024) return;
 
@@ -37,23 +38,24 @@ export function AboutPlatesGallery() {
     return () => observer.disconnect();
   }, []);
 
-  // Interruptible WAAPI spring crossfade on active plate change
+  // Interruptible WAAPI crossfade with subtle blur settle on active plate switch
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+
     const anim = inspectorImageRef.current?.animate(
-      [
-        { opacity: 0.65, transform: "scale(0.985)" },
-        { opacity: 1, transform: "scale(1)" },
-      ],
-      { duration: 380, easing }
+      reduced
+        ? [{ opacity: 0.72 }, { opacity: 1 }]
+        : [
+            { opacity: 0.7, transform: "scale(0.98)", filter: "blur(3px)" },
+            { opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
+          ],
+      { duration: reduced ? 160 : 380, easing }
     );
 
     return () => anim?.cancel();
@@ -61,20 +63,19 @@ export function AboutPlatesGallery() {
 
   return (
     <section
-      className="relative w-full py-20 sm:py-28 border-b border-hairline bg-paper-soft/60"
-      aria-label="Iconography and Curated Plates"
+      className="relative w-full py-20 sm:py-28 bg-paper-deep/55 scroll-mt-24"
+      aria-label="Visual Plates"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-12">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-hairline pb-5">
-          <div className="flex flex-col gap-2">
-            <span className="meta-label text-terracotta">EXHIBITION · SIX PLATES</span>
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10 sm:gap-12">
+        {/* Clean Header (Zero Eyebrow, Zero Line) */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <Reveal>
             <h2 className="display-xl text-ink font-normal">
               Visual <em className="font-serif">editions.</em>
             </h2>
-          </div>
-          <span className="meta-label text-muted">
-            {activePlate.plate} / PLATE VI
+          </Reveal>
+          <span className="font-serif text-2xl text-muted tabular-nums">
+            0{activeIdx + 1} / 0{aboutData.plates.length}
           </span>
         </div>
 
@@ -87,25 +88,25 @@ export function AboutPlatesGallery() {
                 key={plate.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`px-4 py-2 rounded-pill meta-label text-[0.6875rem] border shrink-0 transition-colors cursor-pointer min-h-[40px] ${
+                className={`px-4 py-2 rounded-full text-[0.875rem] font-medium shrink-0 transition-[background-color,color,transform] duration-[var(--dur-quick)] cursor-pointer min-h-[40px] active:scale-[0.97] ${
                   active
-                    ? "bg-ink text-on-ink border-ink"
-                    : "bg-paper text-ink border-hairline hover:border-ink"
+                    ? "bg-ink text-on-ink"
+                    : "bg-paper text-ink hover:bg-paper-soft"
                 }`}
               >
-                {plate.plate} · {plate.title}
+                {plate.title}
               </button>
             );
           })}
         </div>
 
-        {/* Asymmetric Sticky Scrollytelling Exhibition */}
+        {/* Asymmetric Sticky Exhibition */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Sticky Right / Top Mobile Viewer (7 cols desktop) */}
           <div className="lg:col-span-7 lg:order-2 lg:sticky lg:top-24 flex flex-col gap-5">
             <div ref={inspectorImageRef}>
               <PlateFrame
-                caption={`${activePlate.plate} · ${activePlate.title.toUpperCase()} · ${activePlate.year} EDITION`}
+                roundedClassName="rounded-[20px] shadow-[0_28px_72px_-24px_rgba(26,24,21,0.2)]"
                 aspectRatio="3/4"
               >
                 <SkeletonImage
@@ -119,22 +120,27 @@ export function AboutPlatesGallery() {
               </PlateFrame>
             </div>
 
-            {/* Mobile Active Dossier Readout */}
-            <div className="flex lg:hidden flex-col gap-3 border-t border-hairline pt-4">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-serif text-3xl text-ink">{activePlate.title}</h3>
-                <span className="meta-label text-terracotta">{activePlate.plate}</span>
+            {/* Concise Floating Caption Pill Bar */}
+            <div className="rounded-[20px] bg-paper/90 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-col gap-0.5">
+                <span className="font-serif text-xl text-ink">{activePlate.title}</span>
+                <span className="body-sm text-body">{activePlate.subtitle}</span>
               </div>
-              <p className="font-serif italic text-lg text-ink-soft">{activePlate.subtitle}</p>
-              <p className="body-sm text-body leading-relaxed">{activePlate.description}</p>
-              <span className="meta-label text-muted text-[0.625rem]">
-                MEDIUM: {activePlate.medium}
-              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {activePlate.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 rounded-full bg-paper-deep/80 text-[0.6875rem] font-mono uppercase tracking-[0.12em] text-muted"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Left Desktop Scrollytelling Ledger (5 cols desktop) */}
-          <div className="hidden lg:flex lg:col-span-5 lg:order-1 flex-col divide-y divide-hairline border-y border-hairline">
+          {/* Left Desktop Scrollytelling Selector (5 cols desktop, Zero Lines & Zero Boxes) */}
+          <div className="hidden lg:flex lg:col-span-5 lg:order-1 flex-col gap-2">
             {aboutData.plates.map((plate, idx) => {
               const isSelected = idx === activeIdx;
               return (
@@ -146,39 +152,26 @@ export function AboutPlatesGallery() {
                   data-plate-index={idx}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`text-left py-8 px-4 -mx-4 transition-colors duration-[var(--dur-base)] cursor-pointer flex flex-col gap-3 rounded-xs ${
-                    isSelected ? "bg-paper-edge/65" : "hover:bg-paper-edge/30 opacity-65 hover:opacity-100"
+                  className={`group text-left py-6 px-6 rounded-[20px] transition-[background-color,opacity,box-shadow,transform] duration-[var(--dur-standard)] ease-[var(--ease-move)] cursor-pointer flex flex-col gap-2 active:scale-[0.99] ${
+                    isSelected
+                      ? "bg-paper shadow-[0_14px_38px_-18px_rgba(26,24,21,0.14)] opacity-100"
+                      : "bg-transparent opacity-55 hover:opacity-100 hover:bg-paper/55"
                   }`}
                 >
-                  <div className="flex items-center justify-between meta-label text-[0.6875rem]">
-                    <span className={isSelected ? "text-terracotta font-semibold" : "text-muted"}>
-                      {plate.plate}
+                  <div className="flex items-center justify-between meta-label">
+                    <span className={isSelected ? "text-terracotta" : "text-muted"}>
+                      0{idx + 1}
                     </span>
                     <span className="text-muted">{plate.year}</span>
                   </div>
 
-                  <h3 className="font-serif text-3xl text-ink leading-tight">
+                  <h3 className="font-serif text-3xl text-ink leading-tight transition-transform duration-[var(--dur-hover-out)] group-hover:duration-[var(--dur-hover-in)] group-hover:translate-x-1">
                     {plate.title}
                   </h3>
 
-                  <p className="font-serif italic text-lg text-ink-soft leading-snug">
+                  <p className="body-sm text-body">
                     {plate.subtitle}
                   </p>
-
-                  <p className="body-sm text-body leading-relaxed">
-                    {plate.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {plate.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 border border-hairline bg-paper text-[0.625rem] font-mono uppercase tracking-wider text-muted"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </button>
               );
             })}

@@ -23,37 +23,37 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-paper text-ink selection:bg-paper-edge selection:text-ink relative">
+    <div className="min-h-screen bg-paper text-ink selection:bg-paper-edge selection:text-ink relative">
       <AboutHero />
       <AboutPlatesGallery />
       <AboutBio />
       <AboutMetrics />
 
-      {/* Footer Colophon Strip */}
-      <footer className="w-full border-t border-hairline py-8 bg-paper">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 meta-label text-[0.6875rem] text-muted">
+      {/* Borderless Footer Strip */}
+      <footer className="w-full py-10 bg-paper">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 meta-label text-muted">
           <div className="flex items-center gap-4">
             <Link
               href="/"
               className="text-ink hover:text-terracotta transition-colors flex items-center gap-1 py-2 min-h-[44px]"
             >
               <span aria-hidden="true">←</span>
-              <span>INDEX / PORTFOLIO</span>
+              <span>Portfolio</span>
             </Link>
             <span aria-hidden="true">·</span>
             <Link href="/projects" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
-              PROJECTS
+              Projects
             </Link>
             <span aria-hidden="true">·</span>
             <Link href="/colophon" className="hover:text-terracotta transition-colors py-2 min-h-[44px] flex items-center">
-              COLOPHON
+              Colophon
             </Link>
           </div>
           <div>
-            <span>© 2027 {aboutData.name} · PUNE, IN</span>
+            <span>© 2027 {aboutData.name} · Pune, IN</span>
           </div>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }

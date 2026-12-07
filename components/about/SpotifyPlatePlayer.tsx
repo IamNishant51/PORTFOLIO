@@ -60,7 +60,6 @@ export function SpotifyPlatePlayer({
 
   const currentTrack = tracks[activeIdx] || tracks[0];
 
-  // Handle track source update
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -72,16 +71,13 @@ export function SpotifyPlatePlayer({
 
       if (isPlaying) {
         audio.load();
-        audio
-          .play()
-          .catch(() => {
-            setIsPlaying(false);
-          });
+        audio.play().catch(() => {
+          setIsPlaying(false);
+        });
       }
     }
   }, [currentTrack.audioSrc, isPlaying]);
 
-  // Audio element listeners
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -100,6 +96,7 @@ export function SpotifyPlatePlayer({
       setIsPlaying(true);
       onPlayStateChangeRef.current?.(true);
     };
+
     const onPause = () => {
       setIsPlaying(false);
       onPlayStateChangeRef.current?.(false);
@@ -227,21 +224,21 @@ export function SpotifyPlatePlayer({
 
   return (
     <div
-      className="w-full rounded-xs border border-hairline-strong bg-paper shadow-[0_4px_24px_rgba(26,24,21,0.06)] px-4 sm:px-6 py-4 flex flex-col gap-3 select-none transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)]"
+      className="w-full max-w-[1040px] mx-auto rounded-[28px] bg-paper-soft/95 shadow-[0_20px_54px_-20px_rgba(26,24,21,0.14)] px-5 sm:px-7 py-4 sm:py-5 flex flex-col gap-3 select-none transition-[background-color,box-shadow] duration-[var(--dur-calm)] ease-[var(--ease-move)]"
       role="region"
-      aria-label="Spotify Archival Audio Player"
+      aria-label="Audio Player for Visual Plates"
     >
       <audio ref={audioRef} preload="none" />
 
-      {/* Main 3-Column Spotify Controller Layout */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Left Column: Track Details & Artwork */}
-        <div className="flex items-center gap-3.5 w-full md:w-1/3 min-w-0">
-          {/* Plate Artwork / Song Cover Thumbnail with flip indicator */}
-          <div
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
+        {/* Left: Track Artwork & Title */}
+        <div className="flex items-center gap-3.5 w-full lg:w-[32%] min-w-0">
+          <button
+            type="button"
             onClick={onToggleFlip || onToggleFocus}
-            className="relative w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 overflow-hidden cursor-pointer group"
-            title={onToggleFlip ? "Click to flip between artwork and song cover" : "Click to toggle focused lens"}
+            className="relative w-12 h-14 sm:w-14 sm:h-16 flex-shrink-0 rounded-xl overflow-hidden cursor-pointer group focus-visible:outline-ink focus-visible:outline-2 active:scale-[0.96] transition-transform duration-[var(--dur-quick)]"
+            title={onToggleFlip ? "Flip between artwork and album cover" : "Toggle plate focus"}
+            aria-label={onToggleFlip ? "Flip between artwork and album cover" : "Toggle plate focus"}
           >
             <SkeletonImage
               src={isFlipped ? currentTrack.coverSrc : currentTrack.src}
@@ -250,65 +247,47 @@ export function SpotifyPlatePlayer({
               sizes="64px"
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
-            {isPlaying && (
-              <div className="absolute inset-0 bg-ink/20 flex items-center justify-center">
-                <span className="w-2 h-2 rounded-full bg-terracotta animate-ping" />
-              </div>
-            )}
-            {/* Flip badge on thumbnail */}
-            {onToggleFlip && (
-              <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 bg-paper/90 text-[0.5rem] font-mono text-ink rounded-xs">
-                ⟳
-              </span>
-            )}
-          </div>
+          </button>
 
-          {/* Song & Artist Names */}
           <div className="flex flex-col min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-serif text-base sm:text-lg text-ink font-normal leading-tight truncate">
+              <span className="font-serif text-lg text-ink font-normal leading-tight truncate">
                 {currentTrack.songTitle}
               </span>
-              {/* Equalizer Waveform Bars when playing (compositor scaleY) */}
               {isPlaying && (
                 <div
                   className="flex items-end gap-0.5 h-3 flex-shrink-0"
                   aria-label="Playing audio"
                 >
-                  <span className="w-0.5 h-3 bg-terracotta animate-eq" />
+                  <span className="w-0.5 h-3 bg-terracotta animate-eq rounded-full" />
                   <span
-                    className="w-0.5 h-3 bg-terracotta animate-eq"
+                    className="w-0.5 h-3 bg-terracotta animate-eq rounded-full"
                     style={{ animationDelay: "180ms" }}
                   />
                   <span
-                    className="w-0.5 h-3 bg-terracotta animate-eq"
+                    className="w-0.5 h-3 bg-terracotta animate-eq rounded-full"
                     style={{ animationDelay: "360ms" }}
                   />
                 </div>
               )}
             </div>
 
-            <span className="font-sans text-[0.75rem] text-body truncate">
+            <span className="font-sans text-[0.9375rem] text-body truncate">
               {currentTrack.artist}
             </span>
 
-            <div className="flex items-center gap-1.5 text-[0.625rem] font-mono text-body mt-0.5">
-              <span className="text-terracotta font-bold">
-                PLATE 0{activeIdx + 1}
-              </span>
-              <span>·</span>
-              <span className="truncate">{currentTrack.title}</span>
-            </div>
+            <span className="text-[0.6875rem] font-mono uppercase tracking-[0.14em] text-terracotta truncate mt-0.5">
+              0{activeIdx + 1} · {currentTrack.title}
+            </span>
           </div>
 
-          {/* Spotify Heart / Like Button */}
           <button
             type="button"
             onClick={toggleLike}
-            className={`p-1.5 rounded-full hover:bg-paper-soft transition-colors cursor-pointer focus-visible:outline-ink ${
+            className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer focus-visible:outline-ink active:scale-[0.94] ${
               isLiked ? "text-terracotta" : "text-muted hover:text-ink"
             }`}
-            aria-label={isLiked ? "Remove from liked songs" : "Save to liked songs"}
+            aria-label={isLiked ? "Remove from liked tracks" : "Save track"}
           >
             <svg
               className="w-4 h-4"
@@ -326,16 +305,14 @@ export function SpotifyPlatePlayer({
           </button>
         </div>
 
-        {/* Center Column: Spotify Controls & Scrubber */}
-        <div className="flex flex-col items-center gap-2 w-full md:w-5/12 max-w-[500px]">
-          {/* Control Buttons Row */}
-          <div className="flex items-center gap-4 sm:gap-6">
-            {/* Shuffle Button */}
+        {/* Center: Playback Controls & Scrubber */}
+        <div className="flex flex-col items-center gap-2 w-full lg:w-[38%] max-w-[460px]">
+          <div className="flex items-center gap-4 sm:gap-5">
             <button
               type="button"
               onClick={() => setIsShuffling(!isShuffling)}
-              className={`p-1.5 rounded-full hover:bg-paper-soft transition-colors cursor-pointer relative ${
-                isShuffling ? "text-terracotta font-bold" : "text-muted hover:text-ink"
+              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative ${
+                isShuffling ? "text-terracotta" : "text-muted hover:text-ink"
               }`}
               title={isShuffling ? "Disable shuffle" : "Enable shuffle"}
               aria-label="Shuffle playback"
@@ -344,61 +321,57 @@ export function SpotifyPlatePlayer({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
               </svg>
               {isShuffling && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-terracotta" />
+                <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-terracotta" />
               )}
             </button>
 
-            {/* Prev Track Button */}
             <button
               type="button"
               onClick={handlePrev}
-              className="p-2 text-ink hover:text-terracotta transition-colors cursor-pointer active:scale-95 focus-visible:outline-ink"
-              aria-label="Previous track & plate"
-              title="Previous song (or restart)"
+              className="p-2 rounded-full text-ink hover:text-terracotta hover:bg-paper-deep/60 transition-colors cursor-pointer active:scale-95 focus-visible:outline-ink"
+              aria-label="Previous track and plate"
+              title="Previous track"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
               </svg>
             </button>
 
-            {/* Master Play / Pause Button (Spotify Circular Button) */}
             <button
               type="button"
               onClick={togglePlay}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-ink text-paper hover:bg-terracotta hover:text-white transition-[transform,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] flex items-center justify-center cursor-pointer shadow-md active:scale-95 focus-visible:outline-ink focus-visible:outline-2"
-              aria-label={isPlaying ? "Pause audio and exit focus" : "Play audio and enter focus lens"}
-              title={isPlaying ? "Pause song" : "Play song & focus plate"}
+              className="w-11 h-11 rounded-full bg-ink text-on-ink hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] flex items-center justify-center cursor-pointer shadow-sm active:scale-[0.95] focus-visible:outline-ink focus-visible:outline-2"
+              aria-label={isPlaying ? "Pause audio" : "Play audio and focus plate"}
+              title={isPlaying ? "Pause" : "Play track"}
             >
               {isPlaying ? (
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4 sm:w-5 sm:h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               )}
             </button>
 
-            {/* Next Track Button */}
             <button
               type="button"
               onClick={handleNext}
-              className="p-2 text-ink hover:text-terracotta transition-colors cursor-pointer active:scale-95 focus-visible:outline-ink"
-              aria-label="Next track & plate"
-              title="Next song & plate"
+              className="p-2 rounded-full text-ink hover:text-terracotta hover:bg-paper-deep/60 transition-colors cursor-pointer active:scale-95 focus-visible:outline-ink"
+              aria-label="Next track and plate"
+              title="Next track"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
               </svg>
             </button>
 
-            {/* Repeat Button */}
             <button
               type="button"
               onClick={cycleRepeat}
-              className={`p-1.5 rounded-full hover:bg-paper-soft transition-colors cursor-pointer relative ${
-                repeatMode !== "off" ? "text-terracotta font-bold" : "text-muted hover:text-ink"
+              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative ${
+                repeatMode !== "off" ? "text-terracotta" : "text-muted hover:text-ink"
               }`}
               title={`Repeat: ${repeatMode}`}
               aria-label="Repeat mode"
@@ -407,28 +380,25 @@ export function SpotifyPlatePlayer({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" />
               </svg>
               {repeatMode === "one" && (
-                <span className="absolute -top-1 right-0 text-[0.5625rem] font-bold font-mono text-terracotta">
+                <span className="absolute -top-0.5 right-0.5 text-[0.6875rem] font-bold font-mono text-terracotta">
                   1
                 </span>
               )}
               {repeatMode === "all" && (
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-terracotta" />
+                <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-terracotta" />
               )}
             </button>
           </div>
 
-          {/* Scrubber Progress Bar Row */}
           <div className="flex items-center gap-2.5 w-full font-mono text-[0.6875rem] text-body">
-            <span className="w-9 text-right tabular-nums text-body">{formatTime(currentTime)}</span>
+            <span className="w-9 text-right tabular-nums">{formatTime(currentTime)}</span>
             <div className="relative flex-1 flex items-center group cursor-pointer h-5">
-              {/* Background Track (compositor scaleX, zero layout reflow) */}
-              <div className="w-full h-1 bg-hairline-strong rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-paper-deep rounded-full overflow-hidden">
                 <div
-                  className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out"
+                  className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out rounded-full"
                   style={{ transform: `scaleX(${progressPercent / 100})` }}
                 />
               </div>
-              {/* Scrubber Range Input */}
               <input
                 type="range"
                 min="0"
@@ -441,18 +411,17 @@ export function SpotifyPlatePlayer({
                 aria-label="Seek audio position"
               />
             </div>
-            <span className="w-9 text-left tabular-nums text-body">{formatTime(duration)}</span>
+            <span className="w-9 text-left tabular-nums">{formatTime(duration)}</span>
           </div>
         </div>
 
-        {/* Right Column: Volume & Flip Cover Toggle */}
-        <div className="flex items-center justify-end gap-3 w-full md:w-1/3">
-          {/* Volume Control */}
-          <div className="flex items-center gap-2 text-muted">
+        {/* Right: Volume + Soft Pills (Zero Dividers, Zero Wrapping) */}
+        <div className="flex items-center justify-between lg:justify-end gap-2.5 w-full lg:w-[30%] flex-wrap sm:flex-nowrap">
+          <div className="flex items-center gap-1.5 text-muted">
             <button
               type="button"
               onClick={toggleMute}
-              className="p-1 hover:text-ink transition-colors cursor-pointer"
+              className="p-1.5 rounded-full hover:bg-paper-deep hover:text-ink transition-colors cursor-pointer"
               aria-label={isMuted ? "Unmute audio" : "Mute audio"}
             >
               {isMuted || volume === 0 ? (
@@ -465,9 +434,9 @@ export function SpotifyPlatePlayer({
                 </svg>
               )}
             </button>
-            <div className="relative w-16 sm:w-20 h-1 bg-hairline-strong rounded-full overflow-hidden group">
+            <div className="relative w-14 sm:w-16 h-1.5 bg-paper-deep rounded-full overflow-hidden group">
               <div
-                className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out"
+                className="w-full h-full origin-left bg-ink group-hover:bg-terracotta transition-[transform,background-color] duration-100 ease-out rounded-full"
                 style={{ transform: `scaleX(${isMuted ? 0 : volume})` }}
               />
               <input
@@ -484,45 +453,51 @@ export function SpotifyPlatePlayer({
             </div>
           </div>
 
-          <div className="h-4 w-[1px] bg-hairline hidden sm:block" />
+          <div className="flex items-center gap-2 shrink-0">
+            {onToggleFlip && (
+              <button
+                type="button"
+                onClick={onToggleFlip}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
+                  isFlipped
+                    ? "bg-terracotta text-on-ink"
+                    : "bg-paper-deep/80 text-ink hover:bg-paper-deep"
+                }`}
+                title={isFlipped ? "Show artwork plate" : "Flip to album cover"}
+                aria-label={isFlipped ? "Show artwork plate" : "Flip to album cover"}
+              >
+                <span
+                  className={`transition-transform duration-[var(--dur-calm)] ease-[var(--ease-move)] ${
+                    isFlipped ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                >
+                  ⟳
+                </span>
+                <span>{isFlipped ? "Artwork" : "Album cover"}</span>
+              </button>
+            )}
 
-          {/* Flip Card Toggle Button */}
-          {onToggleFlip && (
             <button
               type="button"
-              onClick={onToggleFlip}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-[transform,border-color,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer focus-visible:outline-ink active:scale-95 ${
-                isFlipped
-                  ? "border-terracotta bg-terracotta/15 text-terracotta font-semibold"
-                  : "border-hairline-strong bg-paper text-ink hover:border-terracotta hover:text-terracotta"
+              onClick={onToggleFocus}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
+                isFocusOpen
+                  ? "bg-ink text-on-ink"
+                  : "bg-paper-deep/80 text-ink hover:bg-paper-deep"
               }`}
-              title={isFlipped ? "Flip back to Nishant's artwork plate" : "Spin and flip card to reveal song album cover"}
-              aria-label={isFlipped ? "Flip back to Nishant's artwork plate" : "Flip card to song album cover"}
+              title={isFocusOpen ? "Exit focus view" : "Focus active plate"}
+              aria-label={isFocusOpen ? "Exit focus view" : "Focus active plate"}
             >
-              <span className={`transition-transform duration-[var(--dur-spring)] ease-[var(--ease-snappy)] ${isFlipped ? "rotate-180" : ""}`}>⟳</span>
-              <span>{isFlipped ? "ARTWORK" : "ALBUM COVER"}</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                  isFocusOpen ? "bg-terracotta" : "bg-muted"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{isFocusOpen ? "Exit focus" : "Focus"}</span>
             </button>
-          )}
-
-          {/* Optical Focus Lens Toggle Button */}
-          <button
-            type="button"
-            onClick={onToggleFocus}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.625rem] font-mono tracking-wider transition-[transform,border-color,background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer focus-visible:outline-ink active:scale-95 ${
-              isFocusOpen
-                ? "border-terracotta bg-terracotta/15 text-terracotta font-semibold"
-                : "border-hairline-strong bg-paper text-ink hover:border-terracotta hover:text-terracotta"
-            }`}
-            title={isFocusOpen ? "Exit focused lens and reveal all plates" : "Center active plate in optical focus"}
-            aria-label={isFocusOpen ? "Exit focus lens" : "Enter focus lens"}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                isFocusOpen ? "bg-terracotta animate-ping" : "bg-muted"
-              }`}
-            />
-            <span>{isFocusOpen ? "EXIT FOCUS" : "FOCUS LENS"}</span>
-          </button>
+          </div>
         </div>
       </div>
     </div>

@@ -68,52 +68,51 @@ export const aboutData: AboutData = {
     portfolio: "https://nishantunavane.qzz.io",
   },
   bioLead:
-    "An engineer who treats software like editorial printmaking: local-first runtimes, persistent cognitive graphs, and typography with architectural weight.",
+    "I build local-first coding agents, VS Code tools, and editorial interfaces.",
   bioParagraphs: [
-    "Born on January 3, 2006 in Pune, India, I build autonomous coding agents, VS Code context engines, and typographic web applications. Good developer tools think alongside the engineer, stay private on disk, and get out of the way.",
-    "Across published tools like Carto, Ollama Agent, and the Atlas MCP Server (33 tools in one runtime), my software has crossed 10,340 community downloads from developers who prefer offline-first workflows.",
-    "My interface work pairs classical typographic proportion with fast runtimes: scroll-driven GSAP choreographies, Three.js simulations, and Next.js applications tuned for low latency.",
+    "Born in Pune in 2006, I build autonomous coding agents, VS Code context engines, and fast React interfaces.",
+    "Tools like Carto, Ollama Agent, and Atlas MCP Server have crossed 10,340 downloads from developers who keep their workflow on disk.",
   ],
   metrics: [
     {
       value: "10,340+",
-      label: "Community Downloads",
-      detail: "Across VS Code Marketplace, npm packages, and developer extensions",
+      label: "Community downloads",
+      detail: "VS Code Marketplace & npm",
     },
     {
       value: "4+",
-      label: "Published Extensions",
-      detail: "Carto context bundle, Ollama Agent, Lucifer Dark, and Custom-PI runtime",
+      label: "Published extensions",
+      detail: "Carto, Ollama Agent, Custom-PI",
     },
     {
       value: "15+",
-      label: "Shipped Projects",
-      detail: "Full-stack web applications, MCP servers, and local AI agent architectures",
+      label: "Shipped projects",
+      detail: "Web apps, agents, MCP servers",
     },
     {
       value: "21",
-      label: "Years of Age",
-      detail: "Born January 3, 2006 · Pune, India",
+      label: "Born Jan 3, 2006",
+      detail: "Pune, India",
     },
   ],
   principles: [
     {
       index: "01",
-      title: "Local-First Cognition",
+      title: "Local-first cognition",
       statement:
-        "Inference, context building, and state belong on your machine. Cloud APIs should be an option, not a prerequisite for intelligence.",
+        "Inference, indexing, and state run directly on your machine.",
     },
     {
       index: "02",
-      title: "Memory Over Storage",
+      title: "Working memory",
       statement:
-        "Agents improve when cognitive memory graphs resolve conflicts, track temporal state, and learn across runs.",
+        "Cognitive graphs resolve conflicts and track state across runs.",
     },
     {
       index: "03",
-      title: "Tactile Editorial Restraint",
+      title: "Editorial restraint",
       statement:
-        "Restrain the chrome. Prioritize high-contrast typography, strict mathematical geometry, and responsive physics over cosmetic noise.",
+        "Clear type and responsive physics do more than chrome.",
     },
   ],
   plates: [
@@ -121,7 +120,7 @@ export const aboutData: AboutData = {
       id: "plate-01",
       plate: "PLATE I",
       title: "Be Humble",
-      subtitle: "Ochre paper fold with star-visor profile & bold condensed typography",
+      subtitle: "Ochre screenprint and folded paper",
       medium: "Vintage ochre screenprint, folded stock texture & graphic overlay",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-01-be-humble.webp",
@@ -134,7 +133,7 @@ export const aboutData: AboutData = {
       id: "plate-02",
       plate: "PLATE II",
       title: "Alternate",
-      subtitle: "Deep crimson poster with flared neoclassical serif display",
+      subtitle: "Crimson wash with flared serif",
       medium: "Crimson wash, custom flared display typography & halo vignette",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-02-alternate.webp",
@@ -147,7 +146,7 @@ export const aboutData: AboutData = {
       id: "plate-03",
       plate: "PLATE III",
       title: "The Developer",
-      subtitle: "Lilac botanical collage with crimson visor bar & mirror portrait",
+      subtitle: "Lilac botanical study and visor",
       medium: "Monochrome silver-gelatin portrait, lilac field & botanical lily collage",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-03-the-developer.webp",
@@ -160,7 +159,7 @@ export const aboutData: AboutData = {
       id: "plate-04",
       plate: "PLATE IV",
       title: "Visual Study 2025",
-      subtitle: "Modular crimson & black letterform mask with barcode register",
+      subtitle: "Modular type grid and register",
       medium: "Modular typeface grid mask, barcode register mark & studio portrait",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-05-visual-study.webp",
@@ -173,7 +172,7 @@ export const aboutData: AboutData = {
       id: "plate-05",
       plate: "PLATE V",
       title: "Optical Monolith",
-      subtitle: "Silver-gelatin portrait with horizontal luminous ocular bar",
+      subtitle: "Monochrome portrait with ocular slit",
       medium: "Silver-gelatin 35mm monochrome & luminous horizontal slit projection",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-06-monochrome-glare.webp",
@@ -186,7 +185,7 @@ export const aboutData: AboutData = {
       id: "plate-06",
       plate: "PLATE VI",
       title: "New Arrivals",
-      subtitle: "Sage & forest botanical contours with outline typography",
+      subtitle: "Sage contours and outline type",
       medium: "Forest green botanical color fields, outline lettering & side profile",
       year: "2027",
       src: "https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/about/plate-07-new-arrivals.webp",
@@ -197,3 +196,24 @@ export const aboutData: AboutData = {
     },
   ],
 };
+
+export interface PlateThemePalette {
+  bg: string;
+  edge: string;
+  soft: string;
+  isDark: boolean;
+}
+
+export const plateThemePalettes: PlateThemePalette[] = [
+  { bg: "#F8AA06", edge: "#E29900", soft: "#FBBF36", isDark: false },
+  { bg: "#D01E0F", edge: "#A61507", soft: "#E03222", isDark: true },
+  { bg: "#D3BEF9", edge: "#C1A5F5", soft: "#E1D2FC", isDark: false },
+  { bg: "#681624", edge: "#4D0E19", soft: "#7D1E2F", isDark: true },
+  { bg: "#1A1815", edge: "#2B2823", soft: "#2E2B25", isDark: true },
+  { bg: "#E8B87A", edge: "#D49E58", soft: "#EFC896", isDark: false },
+];
+
+export const lanyardTheme = {
+  cardColor: "#E5DDD0",
+  strapColor: "#24201C",
+} as const;
