@@ -27,8 +27,8 @@ export default function ProjectsPage() {
   const experimentWorks = allWorks.slice(projects.length);
 
   return (
-    <div className="min-h-screen bg-paper text-ink pt-28 sm:pt-36 pb-20 sm:pb-28">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-4 md:gap-6">
+    <div className="min-h-screen bg-paper text-ink pt-24 sm:pt-36 pb-16 sm:pb-28">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 flex flex-col gap-3 sm:gap-6">
         {/* Top Utility Bar */}
         <div className="flex items-center justify-between">
           <Link

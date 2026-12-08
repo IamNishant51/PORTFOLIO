@@ -55,8 +55,8 @@ const PARTICLE_FRAG = /* glsl */ `
 
 function toAtlasImageUrl(src: string, mobile: boolean): string {
   if (!src.includes("ik.imagekit.io") || src.includes("tr=")) return src;
-  const w = mobile ? 360 : 520;
-  const q = mobile ? 78 : 82;
+  const w = 520;
+  const q = mobile ? 80 : 82;
   return `${src}${src.includes("?") ? "&" : "?"}tr=w-${w},q-${q},f-webp`;
 }
 
@@ -222,33 +222,40 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     const panelWidth = (Math.PI * 2 * radius) / numPanels;
     const baseHeight = Math.min(2.1, Math.max(1.55, panelWidth * 1.65));
     const initW = stageEl.clientWidth || window.innerWidth;
-    const panelHeight = initW < 640 ? Math.min(2.05, Math.max(1.45, baseHeight * 1.15)) : baseHeight;
+    const panelHeight = initW < 640 ? Math.min(1.82, Math.max(1.48, baseHeight * 1.04)) : baseHeight;
 
     const renderer = new Renderer({
       canvas: canvasEl,
       width: initW,
-      height: stageEl.clientHeight || window.innerHeight * 0.7,
+      height: stageEl.clientHeight || window.innerHeight * 0.65,
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: true,
       antialias: true,
       powerPreference: "high-performance",
     });
+    canvasEl.style.width = "100%";
+    canvasEl.style.height = "100%";
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.disable(gl.CULL_FACE);
 
     const getResponsiveDims = () => {
       const w = Math.max(240, stageEl.clientWidth || window.innerWidth);
-      const h = Math.max(160, stageEl.clientHeight || window.innerHeight * 0.65);
+      const h = Math.max(160, stageEl.clientHeight || window.innerHeight * 0.6);
       const aspect = Math.max(0.42, w / h);
       const isMobile = w < 768;
       const isCompactH = h < 340;
-      const fov = isMobile ? (aspect < 0.7 ? 48 : 44) : 45;
+      const fov = isMobile ? (aspect < 0.72 ? 44 : 45) : 45;
       const halfTan = Math.tan((fov * Math.PI) / 360);
       const frontViewDesktop = radius + Math.max(2.7, panelHeight * 1.55);
-      const frontViewMobile = radius + Math.max(3.3, (panelWidth * 2.05) / (halfTan * aspect));
       const minVerticalDist = radius + (panelHeight * (isCompactH ? 0.96 : 0.85)) / halfTan;
-      const camZ = Math.max(minVerticalDist, isMobile ? frontViewMobile : frontViewDesktop);
+      if (isMobile) {
+        const mobileDistH = (panelWidth * 0.98) / (halfTan * aspect);
+        const mobileDistV = (panelHeight * (isCompactH ? 0.96 : 0.84)) / halfTan;
+        const mobileFrontDist = Math.min(4.45, Math.max(3.15, mobileDistH * 1.08, mobileDistV));
+        return { w, h, aspect, fov, camZ: radius + mobileFrontDist, isMobile };
+      }
+      const camZ = Math.max(minVerticalDist, frontViewDesktop);
       return { w, h, aspect, fov, camZ, isMobile };
     };
 
@@ -343,7 +350,8 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     }
 
     const cameraAnim = { x: 0, y: 0, z: dims.camZ };
-    const orbitScale = dims.isMobile ? 0.52 : 1;
+    const orbitScale = dims.isMobile ? 0.45 : 1;
+    const mobileBaseDist = Math.max(3.15, dims.camZ - radius);
     const totalSpin = -(Math.PI * 2 * FULL_TURNS);
 
     let lastRotY = startRotY;
@@ -363,7 +371,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
       onUpdate: wake,
       scrollTrigger: {
         trigger: trackEl,
-        start: "top 120px",
+        start: dims.isMobile ? "top 74px" : "top 120px",
         end: "bottom bottom",
         scrub: 1,
         invalidateOnRefresh: true,
@@ -372,20 +380,30 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     });
     tlRef.current = tl;
 
-    tl.to(cameraAnim, { x: 0, y: 0, z: dims.camZ, duration: 0.8, ease: "sine.inOut" })
-      .to(cameraAnim, { x: 0, y: 3.4 * orbitScale, z: Math.max(radius + 2.1, dims.camZ * 0.9), duration: 1.4, ease: "power2.inOut" })
-      .to(cameraAnim, { x: 1.4 * orbitScale, y: 1.4 * orbitScale, z: radius + 1.85, duration: 2.0, ease: "power1.inOut" })
-      .to(cameraAnim, { x: 0.4 * orbitScale, y: -0.2 * orbitScale, z: radius + 1.55, duration: 2.6, ease: "power1.inOut" })
-      .to(cameraAnim, { x: -3.8 * orbitScale, y: -0.7 * orbitScale, z: dims.camZ, duration: 1.7, ease: "power2.out" });
+    if (dims.isMobile) {
+      tl.to(cameraAnim, { x: 0, y: 0, z: dims.camZ, duration: 0.8, ease: "sine.inOut" })
+        .to(cameraAnim, { x: 0, y: 1.45, z: radius + mobileBaseDist * 0.94, duration: 1.4, ease: "power2.inOut" })
+        .to(cameraAnim, { x: 0.65, y: 0.62, z: radius + mobileBaseDist * 0.88, duration: 2.0, ease: "power1.inOut" })
+        .to(cameraAnim, { x: 0.2, y: -0.15, z: radius + mobileBaseDist * 0.84, duration: 2.6, ease: "power1.inOut" })
+        .to(cameraAnim, { x: -1.65, y: -0.35, z: dims.camZ, duration: 1.7, ease: "power2.out" });
+    } else {
+      tl.to(cameraAnim, { x: 0, y: 0, z: dims.camZ, duration: 0.8, ease: "sine.inOut" })
+        .to(cameraAnim, { x: 0, y: 3.4 * orbitScale, z: Math.max(radius + 2.1, dims.camZ * 0.9), duration: 1.4, ease: "power2.inOut" })
+        .to(cameraAnim, { x: 1.4 * orbitScale, y: 1.4 * orbitScale, z: radius + 1.85, duration: 2.0, ease: "power1.inOut" })
+        .to(cameraAnim, { x: 0.4 * orbitScale, y: -0.2 * orbitScale, z: radius + 1.55, duration: 2.6, ease: "power1.inOut" })
+        .to(cameraAnim, { x: -3.8 * orbitScale, y: -0.7 * orbitScale, z: dims.camZ, duration: 1.7, ease: "power2.out" });
+    }
 
     tl.to(scrollState, { rot: startRotY + totalSpin, duration: 8.5, ease: "none" }, 0);
     ScrollTrigger.refresh();
 
     const updateDims = () => {
       const next = getResponsiveDims();
-      if (Math.abs(next.w - dims.w) < 2 && Math.abs(next.h - dims.h) < 40 && dims.isMobile) return;
+      if (Math.abs(next.w - dims.w) < 2 && Math.abs(next.h - dims.h) < 2) return;
       dims = next;
       renderer.setSize(dims.w, dims.h);
+      canvasEl.style.width = "100%";
+      canvasEl.style.height = "100%";
       camera.perspective({ fov: dims.fov, aspect: dims.aspect });
       if (!tl.scrollTrigger || tl.scrollTrigger.progress === 0) {
         cameraAnim.z = dims.camZ;
@@ -599,9 +617,9 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
     <section
       ref={trackRef}
       aria-label="Projects 3D Cylinder Showcase"
-      className="relative w-full h-[360svh] sm:h-[440svh] bg-paper"
+      className="relative w-full h-[380svh] sm:h-[440svh] bg-paper"
     >
-      <div className="sticky top-[68px] sm:top-[76px] h-[calc(100svh-68px)] sm:h-[calc(100svh-76px)] w-full flex flex-col justify-between bg-paper overflow-hidden pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-6">
+      <div className="sticky top-[74px] sm:top-[76px] h-[calc(100dvh-74px)] sm:h-[calc(100svh-76px)] w-full flex flex-col justify-between bg-paper overflow-hidden pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:pb-6">
         <div className="flex items-center justify-between pt-1.5 sm:pt-3 meta-label text-muted shrink-0">
           <span className="tabular-nums text-ink">
             {String(activeIndex + 1).padStart(2, "0")} / {String(sourceProjects.length).padStart(2, "0")}
@@ -624,12 +642,12 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
             }
           }}
           aria-label={`Open ${activeProject.title} case study`}
-          className="relative flex-1 min-h-0 w-full cursor-grab active:cursor-grabbing bg-paper touch-pan-y select-none"
+          className="relative flex-1 min-h-0 w-full cursor-grab active:cursor-grabbing bg-paper touch-pan-y select-none overflow-hidden"
         >
-          <canvas ref={canvasRef} className="w-full h-full block" />
+          <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
         </div>
 
-        <div className="shrink-0 border-t border-hairline pt-2 sm:pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-5 bg-paper">
+        <div className="shrink-0 border-t border-hairline pt-2.5 sm:pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-5 bg-paper">
           <div className="flex flex-col gap-0.5 sm:gap-1 min-w-0">
             <div className="flex items-center gap-2 sm:gap-3">
               <span className="font-serif text-base min-[380px]:text-lg sm:text-2xl text-terracotta tabular-nums">
@@ -647,13 +665,13 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-3 shrink-0">
-            <div className="inline-flex items-center rounded-pill border border-hairline-strong bg-paper-soft overflow-hidden">
+          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0">
+            <div className="inline-flex items-center rounded-pill border border-hairline-strong bg-paper-soft overflow-hidden shrink-0">
               <button
                 type="button"
                 onClick={() => stepToIndex(activeIndex - 1)}
                 aria-label="Previous project"
-                className="px-2.5 min-[380px]:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
+                className="px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
               >
                 ←
               </button>
@@ -661,31 +679,33 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
                 type="button"
                 onClick={() => stepToIndex(activeIndex + 1)}
                 aria-label="Next project"
-                className="px-2.5 min-[380px]:px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[38px] sm:min-h-[40px]"
+                className="px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
               >
                 →
               </button>
             </div>
 
-            <Link
-              href={`/work/${activeProject.slug}`}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 min-[380px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta text-[0.625rem] min-[380px]:text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase transition-colors min-h-[38px] sm:min-h-[40px] whitespace-nowrap"
-            >
-              <span>CASE STUDY</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-
-            {(activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo) && (
-              <a
-                href={activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 min-[380px]:px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-pill border border-hairline-strong hover:border-ink bg-paper-soft text-ink text-[0.625rem] min-[380px]:text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider transition-colors min-h-[38px] sm:min-h-[40px] whitespace-nowrap"
+            <div className="flex items-center gap-2">
+              <Link
+                href={`/work/${activeProject.slug}`}
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase transition-colors min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
               >
-                <span>OPEN</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            )}
+                <span>CASE STUDY</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+
+              {(activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo) && (
+                <a
+                  href={activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-pill border border-hairline-strong hover:border-ink bg-paper-soft text-ink text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider transition-colors min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
+                >
+                  <span>OPEN</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

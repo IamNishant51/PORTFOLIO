@@ -92,9 +92,9 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
   ];
 
   return (
-    <div className="flex flex-col gap-8 md:gap-10">
+    <div className="flex flex-col gap-4 sm:gap-8 md:gap-10">
       {/* Filter & Layout Control Rail */}
-      <div className="py-3.5 border-y border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="py-2.5 sm:py-3.5 border-y border-hairline flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         <div
           role="tablist"
           aria-label="Filter projects by discipline"

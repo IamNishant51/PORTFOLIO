@@ -1,19 +1,13 @@
 "use client";
 
-import { type CSSProperties, Fragment, useEffect, useId, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
 
-const RGB_CHANNELS = [
-  { id: "RED", scale: 10, matrix: "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" },
-  { id: "GREEN", scale: 9, matrix: "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" },
-  { id: "BLUE", scale: 8, matrix: "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" },
-] as const;
-
-function buildCapsuleRefractionMap(width: number, height: number, bezel = 16): string {
-  const w = Math.max(120, Math.round(width));
+function buildFigmaGlassMap(width: number, height: number): string {
+  const w = Math.max(160, Math.round(width));
   const h = Math.max(40, Math.round(height));
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -23,39 +17,42 @@ function buildCapsuleRefractionMap(width: number, height: number, bezel = 16): s
 
   const img = ctx.createImageData(w, h);
   const data = img.data;
-  const hw = w / 2;
-  const hh = h / 2;
-  const r = hh;
-
-  const sdf = (x: number, y: number) => {
-    const qx = Math.abs(x - hw) - (hw - r);
-    const qy = Math.abs(y - hh) - (hh - r);
-    return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r;
-  };
+  // Wide end-cap splay dome + vertical bevel (Refraction 100 / Depth 100 / Splay 100)
+  const rx = h * 2.25;
+  const halfH = h * 0.5;
 
   for (let y = 0; y < h; y++) {
+    const dyNorm = (y + 0.5 - halfH) / halfH;
+    const absY = Math.abs(dyNorm);
+    const rimY = absY > 0.24 ? (absY - 0.24) / 0.76 : 0;
+
     for (let x = 0; x < w; x++) {
       const idx = (y * w + x) * 4;
-      const distIn = -sdf(x + 0.5, y + 0.5);
-      let dx = 0;
-      let dy = 0;
-
-      if (distIn >= 0 && distIn < bezel) {
-        const t = distIn / bezel;
-        const edgeFade = Math.min(1, distIn / 2);
-        const mag = Math.pow(1 - t, 1.5) * edgeFade;
-        const gx = sdf(x + 1.5, y + 0.5) - sdf(x - 0.5, y + 0.5);
-        const gy = sdf(x + 0.5, y + 1.5) - sdf(x + 0.5, y - 0.5);
-        const len = Math.hypot(gx, gy) || 1;
-        // Point inward so convex rim refraction always samples inside the backdrop bounds
-        dx = -(gx / len) * mag;
-        dy = -(gy / len) * mag;
+      let ex = 0;
+      let inSignX = 0;
+      if (x + 0.5 < rx) {
+        ex = (rx - (x + 0.5)) / rx;
+        inSignX = 1;
+      } else if (x + 0.5 > w - rx) {
+        ex = (x + 0.5 - (w - rx)) / rx;
+        inSignX = -1;
       }
 
-      data[idx] = Math.round(128 + dx * 127);
-      const yByte = Math.round(128 + dy * 127);
-      data[idx + 1] = yByte;
-      data[idx + 2] = yByte;
+      const d = Math.min(1, Math.hypot(ex, rimY));
+      let gx = 0;
+      let gy = 0;
+      if (d > 0.001) {
+        const splayRipple = 1 + 0.2 * Math.sin(d * Math.PI * 3);
+        const mag = Math.min(1, Math.pow(d, 1.32) * splayRipple);
+        const inSignY = dyNorm >= 0 ? -1 : 1;
+        const len = Math.hypot(ex, rimY) || 1;
+        gx = ((inSignX * ex) / len) * mag;
+        gy = ((inSignY * rimY) / len) * mag * 0.65;
+      }
+
+      data[idx] = Math.round(128 + gx * 127);
+      data[idx + 1] = 128;
+      data[idx + 2] = Math.round(128 + gy * 127);
       data[idx + 3] = 255;
     }
   }
@@ -72,18 +69,19 @@ export function Nav() {
   const [activeSection, setActiveSection] = useState<string>("arrival");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dispMapUrl, setDispMapUrl] = useState<string>("");
-  const [supportsSvgBackdrop, setSupportsSvgBackdrop] = useState(false);
+  const [supportsBackdropSvg, setSupportsBackdropSvg] = useState(false);
 
-  // Detect browser SVG filter support safely on client & build capsule SDF map
   useEffect(() => {
     const ua = navigator.userAgent.toLowerCase();
-    const isFirefox = ua.includes("firefox");
-    const isSafari = ua.includes("safari") && !ua.includes("chrome") && !ua.includes("chromium");
-    setSupportsSvgBackdrop(!isFirefox && !isSafari);
+    const isChromeLike =
+      (ua.includes("chrome") || ua.includes("chromium") || ua.includes("edg")) &&
+      !ua.includes("firefox");
+    setSupportsBackdropSvg(isChromeLike);
 
     const updateMap = () => {
       const gw = capsuleRef.current?.offsetWidth ?? Math.min(window.innerWidth - 32, 1120);
-      setDispMapUrl(buildCapsuleRefractionMap(Math.min(gw, 560), 54, 16));
+      const gh = capsuleRef.current?.offsetHeight ?? 54;
+      setDispMapUrl(buildFigmaGlassMap(gw, gh));
     };
     updateMap();
     window.addEventListener("resize", updateMap, { passive: true });
@@ -111,29 +109,6 @@ export function Nav() {
 
     return () => observer.disconnect();
   }, [pathname]);
-
-  // Specular rim angle tracking via CSS custom properties (zero React re-renders, reduced-motion gated)
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const el = capsuleRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (e.clientY > rect.bottom + 140) return;
-
-      const ox = Math.max(-50, Math.min(50, ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 100));
-      const oy = Math.max(-50, Math.min(50, ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 100));
-      el.style.setProperty("--lg-angle", `${(135 + ox * 1.2).toFixed(1)}deg`);
-      el.style.setProperty("--lg-s1", `${Math.max(10, 33 + oy * 0.3).toFixed(1)}%`);
-      el.style.setProperty("--lg-s2", `${Math.min(90, 66 + oy * 0.4).toFixed(1)}%`);
-      el.style.setProperty("--lg-a1", `${((0.18 + Math.abs(ox) * 0.008) * 100).toFixed(1)}%`);
-      el.style.setProperty("--lg-a2", `${((0.55 + Math.abs(ox) * 0.01) * 100).toFixed(1)}%`);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
 
   // Lock body scroll and pause Lenis when mobile sheet is open
   useEffect(() => {
@@ -169,23 +144,28 @@ export function Nav() {
         : "text-ink-soft hover:text-ink hover:bg-ink/[0.04]"
     }`;
 
-  const refractionStyle = {
-    "--lg-filter": supportsSvgBackdrop && dispMapUrl ? `url(#${filterId})` : "none",
-  } as CSSProperties & Record<"--lg-filter", string>;
+  const backdropStyle: CSSProperties | undefined =
+    supportsBackdropSvg && dispMapUrl
+      ? {
+          backdropFilter: `url(#${filterId})`,
+          WebkitBackdropFilter: `url(#${filterId})`,
+        }
+      : undefined;
 
   return (
     <>
       {dispMapUrl && (
-        <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+        <svg className="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
           <defs>
             <filter
               id={filterId}
-              x="-15%"
-              y="-35%"
-              width="130%"
-              height="170%"
+              x="0%"
+              y="0%"
+              width="100%"
+              height="100%"
               colorInterpolationFilters="sRGB"
             >
+              <feGaussianBlur in="SourceGraphic" stdDeviation={0.85} result="FROSTED" />
               <feImage
                 href={dispMapUrl}
                 x="0%"
@@ -193,29 +173,15 @@ export function Nav() {
                 width="100%"
                 height="100%"
                 preserveAspectRatio="none"
-                result="DISPLACEMENT_MAP"
+                result="DISP_MAP"
               />
-              {RGB_CHANNELS.map(({ id, scale, matrix }) => (
-                <Fragment key={id}>
-                  <feDisplacementMap
-                    in="SourceGraphic"
-                    in2="DISPLACEMENT_MAP"
-                    scale={scale}
-                    xChannelSelector="R"
-                    yChannelSelector="B"
-                    result={`${id}_DISPLACED`}
-                  />
-                  <feColorMatrix
-                    in={`${id}_DISPLACED`}
-                    type="matrix"
-                    values={matrix}
-                    result={`${id}_CHANNEL`}
-                  />
-                </Fragment>
-              ))}
-              <feBlend in="GREEN_CHANNEL" in2="BLUE_CHANNEL" mode="screen" result="GB_COMBINED" />
-              <feBlend in="RED_CHANNEL" in2="GB_COMBINED" mode="screen" result="RGB_COMBINED" />
-              <feGaussianBlur in="RGB_COMBINED" stdDeviation={0.25} />
+              <feDisplacementMap
+                in="FROSTED"
+                in2="DISP_MAP"
+                scale={54}
+                xChannelSelector="R"
+                yChannelSelector="B"
+              />
             </filter>
           </defs>
         </svg>
@@ -231,32 +197,23 @@ export function Nav() {
           className={
             mobileMenuOpen
               ? "relative h-full px-6 flex items-center justify-between"
-              : "pointer-events-auto relative mx-auto mt-[11px] w-[calc(100%-24px)] sm:w-[calc(100%-48px)] max-w-[1120px] h-[54px] rounded-[27px] px-5 sm:px-7 flex items-center justify-between overflow-hidden nav-liquid-glass-shell"
+              : "pointer-events-auto relative mx-auto mt-[11px] w-[calc(100%-24px)] sm:w-[calc(100%-48px)] max-w-[1120px] h-[54px] rounded-full px-5 sm:px-7 flex items-center justify-between overflow-hidden nav-figma-glass"
           }
         >
-          {/* Regular Liquid Glass optical stack */}
           {!mobileMenuOpen && (
             <>
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[27px] pointer-events-none nav-liquid-glass-refract"
-                style={refractionStyle}
+                className="absolute inset-0 rounded-full pointer-events-none nav-figma-glass-refract"
+                style={backdropStyle}
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[27px] pointer-events-none nav-liquid-glass-tint"
+                className="absolute inset-0 rounded-full pointer-events-none nav-figma-glass-surface"
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 rounded-[27px] pointer-events-none nav-liquid-glass-rim nav-liquid-glass-rim--screen mix-blend-screen opacity-50"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-[27px] pointer-events-none nav-liquid-glass-rim nav-liquid-glass-rim--overlay mix-blend-overlay"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 rounded-[27px] pointer-events-none mix-blend-overlay nav-liquid-glass-sheen"
+                className="absolute inset-0 rounded-full pointer-events-none nav-figma-glass-dispersion"
               />
             </>
           )}
