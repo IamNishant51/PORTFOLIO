@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "components/ui/GradientText.css"
+        ],
+        "createdAt": "2026-12-08T05:12:39.167Z",
+        "reason": "user confirmed: user explicitly requested React Bits GradientText component for hero ENGINEER headline"
+      }
+    ]
+  }
+}

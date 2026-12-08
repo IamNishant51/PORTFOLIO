@@ -81,7 +81,7 @@ export function ActHeader({
     <div ref={containerRef} className={`flex flex-col gap-6 ${className}`}>
       {/* Display headline: display-xl with one italic word */}
       <div className="flex flex-col gap-4">
-        <h2 ref={titleRef} className="display-xl text-ink font-normal">
+        <h2 ref={titleRef} className="display-xl text-ink">
           {headlineRegular}
           <em className="font-serif">{headlineItalic}</em>
           {headlineSuffix}

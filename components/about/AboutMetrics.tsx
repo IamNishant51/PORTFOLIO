@@ -24,10 +24,10 @@ export function AboutMetrics() {
             <Reveal key={m.label} delay={METRIC_DELAYS[idx] ?? 0.12}>
               <div className="rounded-[20px] bg-paper p-6 sm:p-7 shadow-[0_14px_38px_-20px_rgba(26,24,21,0.12)] flex flex-col gap-3 h-full justify-between transition-transform duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] hover:-translate-y-0.5 ease-[var(--ease-move)]">
                 <span className="meta-label text-muted">{m.label}</span>
-                <div className="font-serif text-5xl sm:text-6xl text-ink font-normal leading-none tabular-nums">
+                <div className="font-serif text-5xl sm:text-6xl text-ink font-extrabold leading-none tabular-nums">
                   {m.value}
                 </div>
-                <p className="body-sm text-body leading-snug">
+                <p className="body-sm font-light text-body leading-snug">
                   {m.detail}
                 </p>
               </div>
@@ -39,10 +39,10 @@ export function AboutMetrics() {
         <Reveal delay={0.14}>
           <div className="rounded-[24px] bg-paper p-8 sm:p-10 shadow-[0_18px_48px_-24px_rgba(26,24,21,0.12)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-6 flex flex-col gap-3">
-              <h3 className="display-xl text-ink font-normal leading-[0.96]">
+              <h3 className="display-xl text-ink leading-[0.94]">
                 Open for <em className="font-serif">collaboration.</em>
               </h3>
-              <p className="body-sm text-body max-w-[44ch]">
+              <p className="body-sm font-light text-body max-w-[44ch]">
                 Full-stack and agentic systems engineering. Based in Pune, working remotely.
               </p>
             </div>

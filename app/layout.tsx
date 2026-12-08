@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, IBM_Plex_Sans } from "next/font/google";
+import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { getSiteMetadata, generatePersonJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/chrome/Nav";
@@ -8,19 +8,25 @@ import { HelloPreloader } from "@/components/chrome/HelloPreloader";
 import { PageTransitionCurtain } from "@/components/chrome/PageTransitionCurtain";
 import { SmoothScrollProvider } from "@/lib/lenis";
 
-const cormorantGaramond = Cormorant_Garamond({
-  weight: ["400", "500", "600"],
+const barlowCondensed = Barlow_Condensed({
+  weight: ["300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant-garamond",
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  weight: ["400", "500", "600"],
+const geistSans = Geist({
+  weight: ["300", "400", "500", "600"],
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -46,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${cormorantGaramond.variable} ${ibmPlexSans.variable}`}
+      className={`${barlowCondensed.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: helloInitScript }} />

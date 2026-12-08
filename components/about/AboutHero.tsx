@@ -36,7 +36,7 @@ export function AboutHero() {
   }, []);
 
   return (
-    <section className="relative w-full pt-28 sm:pt-36 pb-16 sm:pb-24 bg-paper overflow-hidden">
+    <section className="relative w-full min-h-[100svh] flex flex-col justify-center pt-28 sm:pt-32 pb-14 sm:pb-16 bg-paper overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10">
         {/* Clean Floating Breadcrumb Row (Zero Divider Line) */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -58,7 +58,7 @@ export function AboutHero() {
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="flex flex-col gap-5">
               <Reveal>
-                <h1 className="display-mega text-ink font-normal leading-[0.92]">
+                <h1 className="display-mega text-ink leading-[0.9]">
                   The mind behind
                   <br />
                   the <em className="font-serif">machine.</em>

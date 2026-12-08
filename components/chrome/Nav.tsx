@@ -71,7 +71,6 @@ export function Nav() {
   const capsuleRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<string>("arrival");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [dispMapUrl, setDispMapUrl] = useState<string>("");
   const [supportsSvgBackdrop, setSupportsSvgBackdrop] = useState(false);
 
@@ -89,14 +88,6 @@ export function Nav() {
     updateMap();
     window.addEventListener("resize", updateMap, { passive: true });
     return () => window.removeEventListener("resize", updateMap);
-  }, []);
-
-  // Apple HIG scroll-edge separation indicator (threshold-gated to avoid per-frame React state churn)
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Track active section with IntersectionObserver (zero layout reflow)
@@ -230,14 +221,6 @@ export function Nav() {
         </svg>
       )}
 
-      {/* Apple HIG scroll-edge separation scrim behind floating glass bar */}
-      <div
-        aria-hidden="true"
-        className={`fixed top-0 inset-x-0 h-[88px] z-40 pointer-events-none nav-scroll-edge transition-opacity duration-[var(--dur-fast)] ${
-          scrolled && !mobileMenuOpen ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
       <header
         className={`fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 ${
           mobileMenuOpen ? "bg-paper border-b border-hairline/75" : "pointer-events-none"
@@ -295,7 +278,7 @@ export function Nav() {
             aria-label="Primary navigation"
           >
             <Link href="/projects" className={navPillClass(isWorkRoute)}>
-              Work
+              Projects
             </Link>
             <Link href="/about" className={navPillClass(pathname === "/about")}>
               About
@@ -328,7 +311,7 @@ export function Nav() {
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-1.5 border border-ink bg-ink text-on-ink rounded-pill text-[0.8125rem] font-medium transition-[transform,background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] hover:bg-ink-soft hover:border-ink-soft"
+              className="inline-flex items-center justify-center px-4 py-1.5 border border-ink bg-ink text-paper rounded-pill text-[0.8125rem] font-medium transition-[transform,background-color,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] hover:bg-ink-soft hover:border-ink-soft"
             >
               <span>Résumé</span>
               <span className="ml-1 text-[0.75rem]" aria-hidden="true">
@@ -380,7 +363,7 @@ export function Nav() {
                   : "text-ink hover:text-ink-soft border-hairline/40"
               }`}
             >
-              Work &amp; Projects
+              Projects
             </Link>
             <Link
               href="/about"

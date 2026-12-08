@@ -56,10 +56,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      lerp: 0.068,
+      lerp: 0.09,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.92,
+      wheelMultiplier: 1,
       touchMultiplier: 1.2,
       autoResize: true,
       stopInertiaOnNavigate: true,

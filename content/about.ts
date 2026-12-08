@@ -201,16 +201,99 @@ export interface PlateThemePalette {
   bg: string;
   edge: string;
   soft: string;
+  deep: string;
+  ink: string;
+  inkSoft: string;
+  body: string;
+  muted: string;
   isDark: boolean;
 }
 
+export const defaultPaperTheme: PlateThemePalette = {
+  bg: "#FEFEF9",
+  soft: "#FEFEF9",
+  deep: "#F6F5EE",
+  edge: "#EEECE4",
+  ink: "#1B1916",
+  inkSoft: "#38342E",
+  body: "#4C473F",
+  muted: "#6B6459",
+  isDark: false,
+};
+
 export const plateThemePalettes: PlateThemePalette[] = [
-  { bg: "#F8AA06", edge: "#E29900", soft: "#FBBF36", isDark: false },
-  { bg: "#D01E0F", edge: "#A61507", soft: "#E03222", isDark: true },
-  { bg: "#D3BEF9", edge: "#C1A5F5", soft: "#E1D2FC", isDark: false },
-  { bg: "#681624", edge: "#4D0E19", soft: "#7D1E2F", isDark: true },
-  { bg: "#1A1815", edge: "#2B2823", soft: "#2E2B25", isDark: true },
-  { bg: "#E8B87A", edge: "#D49E58", soft: "#EFC896", isDark: false },
+  // Plate I — Be Humble (Golden Ochre, sampled #F8A808)
+  {
+    bg: "#F8A907",
+    soft: "#FBB82D",
+    deep: "#EE9E00",
+    edge: "#E29500",
+    ink: "#1B1916",
+    inkSoft: "#2E281C",
+    body: "#3A3222",
+    muted: "#574B32",
+    isDark: false,
+  },
+  // Plate II — Alternate (Crimson Red, sampled #D22010)
+  {
+    bg: "#CA1E0F",
+    soft: "#DA3222",
+    deep: "#B5190B",
+    edge: "#A81609",
+    ink: "#FFFBF4",
+    inkSoft: "#F7EAE0",
+    body: "#F5E6D8",
+    muted: "#E8C9BE",
+    isDark: true,
+  },
+  // Plate III — The Developer (Dreamy Lilac, sampled #D3BEF9)
+  {
+    bg: "#D3BEF9",
+    soft: "#E0D1FC",
+    deep: "#C6AEF7",
+    edge: "#C0A4F4",
+    ink: "#1B1916",
+    inkSoft: "#2E2740",
+    body: "#3B3252",
+    muted: "#564A73",
+    isDark: false,
+  },
+  // Plate IV — Visual Study 2025 (Deep Oxblood Burgundy, sampled #64070B)
+  {
+    bg: "#5E0A0E",
+    soft: "#731318",
+    deep: "#50080B",
+    edge: "#470609",
+    ink: "#FBF8F2",
+    inkSoft: "#EFE4DE",
+    body: "#E6D5CE",
+    muted: "#CBB0A8",
+    isDark: true,
+  },
+  // Plate V — Optical Monolith (Studio Charcoal Obsidian, matches #1E1D1B)
+  {
+    bg: "#1E1D1B",
+    soft: "#2C2A27",
+    deep: "#252321",
+    edge: "#2B2926",
+    ink: "#F6F3EC",
+    inkSoft: "#E6E1D6",
+    body: "#D6D0C4",
+    muted: "#A8A296",
+    isDark: true,
+  },
+  // Plate VI — New Arrivals (Botanical Forest Sage, sampled #597E51 -> #4A6B43)
+  {
+    bg: "#4A6B43",
+    soft: "#597E51",
+    deep: "#415F3B",
+    edge: "#3B5735",
+    ink: "#FAF7F0",
+    inkSoft: "#ECF0E6",
+    body: "#E2E8DA",
+    muted: "#C4D1BA",
+    isDark: true,
+  },
 ];
 
 export const lanyardTheme = {

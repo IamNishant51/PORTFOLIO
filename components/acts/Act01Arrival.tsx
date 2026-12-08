@@ -5,6 +5,7 @@ import Image from "next/image";
 import { profile } from "@/content/profile";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { SunsetSkylineHero } from "@/components/ui/sunset-skyline-hero";
+import GradientText from "@/components/ui/GradientText";
 import { gsap } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 
@@ -14,8 +15,7 @@ const SKY_PLATE =
 export function Act01Arrival() {
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
-  const handStrokeRef = useRef<SVGPathElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
+  const subRef = useRef<HTMLDivElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const portraitWrapperRef = useRef<HTMLDivElement>(null);
 
@@ -25,8 +25,6 @@ export function Act01Arrival() {
     }
 
     const ctx = gsap.context(() => {
-      // Entrance timeline: line-by-line clip wipe for the serif headline.
-      // Coordinate with HelloPreloader's "o" portal opening when landing fresh.
       const pendingPreloader =
         document.documentElement.dataset.helloPending === "1";
       const introTl = gsap.timeline({ paused: pendingPreloader });
@@ -60,27 +58,12 @@ export function Act01Arrival() {
           );
       }
 
-      if (handStrokeRef.current) {
-        const len = handStrokeRef.current.getTotalLength();
-        introTl.fromTo(
-          handStrokeRef.current,
-          { strokeDasharray: len, strokeDashoffset: len, opacity: 0 },
-          {
-            strokeDashoffset: 0,
-            opacity: 1,
-            duration: 0.7,
-            ease: "expo.out",
-          },
-          "-=0.45"
-        );
-      }
-
       if (subRef.current) {
         introTl.fromTo(
           subRef.current,
           { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" },
-          "-=0.55"
+          { opacity: 1, y: 0, duration: 0.65, ease: "expo.out", clearProps: "transform" },
+          "-=0.5"
         );
       }
 
@@ -88,8 +71,8 @@ export function Act01Arrival() {
         introTl.fromTo(
           ctasRef.current,
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.65, ease: "expo.out", clearProps: "transform" },
-          "-=0.5"
+          { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", clearProps: "transform" },
+          "-=0.45"
         );
       }
 
@@ -101,11 +84,11 @@ export function Act01Arrival() {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.9,
+            duration: 0.85,
             ease: "expo.out",
             clearProps: "transform,willChange",
           },
-          "-=0.6"
+          "-=0.65"
         );
       }
 
@@ -114,7 +97,6 @@ export function Act01Arrival() {
           introTl.play();
         };
         window.addEventListener("hello:portal-open", playPortalReveal, { once: true });
-        // Safety fallback so hero content always completes even if preloader bails
         const fallbackTimer = window.setTimeout(() => {
           if (introTl.paused()) introTl.play();
         }, 2600);
@@ -137,6 +119,7 @@ export function Act01Arrival() {
       imageSrc={SKY_PLATE}
       imageAlt="John Constable atmospheric sky study with warm horizon and luminous cloud banks"
       brandMark={profile.name}
+      scrollHint="Scroll to explore"
       backdrop={
         <>
           {/* Cloud layer: Far (bottom-left) */}
@@ -155,107 +138,116 @@ export function Act01Arrival() {
 
           {/* Heron floating top right */}
           <div
-            className="pointer-events-none absolute right-6 top-20 h-16 w-16 opacity-85 sm:h-20 sm:w-20 md:right-[12%] md:top-28 md:h-32 md:w-32"
+            className="pointer-events-none hidden sm:block absolute right-6 top-20 h-20 w-20 opacity-85 md:right-[10%] md:top-24 md:h-28 md:w-28"
             aria-hidden="true"
           >
             <Image
               src="https://ik.imagekit.io/9pfz6g8ri/portfolio-images-for-imagekit/assets/02-act1-arrival/a1-heron.webp"
               alt=""
               fill
-              sizes="(max-width: 768px) 80px, 128px"
+              sizes="(max-width: 768px) 80px, 112px"
               className="object-contain"
             />
           </div>
         </>
       }
     >
-      {/* Content Container: Asymmetric 12-column layout */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-6 pb-16 pt-[72px] md:px-12">
-        {/* Main Content Grid: H1 baseline lands at ~65% */}
-        <div className="grid grid-cols-1 items-end gap-10 pb-8 pt-10 md:pt-32 lg:grid-cols-12 lg:pt-24">
-          {/* Main Title & Subtitle */}
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <h1 className="display-mega text-ink font-normal leading-[0.92]">
-              <span className="block overflow-hidden pb-1">
-                <span ref={line1Ref} className="block will-change-transform">
-                  Software,
+      {/* Editorial Poster Hero Container */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pb-12 pt-[88px] sm:px-8 sm:pb-14 sm:pt-28 md:px-12 lg:pb-16">
+        {/* Main Poster Grid: Bold Condensed Type + Clean Portrait */}
+        <div className="grid grid-cols-1 items-center gap-7 py-4 sm:gap-9 lg:grid-cols-12 lg:items-end lg:gap-8 lg:py-4">
+          {/* Left / Foreground Display Stack */}
+          <div className="relative z-30 flex flex-col gap-5 sm:gap-6 lg:col-span-7">
+            <h1 className="font-display uppercase leading-[0.86] tracking-[-0.02em] text-[clamp(4.25rem,21.5vw,6rem)] md:text-[clamp(5.5rem,13vw,8.5rem)] lg:text-[clamp(6.25rem,9.8vw,9.75rem)] select-none">
+              <span className="block overflow-hidden px-[0.03em] -mx-[0.03em] pb-[0.04em]">
+                <span ref={line1Ref} className="block font-extrabold text-ink will-change-transform">
+                  Software
                 </span>
               </span>
-              <span className="block overflow-hidden pb-3">
-                <span ref={line2Ref} className="block will-change-transform">
-                  made by{" "}
-                  <em className="relative inline-block font-serif italic font-normal text-ink pr-[0.04em]">
-                    hand.
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 180 14"
-                      preserveAspectRatio="none"
-                      className="absolute left-0 -bottom-[0.03em] w-full h-[0.13em] text-terracotta/90 pointer-events-none"
-                    >
-                      <path
-                        ref={handStrokeRef}
-                        d="M3 10.5 C 48 4.2, 118 2.8, 177 8.5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </em>
+              <span className="block overflow-hidden px-[0.04em] -mx-[0.04em] pb-[0.08em]">
+                <span
+                  ref={line2Ref}
+                  className="block font-semibold text-terracotta will-change-transform"
+                >
+                  <GradientText
+                    colors={[
+                      "var(--color-error)",
+                      "var(--color-terracotta)",
+                      "var(--color-ink)",
+                      "var(--color-terracotta)",
+                    ]}
+                    animationSpeed={7}
+                    variant="flow"
+                    scale={2.5}
+                    glow={0}
+                    followPointer
+                  >
+                    Engineer
+                  </GradientText>
                 </span>
               </span>
             </h1>
 
-            <p
-              ref={subRef}
-              className="body-editorial text-body text-lg md:text-xl max-w-[58ch] leading-relaxed"
-            >
-              I build interfaces, developer tools, and local-first coding agents.
-              15+ shipped tools with 10,340 community downloads.
-            </p>
-
-            {/* CTAs */}
-            <div
-              ref={ctasRef}
-              className="flex flex-wrap items-center gap-4 sm:gap-5 pt-2"
-            >
-              <button
-                type="button"
-                onClick={() => scrollToSection("work")}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-semibold text-[0.875rem] hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
-              >
-                <span>View the work</span>
+            {/* Positioning & CTAs */}
+            <div className="flex flex-col gap-5 max-w-[44ch]">
+              <div ref={subRef} className="flex items-start gap-3.5">
                 <span
-                  className="ml-2 font-serif text-sm transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover:translate-x-1"
+                  className="mt-1.5 hidden sm:block h-8 w-[1px] shrink-0 bg-ink/35"
                   aria-hidden="true"
-                >
-                  →
-                </span>
-              </button>
+                />
+                <p className="body-editorial text-[0.9375rem] sm:text-[1rem] leading-relaxed text-ink-soft">
+                  <span className="font-medium text-ink">
+                    I build interfaces, developer tools, and local-first coding agents.
+                  </span>{" "}
+                  <span className="font-light text-body">
+                    <span className="font-medium text-ink-soft">15+</span> shipped tools with{" "}
+                    <span className="font-medium text-ink-soft">10,340</span> community downloads.
+                  </span>
+                </p>
+              </div>
 
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-pill border border-hairline-strong hover:border-ink bg-transparent text-ink font-semibold text-[0.875rem] transition-[transform,border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] hover:bg-paper-soft min-h-[44px]"
+              <div
+                ref={ctasRef}
+                className="flex flex-wrap items-center gap-3.5 sm:gap-4"
               >
-                <span>Résumé</span>
-                <span className="ml-1 text-xs" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("work")}
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-medium text-[0.875rem] hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
+                >
+                  <span>View the work</span>
+                  <span
+                    className="ml-2 transition-transform duration-[var(--dur-hover-out)] group-hover:translate-x-1"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </button>
+
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-pill border border-hairline-strong hover:border-ink bg-paper/75 text-ink font-medium text-[0.875rem] transition-[transform,border-color,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] active:scale-[0.97] hover:bg-paper-soft min-h-[44px]"
+                >
+                  <span>Résumé</span>
+                  <span className="ml-1 text-xs" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Hero Optical Prism Portrait Plate */}
+          {/* Right Portrait Plate */}
           <div
             ref={portraitWrapperRef}
-            className="lg:col-span-5 flex justify-center lg:justify-end pb-2 pt-6 lg:pt-0 will-change-transform"
+            className="lg:col-span-5 flex justify-center lg:justify-end pt-1 lg:pt-0 relative z-20 will-change-transform"
           >
-            <div className="w-full max-w-[320px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[360px]">
-              <figure className="w-full flex flex-col gap-2.5 min-w-0">
+            <div className="relative w-full max-w-[270px] sm:max-w-[330px] md:max-w-[360px] lg:max-w-[360px]">
+              <figure className="relative z-10 w-full">
                 <div
-                  className="w-full p-[10px] bg-paper-edge border border-hairline-strong rounded-xs overflow-hidden relative shadow-[0_8px_32px_rgba(27,25,22,0.08)]"
+                  className="w-full p-2 sm:p-[10px] bg-paper-edge border border-hairline-strong rounded-xs overflow-hidden relative shadow-[0_18px_48px_-16px_rgba(27,25,22,0.22)]"
                   style={{ aspectRatio: "3/4" }}
                 >
                   <div className="relative w-full h-full overflow-hidden rounded-[1px]">
@@ -264,7 +256,7 @@ export function Act01Arrival() {
                       alt="Optical prism slit-scan portrait of Nishant Unavane with quote: Not every unanswered question needs an immediate answer, some clarity takes living."
                       fill
                       priority
-                      sizes="(max-width: 768px) 360px, 430px"
+                      sizes="(max-width: 768px) 340px, 390px"
                       className="object-cover"
                     />
                   </div>
@@ -273,6 +265,9 @@ export function Act01Arrival() {
             </div>
           </div>
         </div>
+
+        {/* Spacer for bottom Scroll Cue */}
+        <div className="h-4 lg:h-8" aria-hidden="true" />
       </div>
     </SunsetSkylineHero>
   );

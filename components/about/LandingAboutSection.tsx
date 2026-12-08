@@ -253,7 +253,7 @@ export function LandingAboutSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-[54ch] flex flex-col gap-3">
             <Reveal>
-              <h2 className="display-xl text-ink font-normal leading-[0.94]">
+              <h2 className="display-xl text-ink leading-[0.94]">
                 The apparatus of a{" "}
                 <em className="font-serif text-ink">builder.</em>
               </h2>

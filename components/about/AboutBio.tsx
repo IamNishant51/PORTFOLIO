@@ -12,12 +12,12 @@ export function AboutBio() {
         {/* Left: Printmaking Narrative + Pull-Quote */}
         <div className="lg:col-span-6 flex flex-col gap-7">
           <Reveal>
-            <h2 className="display-xl text-ink font-normal leading-[0.96]">
+            <h2 className="display-xl text-ink leading-[0.94]">
               Code as <em className="font-serif">printmaking.</em>
             </h2>
           </Reveal>
 
-          <div className="flex flex-col gap-5 body-editorial text-body text-[1rem] leading-relaxed max-w-[54ch]">
+          <div className="flex flex-col gap-5 body-editorial font-light text-body text-[1rem] leading-relaxed max-w-[54ch]">
             {aboutData.bioParagraphs.map((para, i) => (
               <Reveal key={i} delay={i * 0.06}>
                 <p>{para}</p>
@@ -47,11 +47,11 @@ export function AboutBio() {
                   <span className="font-serif text-xl text-terracotta tabular-nums">
                     {p.index}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-ink transition-transform duration-[var(--dur-hover-out)] group-hover:duration-[var(--dur-hover-in)] group-hover:translate-x-1">
+                  <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-ink transition-transform duration-[var(--dur-hover-out)] group-hover:duration-[var(--dur-hover-in)] group-hover:translate-x-1">
                     {p.title}
                   </h3>
                 </div>
-                <p className="body-sm text-body pl-7">
+                <p className="body-sm font-light text-body pl-7">
                   {p.statement}
                 </p>
               </div>

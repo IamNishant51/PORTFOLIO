@@ -42,7 +42,6 @@ export function SunsetSkylineHero({
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -73,9 +72,6 @@ export function SunsetSkylineHero({
           markRef.current.style.transform = `translate3d(0, ${((1 - mark) * 24).toFixed(1)}px, 0) scale(${(0.96 + mark * 0.04).toFixed(3)})`;
         }
 
-        if (progressRef.current) {
-          progressRef.current.style.scale = `${p} 1`;
-        }
         if (hintRef.current) {
           hintRef.current.style.opacity = p > 0.01 ? "0" : "1";
         }
@@ -93,7 +89,7 @@ export function SunsetSkylineHero({
       return () => {
         st.kill();
         section.style.height = "";
-        for (const ref of [imageRef, contentRef, markRef, progressRef, hintRef]) {
+        for (const ref of [imageRef, contentRef, markRef, hintRef]) {
           if (ref.current) ref.current.style.cssText = "";
         }
         contentRef.current?.removeAttribute("inert");
@@ -172,16 +168,6 @@ export function SunsetSkylineHero({
               strokeLinejoin="round"
             />
           </svg>
-        </div>
-
-        <div
-          className="absolute inset-x-0 bottom-0 z-30 h-px bg-hairline-strong"
-          aria-hidden="true"
-        >
-          <div
-            ref={progressRef}
-            className="h-full w-full origin-left scale-x-0 bg-ink"
-          />
         </div>
       </div>
     </section>
