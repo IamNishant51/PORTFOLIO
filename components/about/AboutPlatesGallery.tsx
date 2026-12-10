@@ -45,6 +45,7 @@ function applyPaletteToRoot(palette: PlateThemePalette) {
   root.style.setProperty("--color-muted", palette.muted);
   body.style.backgroundColor = palette.bg;
   root.style.backgroundColor = palette.bg;
+  root.dataset.plateDark = palette.isDark ? "1" : "0";
 }
 
 function clearRootPalette() {
@@ -66,6 +67,7 @@ function clearRootPalette() {
   body.style.backgroundColor = "";
   root.style.backgroundColor = "";
   delete root.dataset.plateScrub;
+  delete root.dataset.plateDark;
 }
 
 function interpolatePalette(a: PlateThemePalette, b: PlateThemePalette, t: number): PlateThemePalette {

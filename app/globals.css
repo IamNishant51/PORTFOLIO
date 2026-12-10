@@ -206,6 +206,18 @@ html[data-route="work"] {
   }
 }
 
+.nav-logo-light {
+  display: none;
+}
+
+html[data-plate-dark="1"] .nav-logo-dark {
+  display: none;
+}
+
+html[data-plate-dark="1"] .nav-logo-light {
+  display: block;
+}
+
 .fade-to-paper-bottom {
   background: linear-gradient(
     to bottom,

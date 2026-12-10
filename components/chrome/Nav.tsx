@@ -2,6 +2,7 @@
 
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
@@ -218,14 +219,55 @@ export function Nav() {
             </>
           )}
 
-          {/* Left: Name */}
+          {/* Left: Responsive Brand Logos (mobile N.U mark + desktop NISHANT.U wordmark) */}
           <Link
             href="/"
-            className="relative z-10 flex items-center group focus-visible:outline-ink focus-visible:outline-2"
+            className="relative z-10 flex items-center shrink-0 group focus-visible:outline-ink focus-visible:outline-2"
             aria-label={`${profile.name} — Home`}
           >
-            <span className="meta-label tracking-[0.2em] font-medium text-[0.75rem] text-ink transition-colors">
-              {profile.name}
+            <span className="md:hidden flex items-center">
+              <Image
+                src="/assets/09-brand/nav-logo-mobile-dark.png"
+                alt=""
+                width={270}
+                height={112}
+                sizes="48px"
+                priority
+                aria-hidden="true"
+                className="nav-logo-dark h-[20px] w-auto object-contain"
+              />
+              <Image
+                src="/assets/09-brand/nav-logo-mobile-light.png"
+                alt=""
+                width={270}
+                height={112}
+                sizes="48px"
+                priority
+                aria-hidden="true"
+                className="nav-logo-light h-[20px] w-auto object-contain"
+              />
+            </span>
+            <span className="hidden md:flex items-center">
+              <Image
+                src="/assets/09-brand/nav-logo-dark.png"
+                alt=""
+                width={793}
+                height={117}
+                sizes="118px"
+                priority
+                aria-hidden="true"
+                className="nav-logo-dark h-[17px] w-auto object-contain"
+              />
+              <Image
+                src="/assets/09-brand/nav-logo-light.png"
+                alt=""
+                width={793}
+                height={117}
+                sizes="118px"
+                priority
+                aria-hidden="true"
+                className="nav-logo-light h-[17px] w-auto object-contain"
+              />
             </span>
           </Link>
 
