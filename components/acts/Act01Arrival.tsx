@@ -6,6 +6,7 @@ import { profile } from "@/content/profile";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { SunsetSkylineHero } from "@/components/ui/sunset-skyline-hero";
 import GradientText from "@/components/ui/GradientText";
+import SpecularButton from "@/components/ui/SpecularButton";
 import { gsap } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 
@@ -171,14 +172,14 @@ export function Act01Arrival() {
                 >
                   <GradientText
                     colors={[
-                      "var(--color-error)",
-                      "var(--color-terracotta)",
                       "var(--color-ink)",
                       "var(--color-terracotta)",
+                      "var(--color-sky-deep)",
+                      "var(--color-muted)",
                     ]}
-                    animationSpeed={7}
+                    animationSpeed={8}
                     variant="flow"
-                    scale={2.5}
+                    scale={1.9}
                     glow={0}
                     followPointer
                   >
@@ -210,31 +211,33 @@ export function Act01Arrival() {
                 ref={ctasRef}
                 className="flex flex-wrap items-center gap-3.5 sm:gap-4"
               >
-                <button
-                  type="button"
+                <SpecularButton
+                  size="sm"
                   onClick={() => scrollToSection("work")}
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-pill bg-ink text-on-ink font-medium text-[0.875rem] hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] active:scale-[0.97] min-h-[44px] shadow-sm group cursor-pointer"
+                  className="min-h-[44px] group"
                 >
                   <span>View the work</span>
                   <span
-                    className="ml-2 transition-transform duration-[var(--dur-hover-out)] group-hover:translate-x-1"
+                    className="ml-1 transition-transform duration-[var(--dur-hover-out)] group-hover:translate-x-1"
                     aria-hidden="true"
                   >
                     →
                   </span>
-                </button>
+                </SpecularButton>
 
-                <a
+                <SpecularButton
+                  variant="light"
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-5 py-3 rounded-pill border border-hairline-strong hover:border-ink bg-paper/75 text-ink font-medium text-[0.875rem] transition-[transform,border-color,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] active:scale-[0.97] hover:bg-paper-soft min-h-[44px]"
+                  size="sm"
+                  className="min-h-[44px]"
                 >
                   <span>Résumé</span>
                   <span className="ml-1 text-xs" aria-hidden="true">
                     ↗
                   </span>
-                </a>
+                </SpecularButton>
               </div>
             </div>
           </div>

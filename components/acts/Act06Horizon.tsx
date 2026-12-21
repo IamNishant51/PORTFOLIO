@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { profile } from "@/content/profile";
 import { gsap } from "@/lib/gsap";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 export function Act06Horizon() {
   const containerRef = useRef<HTMLElement>(null);
@@ -182,20 +182,23 @@ export function Act06Horizon() {
                 Open to full-stack and creative-engineering roles. Based in Pune, working remotely.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
+                <SpecularButton
+                  variant="light"
                   href="/about"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-hairline-strong bg-paper/90 hover:border-terracotta hover:text-terracotta text-ink meta-label text-[0.6875rem] transition-colors min-h-[40px]"
+                  size="sm"
+                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-[40px]"
                 >
                   <span>ABOUT & PASS</span>
                   <span aria-hidden="true">→</span>
-                </Link>
-                <Link
+                </SpecularButton>
+                <SpecularButton
                   href="/projects"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta meta-label text-[0.6875rem] transition-colors min-h-[40px]"
+                  size="sm"
+                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-[40px]"
                 >
                   <span>ALL PROJECTS</span>
                   <span aria-hidden="true">→</span>
-                </Link>
+                </SpecularButton>
               </div>
             </div>
           </div>

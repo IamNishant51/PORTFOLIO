@@ -117,7 +117,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
               >
                 {active && (
                   <span
-                    className="inline-block w-1.5 h-1.5 rounded-full bg-terracotta mr-2 align-middle"
+                    className="inline-block w-1.5 h-1.5 rounded-full bg-on-ink mr-2 align-middle"
                     aria-hidden="true"
                   />
                 )}

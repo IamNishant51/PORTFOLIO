@@ -22,11 +22,11 @@
   --color-sage-deep: #85997F;
   --color-sand: #DDD0B8;
   --color-sand-deep: #BFA882;
-  --color-terracotta: #C25A3D;
-  --color-rose: #D9B4A9;
+  --color-terracotta: #53606B;
+  --color-rose: #C8CCD0;
   --color-navy: #1E2631;
   --color-success: #4F6E47;
-  --color-error: #A6402C;
+  --color-error: #2F3840;
 
   --font-display: var(--font-barlow-condensed), sans-serif;
   --font-serif: var(--font-barlow-condensed), var(--font-geist), sans-serif;
@@ -159,7 +159,7 @@ html[data-route="work"] {
   box-shadow:
     inset 0 0.5px 0 rgba(255, 255, 255, 0.55),
     inset 3px 0 8px rgba(103, 232, 249, 0.16),
-    inset -3px 0 8px rgba(251, 146, 60, 0.15);
+    inset -3px 0 8px rgba(83, 96, 107, 0.14);
 }
 
 .nav-figma-glass-dispersion {
@@ -169,10 +169,10 @@ html[data-route="work"] {
     rgba(255, 255, 255, 0.48) 0deg,
     rgba(125, 211, 252, 0.55) 48deg,
     rgba(196, 181, 253, 0.42) 98deg,
-    rgba(253, 186, 116, 0.48) 152deg,
+    rgba(184, 207, 224, 0.42) 152deg,
     rgba(255, 255, 255, 0.3) 210deg,
-    rgba(103, 232, 249, 0.5) 275deg,
-    rgba(251, 146, 60, 0.45) 325deg,
+    rgba(103, 232, 249, 0.48) 275deg,
+    rgba(110, 143, 166, 0.42) 325deg,
     rgba(255, 255, 255, 0.48) 360deg
   );
   -webkit-mask:
@@ -256,7 +256,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(194, 90, 61, 0.16);
+  background-color: rgba(83, 96, 107, 0.18);
   color: var(--color-ink);
 }
 

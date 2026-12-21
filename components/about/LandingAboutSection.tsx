@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { FlexCarouselRef } from "@/components/ui/FlexCarousel";
+import SpecularButton from "@/components/ui/SpecularButton";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { plateThemePalettes } from "@/content/about";
@@ -266,9 +266,10 @@ export function LandingAboutSection() {
           </div>
 
           <Reveal delay={0.12}>
-            <Link
+            <SpecularButton
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-on-ink font-medium text-[0.875rem] hover:bg-terracotta transition-[transform,background-color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] active:scale-[0.97] whitespace-nowrap self-start md:self-end group focus-visible:outline-ink focus-visible:outline-2"
+              size="sm"
+              className="whitespace-nowrap self-start md:self-end group min-h-[44px]"
               aria-label="Open full about page"
             >
               <span>About &amp; process</span>
@@ -278,7 +279,7 @@ export function LandingAboutSection() {
               >
                 →
               </span>
-            </Link>
+            </SpecularButton>
           </Reveal>
         </div>
 
@@ -385,7 +386,7 @@ export function LandingAboutSection() {
                       className="absolute inset-0 w-full h-full rounded-[20px] bg-ink overflow-hidden flex flex-col justify-between p-4 sm:p-5 text-paper gap-3"
                     >
                       <div className="flex items-center justify-between text-[0.6875rem] font-mono uppercase tracking-[0.14em] text-sand">
-                        <span className="text-terracotta">Track 0{activeIdx + 1}</span>
+                        <span className="text-paper/80">Track 0{activeIdx + 1}</span>
                         <span className="truncate max-w-[140px] sm:max-w-none">{currentTrack.album}</span>
                       </div>
 
@@ -433,22 +434,24 @@ export function LandingAboutSection() {
 
           {/* Soft Borderless Plate Stepper (Zero Horizontal Line) */}
           <div className="flex items-center justify-center gap-3">
-            <button
-              type="button"
+            <SpecularButton
+              variant="light"
+              size="sm"
               onClick={() => carouselRef.current?.prev()}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-paper-deep/80 text-ink hover:bg-paper-deep transition-[background-color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] cursor-pointer focus-visible:outline-ink focus-visible:outline-2 text-[0.875rem] font-medium active:scale-[0.97]"
+              className="min-h-[40px] px-4 py-2"
             >
               <span aria-hidden="true">←</span>
               <span>Prev plate</span>
-            </button>
-            <button
-              type="button"
+            </SpecularButton>
+            <SpecularButton
+              variant="light"
+              size="sm"
               onClick={() => carouselRef.current?.next()}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-paper-deep/80 text-ink hover:bg-paper-deep transition-[background-color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] cursor-pointer focus-visible:outline-ink focus-visible:outline-2 text-[0.875rem] font-medium active:scale-[0.97]"
+              className="min-h-[40px] px-4 py-2"
             >
               <span>Next plate</span>
               <span aria-hidden="true">→</span>
-            </button>
+            </SpecularButton>
           </div>
         </div>
       </div>

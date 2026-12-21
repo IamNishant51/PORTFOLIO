@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { profile } from "@/content/profile";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 function buildFigmaGlassMap(width: number, height: number): string {
   const w = Math.max(160, Math.round(width));
@@ -69,7 +70,7 @@ export function Nav() {
   const capsuleRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<string>("arrival");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dispMapUrl, setDispMapUrl] = useState<string>("");
+  const [glass, setGlass] = useState<{ url: string; width: number; height: number } | null>(null);
   const [supportsBackdropSvg, setSupportsBackdropSvg] = useState(false);
 
   useEffect(() => {
@@ -80,9 +81,9 @@ export function Nav() {
     setSupportsBackdropSvg(isChromeLike);
 
     const updateMap = () => {
-      const gw = capsuleRef.current?.offsetWidth ?? Math.min(window.innerWidth - 32, 1120);
-      const gh = capsuleRef.current?.offsetHeight ?? 54;
-      setDispMapUrl(buildFigmaGlassMap(gw, gh));
+      const w = Math.max(160, Math.round(capsuleRef.current?.offsetWidth ?? Math.min(window.innerWidth - 32, 1120)));
+      const h = Math.max(40, Math.round(capsuleRef.current?.offsetHeight ?? 54));
+      setGlass({ url: buildFigmaGlassMap(w, h), width: w, height: h });
     };
     updateMap();
     window.addEventListener("resize", updateMap, { passive: true });
@@ -146,7 +147,7 @@ export function Nav() {
     }`;
 
   const backdropStyle: CSSProperties | undefined =
-    supportsBackdropSvg && dispMapUrl
+    supportsBackdropSvg && glass?.url
       ? {
           backdropFilter: `url(#${filterId})`,
           WebkitBackdropFilter: `url(#${filterId})`,
@@ -155,24 +156,26 @@ export function Nav() {
 
   return (
     <>
-      {dispMapUrl && (
+      {glass?.url && (
         <svg className="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
           <defs>
             <filter
               id={filterId}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
+              filterUnits="userSpaceOnUse"
+              primitiveUnits="userSpaceOnUse"
+              x={0}
+              y={0}
+              width={glass.width}
+              height={glass.height}
               colorInterpolationFilters="sRGB"
             >
               <feGaussianBlur in="SourceGraphic" stdDeviation={0.85} result="FROSTED" />
               <feImage
-                href={dispMapUrl}
-                x="0%"
-                y="0%"
-                width="100%"
-                height="100%"
+                href={glass.url}
+                x={0}
+                y={0}
+                width={glass.width}
+                height={glass.height}
                 preserveAspectRatio="none"
                 result="DISP_MAP"
               />
@@ -306,17 +309,18 @@ export function Nav() {
             >
               Colophon
             </Link>
-            <a
+            <SpecularButton
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-1.5 border border-ink bg-ink text-paper rounded-pill text-[0.8125rem] font-medium transition-[transform,background-color,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] active:scale-[0.97] hover:bg-ink-soft hover:border-ink-soft"
+              size="sm"
+              className="px-4 py-1.5 text-[0.8125rem]"
             >
               <span>Résumé</span>
               <span className="ml-1 text-[0.75rem]" aria-hidden="true">
                 ↗
               </span>
-            </a>
+            </SpecularButton>
           </div>
 
           {/* Mobile menu button (44x44px HIG touch target, avoids glass-on-glass fill) */}

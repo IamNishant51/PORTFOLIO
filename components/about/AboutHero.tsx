@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { aboutData, lanyardTheme } from "@/content/about";
 import { Reveal } from "@/components/primitives/Reveal";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 const Lanyard = dynamic(() => import("@/components/ui/Lanyard"), {
   ssr: false,
@@ -40,16 +40,18 @@ export function AboutHero() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10">
         {/* Clean Floating Breadcrumb Row (Zero Divider Line) */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link
+          <SpecularButton
+            variant="light"
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-paper-deep/75 text-ink hover:bg-paper-deep hover:text-terracotta transition-[background-color,color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] text-[0.875rem] font-medium active:scale-[0.97] group"
+            size="sm"
+            className="px-4 py-2 group"
             aria-label="Return to portfolio home"
           >
             <span className="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">
               ←
             </span>
             <span>Portfolio</span>
-          </Link>
+          </SpecularButton>
           <span className="meta-label text-muted">Pune, India · 18°31&apos;N</span>
         </div>
 
@@ -81,12 +83,14 @@ export function AboutHero() {
                   <span className="px-4 py-2 rounded-full bg-paper-deep/75 text-body">
                     Born {aboutData.dobFormatted} · {aboutData.age}
                   </span>
-                  <a
+                  <SpecularButton
+                    variant="light"
                     href={`mailto:${aboutData.emails.primary}`}
-                    className="px-4 py-2 rounded-full bg-paper-deep/75 text-terracotta hover:bg-terracotta hover:text-on-ink transition-[background-color,color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] active:scale-[0.97]"
+                    size="sm"
+                    className="px-4 py-2"
                   >
                     {aboutData.emails.primary}
-                  </a>
+                  </SpecularButton>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-5 text-[0.875rem] font-medium">

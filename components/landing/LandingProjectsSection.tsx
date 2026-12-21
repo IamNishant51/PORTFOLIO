@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import dynamic from "next/dynamic";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 const ScrollExpand = dynamic(() => import("@/components/ui/ScrollExpand"), {
   ssr: false,
@@ -10,13 +10,16 @@ const ScrollExpand = dynamic(() => import("@/components/ui/ScrollExpand"), {
 export function LandingProjectsSection() {
   const sectionTitle = (
     <div className="pointer-events-auto">
-      <Link
+      <SpecularButton
+        variant="light"
         href="/projects"
-        className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-[transform,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
+        size="sm"
+        blur={12}
+        className="px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider min-h-[44px]"
       >
         <span>ALL PROJECTS</span>
         <span className="font-serif text-sm">→</span>
-      </Link>
+      </SpecularButton>
     </div>
   );
 
@@ -46,13 +49,16 @@ export function LandingProjectsSection() {
         overlayScrim={0}
       >
         <div className="pointer-events-auto">
-          <Link
+          <SpecularButton
+            variant="light"
             href="/projects"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-pill border border-hairline-strong bg-paper/95 backdrop-blur-md text-ink hover:border-terracotta hover:text-terracotta shadow-md transition-[transform,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)] font-mono text-xs font-bold uppercase tracking-wider active:scale-95"
+            size="sm"
+            blur={12}
+            className="px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider min-h-[44px]"
           >
             <span>ALL PROJECTS</span>
             <span className="font-serif text-sm">→</span>
-          </Link>
+          </SpecularButton>
         </div>
       </ScrollExpand>
     </section>

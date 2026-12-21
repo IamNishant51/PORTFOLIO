@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 export default function NotFound() {
   return (
@@ -14,13 +14,10 @@ export default function NotFound() {
           The page you are looking for has been moved or does not exist in this edition.
         </p>
         <div className="pt-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-pill bg-ink text-on-ink text-sm font-medium hover:bg-ink-soft transition-colors"
-          >
+          <SpecularButton href="/" size="sm" className="min-h-[44px]">
             <span>Return to the estate</span>
             <span aria-hidden="true">→</span>
-          </Link>
+          </SpecularButton>
         </div>
       </div>
     </div>

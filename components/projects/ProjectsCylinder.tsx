@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import SpecularButton from "@/components/ui/SpecularButton";
 import { Renderer, Camera, Transform, Texture, Program, Mesh, Geometry } from "ogl";
 import { Project } from "@/content/projects";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -686,24 +686,27 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
             </div>
 
             <div className="flex items-center gap-2">
-              <Link
+              <SpecularButton
                 href={`/work/${activeProject.slug}`}
-                className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-pill bg-ink text-on-ink hover:bg-terracotta text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase transition-colors min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
+                size="sm"
+                className="px-3.5 sm:px-5 py-2 sm:py-2.5 text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
               >
                 <span>CASE STUDY</span>
                 <span aria-hidden="true">→</span>
-              </Link>
+              </SpecularButton>
 
               {(activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo) && (
-                <a
+                <SpecularButton
+                  variant="light"
                   href={activeProject.links.live || activeProject.links.marketplace || activeProject.links.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-pill border border-hairline-strong hover:border-ink bg-paper-soft text-ink text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider transition-colors min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
+                  size="sm"
+                  className="px-3 sm:px-4 py-2 sm:py-2.5 text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
                 >
                   <span>OPEN</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </SpecularButton>
               )}
             </div>
           </div>

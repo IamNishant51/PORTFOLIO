@@ -7,6 +7,7 @@ import { ActHeader } from "@/components/primitives/ActHeader";
 import { ProjectRow } from "@/components/primitives/ProjectRow";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 export function Act03Temple() {
   const featured = projects[0]; // Custom-PI
@@ -93,11 +94,12 @@ export function Act03Temple() {
                 ))}
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-5 pt-3">
-                <a
+                <SpecularButton
                   href={featured.links.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-pill bg-ink text-on-ink text-sm font-medium hover:bg-ink-soft transition-colors min-h-[44px] shadow-sm group"
+                  size="sm"
+                  className="min-h-[44px] group"
                 >
                   <span>Launch Custom-PI</span>
                   <span
@@ -106,7 +108,7 @@ export function Act03Temple() {
                   >
                     ↗
                   </span>
-                </a>
+                </SpecularButton>
                 <a
                   href={featured.links.repo}
                   target="_blank"

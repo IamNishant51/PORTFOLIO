@@ -44,7 +44,7 @@ const clamp = (value: number, min: number, max: number): number =>
 
 export default function GradientText({
   children,
-  colors = ["var(--color-terracotta)", "var(--color-error)", "var(--color-ink)"],
+  colors = ["var(--color-ink)", "var(--color-terracotta)", "var(--color-sky-deep)"],
   animationSpeed = 8,
   variant = "linear",
   angle = 90,

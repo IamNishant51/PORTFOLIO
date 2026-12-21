@@ -88,15 +88,15 @@ export function Act04Sea() {
           </Link>
         </div>
 
-        {/* 6 Experiments in editorial frames (focus-dims siblings on hover) */}
+        {/* 6 Experiments in editorial frames */}
         <div
           ref={cardsRef}
-          className="group/grid grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pt-2"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pt-2"
         >
           {experiments.slice(0, 6).map((item, idx) => (
             <article
               key={item.title}
-              className="group relative flex flex-col justify-between pt-5 border-t border-hairline hover:border-ink transition-[opacity,border-color] duration-[var(--dur-base)] ease-[var(--ease-smooth)] md:group-hover/grid:[&:not(:hover)]:opacity-60"
+              className="group relative flex flex-col justify-between pt-5 border-t border-hairline hover:border-ink transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]"
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between">
@@ -116,13 +116,13 @@ export function Act04Sea() {
                         alt={`${item.title} preview`}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                        className="object-contain transition-transform duration-[var(--dur-slow)] ease-[var(--ease-smooth)] group-hover:scale-[1.03]"
+                        className="object-contain"
                       />
                     </div>
                   </div>
                 )}
 
-                <h3 className="display-md text-ink font-normal group-hover:text-terracotta transition-colors duration-[var(--dur-fast)]">
+                <h3 className="display-md text-ink font-normal">
                   {item.title}
                 </h3>
 

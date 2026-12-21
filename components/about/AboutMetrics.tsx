@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { aboutData } from "@/content/about";
 import { Reveal } from "@/components/primitives/Reveal";
+import SpecularButton from "@/components/ui/SpecularButton";
 
 const METRIC_DELAYS = [0, 0.05, 0.09, 0.12] as const;
 
@@ -55,13 +56,13 @@ export function AboutMetrics() {
                 >
                   {aboutData.emails.primary}
                 </a>
-                <button
-                  type="button"
+                <SpecularButton
+                  size="sm"
                   onClick={() => handleCopy(aboutData.emails.primary)}
-                  className="px-5 py-2.5 rounded-full bg-ink text-on-ink hover:bg-terracotta text-[0.875rem] font-medium transition-[background-color,transform] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] cursor-pointer shrink-0 min-h-[40px] active:scale-[0.97]"
+                  className="shrink-0 min-h-[40px]"
                 >
                   {copiedEmail === aboutData.emails.primary ? "Copied ✓" : "Copy address"}
-                </button>
+                </SpecularButton>
               </div>
 
               <div className="flex flex-wrap items-center gap-5 text-[0.875rem] font-medium">
