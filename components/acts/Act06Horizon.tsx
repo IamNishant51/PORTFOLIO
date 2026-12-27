@@ -136,7 +136,7 @@ export function Act06Horizon() {
               <div>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-serif text-[1.45rem] min-[400px]:text-2xl sm:text-3xl md:text-4xl lg:display-lg text-ink hover:text-terracotta underline decoration-hairline-strong hover:decoration-terracotta underline-offset-8 break-words inline-block hover:translate-x-1 transition-[transform,color,text-decoration-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]"
+                  className="font-serif text-[1.45rem] min-[400px]:text-2xl sm:text-3xl md:text-4xl lg:display-lg text-ink hover:text-terracotta underline decoration-hairline-strong hover:decoration-terracotta underline-offset-8 break-words inline-block py-2 -my-2 hover:translate-x-1 transition-[transform,color,text-decoration-color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]"
                   aria-label={`Send email to ${profile.email}`}
                 >
                   {profile.email}
@@ -186,7 +186,7 @@ export function Act06Horizon() {
                   variant="light"
                   href="/about"
                   size="sm"
-                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-[40px]"
+                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-11"
                 >
                   <span>ABOUT & PASS</span>
                   <span aria-hidden="true">→</span>
@@ -194,7 +194,7 @@ export function Act06Horizon() {
                 <SpecularButton
                   href="/projects"
                   size="sm"
-                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-[40px]"
+                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-11"
                 >
                   <span>ALL PROJECTS</span>
                   <span aria-hidden="true">→</span>

@@ -164,15 +164,23 @@ export default function ScrollExpand({
     let target = 0;
     let stageH = 0;
     let running = false;
+    let lastT = 0;
+    let lastW = -1;
+    let lastH = -1;
 
     const measure = () => {
       const c = propsRef.current;
-      stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
+      const w = root.clientWidth || stageH;
+      const h = c.useWindowScroll ? window.innerHeight : root.clientHeight;
+      // iOS/Android toolbars resize innerHeight mid-scroll: ignore height-only jitter
+      if (c.useWindowScroll && w === lastW && Math.abs(h - lastH) < 120 && stageH > 0) return;
+      lastW = w;
+      lastH = h;
+      stageH = h;
       if (stageH <= 0) return;
       stage.style.height = `${stageH}px`;
       track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
 
-      const w = root.clientWidth || stageH;
       stage.style.setProperty("--se-title-size", `${clamp(w * 0.05, 20, 64)}px`);
     };
 
@@ -187,9 +195,12 @@ export default function ScrollExpand({
       return clamp(root.scrollTop / span, 0, 1);
     };
 
-    const tick = () => {
+    // Time-based easing: identical at 60Hz, but no 2x speed-up on 120Hz ProMotion screens
+    const tick = (now: number) => {
       const c = propsRef.current;
-      const k = c.smoothing <= 0 ? 1 : 1 - Math.exp(-1 / (60 * c.smoothing));
+      const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+      lastT = now;
+      const k = c.smoothing <= 0 ? 1 : 1 - Math.exp(-dt / c.smoothing);
       current += (target - current) * k;
       if (Math.abs(target - current) < 0.0004) {
         current = target;
@@ -202,6 +213,7 @@ export default function ScrollExpand({
     const kick = () => {
       if (running) return;
       running = true;
+      lastT = 0;
       if (!raf) raf = requestAnimationFrame(tick);
     };
 

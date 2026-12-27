@@ -438,7 +438,7 @@ export function LandingAboutSection() {
               variant="light"
               size="sm"
               onClick={() => carouselRef.current?.prev()}
-              className="min-h-[40px] px-4 py-2"
+              className="min-h-11 px-4 py-2"
             >
               <span aria-hidden="true">←</span>
               <span>Prev plate</span>
@@ -447,7 +447,7 @@ export function LandingAboutSection() {
               variant="light"
               size="sm"
               onClick={() => carouselRef.current?.next()}
-              className="min-h-[40px] px-4 py-2"
+              className="min-h-11 px-4 py-2"
             >
               <span>Next plate</span>
               <span aria-hidden="true">→</span>

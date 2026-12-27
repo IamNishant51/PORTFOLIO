@@ -78,10 +78,16 @@ export function Nav() {
     const isChromeLike =
       (ua.includes("chrome") || ua.includes("chromium") || ua.includes("edg")) &&
       !ua.includes("firefox");
-    setSupportsBackdropSvg(isChromeLike);
+    // SVG displacement backdrop is CPU-heavy on touch GPUs and janks scroll: mouse devices only
+    const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    setSupportsBackdropSvg(isChromeLike && hasFinePointer);
 
+    let lastW = -1;
     const updateMap = () => {
       const w = Math.max(160, Math.round(capsuleRef.current?.offsetWidth ?? Math.min(window.innerWidth - 32, 1120)));
+      // Mobile URL-bar resizes change height only: don't rebuild the map for them
+      if (w === lastW) return;
+      lastW = w;
       const h = Math.max(40, Math.round(capsuleRef.current?.offsetHeight ?? 54));
       setGlass({ url: buildFigmaGlassMap(w, h), width: w, height: h });
     };
@@ -140,7 +146,7 @@ export function Nav() {
 
   const isWorkRoute = pathname === "/projects" || pathname.startsWith("/work");
   const navPillClass = (active: boolean) =>
-    `px-3.5 py-1.5 rounded-full transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] ${
+    `inline-flex items-center min-h-11 px-3.5 rounded-full transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] ${
       active
         ? "bg-ink/[0.08] text-ink"
         : "text-ink-soft hover:text-ink hover:bg-ink/[0.04]"
@@ -192,7 +198,7 @@ export function Nav() {
       )}
 
       <header
-        className={`fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 ${
+        className={`fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 pl-safe pr-safe ${
           mobileMenuOpen ? "bg-paper border-b border-hairline/75" : "pointer-events-none"
         }`}
       >
@@ -225,7 +231,7 @@ export function Nav() {
           {/* Left: Responsive Brand Logos (mobile N.U mark + desktop NISHANT.U wordmark) */}
           <Link
             href="/"
-            className="relative z-10 flex items-center shrink-0 group focus-visible:outline-ink focus-visible:outline-2"
+            className="relative z-10 flex items-center shrink-0 px-2 -mx-2 py-3 -my-3 group focus-visible:outline-ink focus-visible:outline-2"
             aria-label={`${profile.name} — Home`}
           >
             <span className="md:hidden flex items-center">
@@ -305,7 +311,7 @@ export function Nav() {
           <div className="relative z-10 hidden md:flex items-center gap-4">
             <Link
               href="/colophon"
-              className="meta-label transition-colors text-[0.6875rem] text-ink-soft hover:text-terracotta"
+              className="meta-label inline-flex items-center min-h-11 px-2 -mx-2 transition-colors text-[0.6875rem] text-ink-soft hover:text-terracotta"
             >
               Colophon
             </Link>
@@ -314,7 +320,7 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               size="sm"
-              className="px-4 py-1.5 text-[0.8125rem]"
+              className="px-4 py-1.5 min-h-11 text-[0.8125rem]"
             >
               <span>Résumé</span>
               <span className="ml-1 text-[0.75rem]" aria-hidden="true">

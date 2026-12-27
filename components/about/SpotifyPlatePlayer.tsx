@@ -284,7 +284,7 @@ export function SpotifyPlatePlayer({
           <button
             type="button"
             onClick={toggleLike}
-            className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer focus-visible:outline-ink active:scale-[0.94] ${
+            className={`relative p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer focus-visible:outline-ink active:scale-[0.94] before:absolute before:-inset-1.5 before:content-[''] ${
               isLiked ? "text-terracotta" : "text-muted hover:text-ink"
             }`}
             aria-label={isLiked ? "Remove from liked tracks" : "Save track"}
@@ -311,7 +311,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={() => setIsShuffling(!isShuffling)}
-              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative ${
+              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative before:absolute before:-inset-1.5 before:content-[''] ${
                 isShuffling ? "text-terracotta" : "text-muted hover:text-ink"
               }`}
               title={isShuffling ? "Disable shuffle" : "Enable shuffle"}
@@ -370,7 +370,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={cycleRepeat}
-              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative ${
+              className={`p-2 rounded-full hover:bg-paper-deep transition-colors cursor-pointer relative before:absolute before:-inset-1.5 before:content-[''] ${
                 repeatMode !== "off" ? "text-terracotta" : "text-muted hover:text-ink"
               }`}
               title={`Repeat: ${repeatMode}`}
@@ -407,7 +407,7 @@ export function SpotifyPlatePlayer({
                 value={currentTime}
                 onChange={handleSeek}
                 suppressHydrationWarning
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                className="absolute inset-x-0 -top-3 -bottom-3 w-full opacity-0 cursor-pointer"
                 aria-label="Seek audio position"
               />
             </div>
@@ -421,7 +421,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={toggleMute}
-              className="p-1.5 rounded-full hover:bg-paper-deep hover:text-ink transition-colors cursor-pointer"
+              className="relative p-1.5 rounded-full hover:bg-paper-deep hover:text-ink transition-colors cursor-pointer before:absolute before:-inset-3 before:content-['']"
               aria-label={isMuted ? "Unmute audio" : "Mute audio"}
             >
               {isMuted || volume === 0 ? (
@@ -447,7 +447,7 @@ export function SpotifyPlatePlayer({
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
                 suppressHydrationWarning
-                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                className="absolute inset-x-0 -top-4 -bottom-4 w-full opacity-0 cursor-pointer"
                 aria-label="Adjust volume"
               />
             </div>
@@ -458,7 +458,7 @@ export function SpotifyPlatePlayer({
               <button
                 type="button"
                 onClick={onToggleFlip}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
+                className={`inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
                   isFlipped
                     ? "bg-terracotta text-on-ink"
                     : "bg-paper-deep/80 text-ink hover:bg-paper-deep"
@@ -481,7 +481,7 @@ export function SpotifyPlatePlayer({
             <button
               type="button"
               onClick={onToggleFocus}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
+              className={`inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-full text-[0.875rem] font-medium whitespace-nowrap transition-[transform,background-color,color] duration-[var(--dur-hover-out)] hover:duration-[var(--dur-hover-in)] ease-[var(--ease-move)] cursor-pointer focus-visible:outline-ink active:scale-[0.97] ${
                 isFocusOpen
                   ? "bg-ink text-on-ink"
                   : "bg-paper-deep/80 text-ink hover:bg-paper-deep"

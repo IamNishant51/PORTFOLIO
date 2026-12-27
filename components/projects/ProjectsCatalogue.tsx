@@ -109,7 +109,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                 role="tab"
                 aria-selected={active}
                 onClick={() => runViewTransition(() => setFilter(tab.key))}
-                className={`px-4 py-2 rounded-pill text-xs font-mono tracking-[0.12em] uppercase transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer shrink-0 min-h-[40px] border ${
+                className={`px-4 py-2 rounded-pill text-xs font-mono tracking-[0.12em] uppercase transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer shrink-0 min-h-11 border ${
                   active
                     ? "bg-ink text-on-ink border-ink font-semibold"
                     : "bg-paper-soft/75 text-body border-hairline hover:border-ink hover:text-ink"
@@ -136,7 +136,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
             type="button"
             onClick={() => runViewTransition(() => setView("cylinder"))}
             aria-pressed={view === "cylinder"}
-            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-[40px] ${
+            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-11 ${
               view === "cylinder" ? "bg-ink text-on-ink font-semibold" : "text-muted hover:text-ink"
             }`}
           >
@@ -146,7 +146,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
             type="button"
             onClick={() => runViewTransition(() => setView("index"))}
             aria-pressed={view === "index"}
-            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-[40px] border-l border-hairline-strong ${
+            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-11 border-l border-hairline-strong ${
               view === "index" ? "bg-ink text-on-ink font-semibold" : "text-muted hover:text-ink"
             }`}
           >
@@ -227,7 +227,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                 <div className="md:col-span-2 flex items-center md:justify-end gap-4 pt-1 md:pt-0">
                   <Link
                     href={`/work/${item.slug}`}
-                    className="meta-label text-ink font-semibold hover:text-terracotta transition-colors py-2 min-h-[40px] inline-flex items-center gap-1"
+                    className="meta-label text-ink font-semibold hover:text-terracotta transition-colors py-2 min-h-11 inline-flex items-center gap-1"
                   >
                     <span>CASE STUDY</span>
                     <span aria-hidden="true">→</span>
@@ -237,7 +237,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                       href={item.links.live || item.links.marketplace || item.links.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="meta-label text-muted hover:text-ink py-2 min-h-[40px] inline-flex items-center"
+                      className="meta-label text-muted hover:text-ink py-2 min-h-11 inline-flex items-center"
                       aria-label={`Open ${item.title} external link`}
                     >
                       ↗

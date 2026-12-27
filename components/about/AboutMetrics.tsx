@@ -59,7 +59,7 @@ export function AboutMetrics() {
                 <SpecularButton
                   size="sm"
                   onClick={() => handleCopy(aboutData.emails.primary)}
-                  className="shrink-0 min-h-[40px]"
+                  className="shrink-0 min-h-11"
                 >
                   {copiedEmail === aboutData.emails.primary ? "Copied ✓" : "Copy address"}
                 </SpecularButton>
