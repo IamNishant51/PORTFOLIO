@@ -57,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const personJsonLd = generatePersonJsonLd();
-  const helloInitScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement.dataset;d.helloPending=d.covered='1'}}catch(e){}`;
+  const helloInitScript = `try{var d=document.documentElement.dataset;d.helloPending=d.covered='1'}catch(e){}`;
 
   return (
     <html
