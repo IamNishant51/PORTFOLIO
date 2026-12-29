@@ -5,6 +5,8 @@ import SpecularButton from "@/components/ui/SpecularButton";
 
 const ScrollExpand = dynamic(() => import("@/components/ui/ScrollExpand"), {
   ssr: false,
+  // Reserves the track height (1 + scrollDistance + holdDistance screens) so late loading never shifts sections below
+  loading: () => <div className="h-[255dvh]" />,
 });
 
 export function LandingProjectsSection() {

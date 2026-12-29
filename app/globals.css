@@ -460,6 +460,68 @@ em, .italic {
   animation: eq-bar 680ms var(--ease-smooth) infinite;
 }
 
+/* Page transition: five strips, each a 20% slice of one viewport-sized plate */
+.page-cut {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  z-index: 100;
+  overflow: hidden;
+  visibility: hidden;
+  contain: strict;
+  user-select: none;
+  --room: var(--color-sky-pale);
+}
+.page-cut[data-room="projects"] { --room: var(--color-sand); }
+.page-cut[data-room="about"] { --room: var(--color-sage); }
+.page-cut[data-room="work"] { --room: var(--color-sky); }
+.page-cut[data-room="colophon"] { --room: var(--color-rose); }
+
+/* 200vw strip: 40vw ink edge, 120vw room colour, 40vw ink edge */
+.page-cut__band {
+  position: absolute;
+  top: calc(var(--i) * 20lvh);
+  left: -50vw;
+  width: 200vw;
+  height: calc(20lvh + 1px);
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--color-ink) 20%, var(--room) 20% 80%, var(--color-ink) 80%);
+}
+.page-cut__band:nth-child(1) { --i: 0; }
+.page-cut__band:nth-child(2) { --i: 1; }
+.page-cut__band:nth-child(3) { --i: 2; }
+.page-cut__band:nth-child(4) { --i: 3; }
+.page-cut__band:nth-child(5) { --i: 4; }
+
+.page-cut__plate {
+  position: absolute;
+  top: calc(var(--i) * -20lvh);
+  left: 50vw;
+  width: 100vw;
+  height: 100lvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.page-cut__name,
+.page-cut__type {
+  display: block;
+}
+.page-cut__type {
+  font-family: var(--font-display);
+  font-size: var(--fit, 100px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+@media (orientation: portrait) {
+  .page-cut__type { rotate: -90deg; }
+}
+
 /* Preloader visibility gate (stays hidden when JS is disabled) */
 .hello-preloader {
   display: none;

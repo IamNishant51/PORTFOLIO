@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import SpecularButton from "@/components/ui/SpecularButton";
 import { Renderer, Camera, Transform, Texture, Program, Mesh, Geometry } from "ogl";
 import { Project } from "@/content/projects";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
+import { transitionTo } from "@/components/chrome/PageTransitionCurtain";
 
 const RADIAL_SEGMENTS = 64;
 const PARTICLE_COUNT = 12;
@@ -165,7 +165,6 @@ interface ProjectsCylinderProps {
 }
 
 export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
-  const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -631,14 +630,14 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
         <div
           ref={stageRef}
           onClick={() => {
-            if (movedDistRef.current < 8) router.push(`/work/${activeProject.slug}`);
+            if (movedDistRef.current < 8) transitionTo(`/work/${activeProject.slug}`);
           }}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              router.push(`/work/${activeProject.slug}`);
+              transitionTo(`/work/${activeProject.slug}`);
             }
           }}
           aria-label={`Open ${activeProject.title} case study`}

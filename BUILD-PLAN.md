@@ -135,7 +135,7 @@ One `MarqueeStrip` of the full stack, `meta` type, terracotta bullet separators,
 | Smooth scroll | `lenis@1.1` |
 | Scroll choreography, pinning, scrub | `gsap@3.12` + `ScrollTrigger` (both free) |
 | UI micro-interactions | CSS transitions + GSAP `to()` — **no framer-motion** |
-| Route transitions | Next.js View Transitions API (`experimental.viewTransition: true`) |
+| Route transitions | GSAP, `components/chrome/PageTransitionCurtain.tsx` |
 | Optional WebGL | `three` + `@react-three/fiber` — **phase 2 only**, see §8 |
 
 **Lenis ↔ ScrollTrigger wiring**
@@ -179,7 +179,7 @@ gsap.ticker.lagSmoothing(0)
 - Never pin more than one section at a time; pins must not nest.
 - `matchMedia` for `(prefers-reduced-motion: reduce)` → kill all pins, parallax and Lenis at init, not on change.
 - On mobile: pin distances ×0.6, parallax ×0.4, blur effects off, cursor off.
-- **Page transition = one geometric mask, not a fade.** Five equal-height paper panels (`~18vh` each, desktop) offset horizontally, sliding up-left as one shape over `800ms` `--ease-wipe`, ink-coloured on the leading edge. Under it, a shared `view-transition-name` on the project title → case study H1. Mobile: 3 panels. Never a spinner, never a plain fade between routes.
+- **Page transition = "the cut plate", not a fade.** Five equal strips, each carrying one slice of the destination's name, sweep in with an ink leading edge over a room colour (Projects sand, About sage, case studies sky, home sky-pale, colophon rose), lock into a readable word, and shear apart once the route has swapped behind them. Deeper routes enter from the right, shallower ones from the left. Portrait screens rotate the name 90° to fill the height. Transforms only. Reduced motion gets a short fade; browser back/forward stays native. Never a spinner.
 
 ---
 

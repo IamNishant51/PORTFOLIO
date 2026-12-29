@@ -3,9 +3,10 @@
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { profile } from "@/content/profile";
 import { getLenis, scrollToSection, setPendingSection } from "@/lib/lenis";
+import { transitionTo } from "@/components/chrome/PageTransitionCurtain";
 import SpecularButton from "@/components/ui/SpecularButton";
 
 function buildFigmaGlassMap(width: number, height: number): string {
@@ -65,7 +66,6 @@ function buildFigmaGlassMap(width: number, height: number): string {
 
 export function Nav() {
   const pathname = usePathname();
-  const router = useRouter();
   const filterId = useId().replace(/:/g, "");
   const capsuleRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState<string>("arrival");
@@ -118,6 +118,9 @@ export function Nav() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Keep the sheet up until the route swaps, so it closes unseen behind the page transition
+  useEffect(() => setMobileMenuOpen(false), [pathname]);
+
   // Lock body scroll and pause Lenis when mobile sheet is open
   useEffect(() => {
     const lenis = getLenis();
@@ -135,13 +138,13 @@ export function Nav() {
   }, [mobileMenuOpen]);
 
   const handleSectionClick = (sectionId: "studio" | "contact") => {
-    setMobileMenuOpen(false);
     if (pathname === "/") {
+      setMobileMenuOpen(false);
       scrollToSection(sectionId);
       return;
     }
     setPendingSection(sectionId);
-    router.push("/");
+    transitionTo("/", sectionId === "studio" ? "Studio" : "Contact");
   };
 
   const isWorkRoute = pathname === "/projects" || pathname.startsWith("/work");
@@ -365,7 +368,7 @@ export function Nav() {
           <nav className="flex flex-col text-2xl font-serif">
             <Link
               href="/projects"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => pathname === "/projects" && setMobileMenuOpen(false)}
               className={`py-3 transition-colors border-b flex items-center min-h-[48px] ${
                 isWorkRoute
                   ? "text-ink font-semibold border-hairline/40"
@@ -376,7 +379,7 @@ export function Nav() {
             </Link>
             <Link
               href="/about"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => pathname === "/about" && setMobileMenuOpen(false)}
               className={`py-3 transition-colors border-b flex items-center min-h-[48px] ${
                 pathname === "/about"
                   ? "text-ink font-semibold border-hairline/40"
@@ -401,7 +404,7 @@ export function Nav() {
             </button>
             <Link
               href="/colophon"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => pathname === "/colophon" && setMobileMenuOpen(false)}
               className={`py-3 transition-colors flex items-center min-h-[48px] ${
                 pathname === "/colophon" ? "text-ink font-semibold" : "text-ink hover:text-ink-soft"
               }`}

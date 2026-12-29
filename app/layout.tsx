@@ -7,6 +7,9 @@ import { Grain } from "@/components/chrome/Grain";
 import { HelloPreloader } from "@/components/chrome/HelloPreloader";
 import { PageTransitionCurtain } from "@/components/chrome/PageTransitionCurtain";
 import { SmoothScrollProvider } from "@/lib/lenis";
+import { getAllWorks } from "@/content/projects";
+
+const workTitles = Object.fromEntries(getAllWorks().map((w) => [w.slug, w.title]));
 
 const barlowCondensed = Barlow_Condensed({
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -71,7 +74,7 @@ export default function RootLayout({
       <body className="bg-paper text-ink selection:bg-paper-edge selection:text-ink min-h-screen antialiased">
         <SmoothScrollProvider>
           <HelloPreloader />
-          <PageTransitionCurtain />
+          <PageTransitionCurtain workTitles={workTitles} />
           <Grain />
           <Nav />
           <main id="main-content" className="relative z-10">

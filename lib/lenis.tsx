@@ -133,26 +133,21 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const runSync = () => {
-      lenis?.resize();
-      if (pendingId && pathname === "/") {
-        pendingSectionId = null;
-        scrollToSection(pendingId);
-      } else {
-        const hash = window.location.hash;
-        if (hash && hash.length > 1) {
-          const target = document.querySelector(hash);
-          if (target instanceof HTMLElement) {
-            lenis?.scrollTo(target, {
-              offset: -80,
-              duration: 1.15,
-              easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            });
-          }
-        } else {
-          lenis?.scrollTo(0, { immediate: true });
-        }
-      }
+      // Refresh first: pin spacers change where a section sits
       ScrollTrigger.refresh();
+      lenis?.resize();
+
+      const sectionId = pathname === "/" ? pendingId : null;
+      pendingSectionId = null;
+      const target = document.getElementById(sectionId ?? window.location.hash.slice(1));
+      // Jump, don't glide: this happens hidden behind the page transition
+      if (target) {
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80);
+        if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+        else window.scrollTo(0, top);
+      } else {
+        lenis?.scrollTo(0, { immediate: true, force: true });
+      }
     };
 
     const rafId = requestAnimationFrame(() => {
