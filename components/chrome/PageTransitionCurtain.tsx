@@ -60,7 +60,8 @@ function toLines(name: string): string[] {
 /**
  * "The doors of the estate": the camera backs out through a painted doorway, its doors close with
  * the destination's name across them, the route swaps behind, then they open and the camera flies in.
- * Every section has its own doorway. Back/forward stays native so it never fights the browser's swipe.
+ * Every section has its own doorway. Plays in full for everyone, reduced motion included, at the owner's
+ * request: Windows machines with animation effects off were losing the birds and flowers. Back/forward stays native so it never fights the browser's swipe.
  */
 export function PageTransitionCurtain({ workTitles }: { workTitles: Record<string, string> }) {
   const pathname = usePathname();
@@ -140,7 +141,6 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
     if (!trip || !root) return;
 
     const { href } = trip;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scene = root.querySelector<HTMLElement>(".page-cut__scene[data-active]");
     const doorway = scene?.querySelector<HTMLElement>(".page-cut__doorway");
     if (!scene || !doorway) return;
@@ -198,13 +198,6 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
       if (plain) {
         uncoverPage();
         tl.to(root, { autoAlpha: 0, duration: 0.3, ease: "power1.out" });
-        return;
-      }
-      if (reduced) {
-        // No camera move and nothing flying: the doors simply open where they stand.
-        tl.call(uncoverPage, undefined, 0.5)
-          .to(leaves, { rotateY: swing(OPEN_ANGLE), duration: 0.9, ease: "power2.inOut" }, 0.3)
-          .to(root, { autoAlpha: 0, duration: 0.5, ease: "power1.inOut" }, 0.8);
         return;
       }
 
@@ -279,7 +272,7 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
       onComplete: () => {
         locked = true;
         // A slow push-in keeps the closed doors alive if the next page takes a moment.
-        if (!reduced && !plain) drift = gsap.to(scene, { scale: 1.06, duration: 8, ease: "none" });
+        if (!plain) drift = gsap.to(scene, { scale: 1.06, duration: 8, ease: "none" });
         tryOpen();
       },
     });
@@ -292,13 +285,13 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
     const start = () => {
       root.toggleAttribute("data-plain", plain);
       cover.set(root, { autoAlpha: 1, opacity: 1, pointerEvents: "auto" }).set(flyers, { opacity: 0 }, 0);
-      if (reduced || plain) {
+      if (plain) {
         cover
           .set(scene, rest, 0)
           .set(leaves, { rotateY: 0 }, 0)
           .set(shades, { opacity: 0 }, 0)
           .set(corners, { xPercent: 0, yPercent: 0, scale: 1, rotation: 0 }, 0)
-          .fromTo(root, { opacity: 0 }, { opacity: 1, duration: plain ? 0.2 : 0.4, ease: "power1.out" }, 0)
+          .fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0)
           .call(swap);
       } else {
         cover

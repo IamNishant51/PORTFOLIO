@@ -700,9 +700,9 @@ html[data-nav-hidden="1"] .site-header:not(:focus-within) {
   }
 }
 
-/* Reduced motion overrides */
+/* Reduced motion overrides. The page transition plays in full for everyone, so its doves keep flapping. */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  :not(.page-cut__dove), ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
