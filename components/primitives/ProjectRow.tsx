@@ -142,7 +142,7 @@ export function ProjectRow({
 
         {/* Proof / Metrics */}
         <div className="md:col-span-3 flex flex-col gap-1.5">
-          <span className="meta-label text-muted text-[0.6875rem]">
+          <span className="meta-label text-muted">
             PROOF & METRICS
           </span>
           <div className="flex flex-col gap-1 text-[0.8125rem] text-ink-soft font-mono">

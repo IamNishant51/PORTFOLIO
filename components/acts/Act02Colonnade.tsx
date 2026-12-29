@@ -113,7 +113,7 @@ export function Act02Colonnade() {
                     <span className="font-serif text-3xl sm:text-4xl text-ink/80 group-hover:text-terracotta transition-colors duration-calm tabular-nums">
                       {item.numeral}
                     </span>
-                    <span className="meta-label text-muted text-[0.625rem] tracking-[0.2em] group-hover:text-ink-soft transition-colors">
+                    <span className="meta-label text-muted group-hover:text-ink-soft transition-colors">
                       COLUMN · 0{idx + 1}
                     </span>
                   </div>
@@ -122,7 +122,7 @@ export function Act02Colonnade() {
                     <CardTitle className="font-serif text-2xl sm:text-3xl font-normal text-ink group-hover:translate-x-0.5 transition-transform duration-calm">
                       {item.discipline}
                     </CardTitle>
-                    <CardDescription className="meta-label text-[0.6875rem] text-terracotta/90 tracking-[0.14em] font-medium leading-relaxed">
+                    <CardDescription className="meta-label text-terracotta/90 font-medium leading-relaxed">
                       {item.technologies}
                     </CardDescription>
                   </div>
@@ -136,7 +136,7 @@ export function Act02Colonnade() {
               </div>
 
               <CardFooter className="px-7 sm:px-8 pt-4 pb-6 mt-4 border-t border-hairline/60 flex items-center justify-between text-muted">
-                <span className="meta-label text-[0.625rem] tracking-[0.18em]">
+                <span className="meta-label">
                   DISCIPLINE
                 </span>
                 <span className="font-serif text-sm text-muted group-hover:text-terracotta group-hover:translate-x-1 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-snappy)]">

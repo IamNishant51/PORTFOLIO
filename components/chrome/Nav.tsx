@@ -96,6 +96,24 @@ export function Nav() {
     return () => window.removeEventListener("resize", updateMap);
   }, []);
 
+  // Reading down hides the bar, any upward scroll brings it back
+  useEffect(() => {
+    const root = document.documentElement;
+    let anchor = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - anchor) < 12) return;
+      if (y > anchor && y > 240) root.dataset.navHidden = "1";
+      else delete root.dataset.navHidden;
+      anchor = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      delete root.dataset.navHidden;
+    };
+  }, [pathname]);
+
   // Track active section with IntersectionObserver (zero layout reflow)
   useEffect(() => {
     const sections = ["arrival", "work", "sea", "about", "studio", "contact"];
@@ -201,7 +219,7 @@ export function Nav() {
       )}
 
       <header
-        className={`fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 pl-safe pr-safe ${
+        className={`site-header fixed top-0 inset-x-0 mx-auto max-w-[1440px] h-[72px] z-50 pl-safe pr-safe ${
           mobileMenuOpen ? "bg-paper border-b border-hairline/75" : "pointer-events-none"
         }`}
       >
@@ -314,7 +332,7 @@ export function Nav() {
           <div className="relative z-10 hidden md:flex items-center gap-4">
             <Link
               href="/colophon"
-              className="meta-label inline-flex items-center min-h-11 px-2 -mx-2 transition-colors text-[0.6875rem] text-ink-soft hover:text-terracotta"
+              className="meta-label inline-flex items-center min-h-11 px-2 -mx-2 transition-colors text-ink-soft hover:text-terracotta"
             >
               Colophon
             </Link>
@@ -364,14 +382,14 @@ export function Nav() {
           className="mobile-sheet-enter md:hidden fixed inset-x-0 top-[72px] bottom-0 z-50 flex flex-col px-8 py-8 border-t overflow-y-auto pb-[calc(2.5rem+env(safe-area-inset-bottom))] bg-paper text-ink border-hairline"
           style={{ height: "calc(100dvh - 72px)", maxHeight: "calc(100dvh - 72px)" }}
         >
-          <div className="meta-label mb-6 tracking-[0.2em] text-muted">NAVIGATION</div>
-          <nav className="flex flex-col text-2xl font-serif">
+          <nav className="flex flex-col font-display text-[2.75rem] leading-none font-semibold" aria-label="Mobile navigation">
             <Link
               href="/projects"
               onClick={() => pathname === "/projects" && setMobileMenuOpen(false)}
-              className={`py-3 transition-colors border-b flex items-center min-h-[48px] ${
+              style={{ "--n": 0 } as CSSProperties}
+              className={`sheet-item py-3.5 border-b flex items-center min-h-[48px] ${
                 isWorkRoute
-                  ? "text-ink font-semibold border-hairline/40"
+                  ? "text-muted border-hairline/40"
                   : "text-ink hover:text-ink-soft border-hairline/40"
               }`}
             >
@@ -380,9 +398,10 @@ export function Nav() {
             <Link
               href="/about"
               onClick={() => pathname === "/about" && setMobileMenuOpen(false)}
-              className={`py-3 transition-colors border-b flex items-center min-h-[48px] ${
+              style={{ "--n": 1 } as CSSProperties}
+              className={`sheet-item py-3.5 border-b flex items-center min-h-[48px] ${
                 pathname === "/about"
-                  ? "text-ink font-semibold border-hairline/40"
+                  ? "text-muted border-hairline/40"
                   : "text-ink hover:text-ink-soft border-hairline/40"
               }`}
             >
@@ -391,22 +410,25 @@ export function Nav() {
             <button
               type="button"
               onClick={() => handleSectionClick("studio")}
-              className="py-3 transition-colors border-b flex items-center min-h-[48px] text-left text-ink hover:text-ink-soft border-hairline/40 cursor-pointer"
+              style={{ "--n": 2 } as CSSProperties}
+              className="sheet-item py-3.5 border-b flex items-center min-h-[48px] text-left text-ink hover:text-ink-soft border-hairline/40 cursor-pointer"
             >
               The Studio
             </button>
             <button
               type="button"
               onClick={() => handleSectionClick("contact")}
-              className="py-3 transition-colors border-b flex items-center min-h-[48px] text-left text-ink hover:text-ink-soft border-hairline/40 cursor-pointer"
+              style={{ "--n": 3 } as CSSProperties}
+              className="sheet-item py-3.5 border-b flex items-center min-h-[48px] text-left text-ink hover:text-ink-soft border-hairline/40 cursor-pointer"
             >
               Contact
             </button>
             <Link
               href="/colophon"
               onClick={() => pathname === "/colophon" && setMobileMenuOpen(false)}
-              className={`py-3 transition-colors flex items-center min-h-[48px] ${
-                pathname === "/colophon" ? "text-ink font-semibold" : "text-ink hover:text-ink-soft"
+              style={{ "--n": 4 } as CSSProperties}
+              className={`sheet-item py-3.5 flex items-center min-h-[48px] ${
+                pathname === "/colophon" ? "text-muted" : "text-ink hover:text-ink-soft"
               }`}
             >
               Colophon
@@ -420,7 +442,7 @@ export function Nav() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 meta-label text-terracotta font-medium py-2 px-3 -my-2 -mx-3 min-h-[44px]"
             >
-              RÉSUMÉ ↗
+              Résumé ↗
             </a>
           </div>
         </div>

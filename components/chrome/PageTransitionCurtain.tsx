@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { gsap } from "@/lib/gsap";
+import { coverPage, gsap, playSteady, uncoverPage } from "@/lib/gsap";
 
 const BANDS = [0, 1, 2, 3, 4];
 /** Distance (vw) that parks a 200vw band fully outside the viewport. */
@@ -118,16 +118,7 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
     let locked = false;
     let arrived = false;
 
-    // Site-wide lagSmoothing is off for Lenis, so a busy route mount would skip the timeline ahead.
-    // Stepping it with a capped delta makes it wait out the stall instead.
-    const play = (tl: gsap.core.Timeline) => {
-      const step = (_time: number, delta: number) => {
-        tl.time(tl.time() + Math.min(delta, 50) / 1000);
-        if (tl.progress() === 1) gsap.ticker.remove(step);
-      };
-      gsap.ticker.add(step);
-      stops.push(() => gsap.ticker.remove(step));
-    };
+    const play = (tl: gsap.core.Timeline) => stops.push(playSteady(tl));
 
     const open = () => {
       if (phaseRef.current !== "hold") return;
@@ -144,9 +135,11 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
       play(tl);
       tl.set(root, { pointerEvents: "none" });
       if (reduced) {
+        uncoverPage();
         tl.to(root, { autoAlpha: 0, duration: 0.25, ease: "power1.out" });
         return;
       }
+      tl.call(uncoverPage, undefined, 0.3);
       tl.to(bands, { x: `${-dir * OFFSTAGE}vw`, duration: 0.75, ease: "power4.inOut", stagger: 0.05 }).to(
         names,
         { x: shear(-14), duration: 0.75, ease: "power4.inOut", stagger: 0.05 },
@@ -186,6 +179,7 @@ export function PageTransitionCurtain({ workTitles }: { workTitles: Record<strin
     });
     const swap = () => {
       phaseRef.current = "hold";
+      coverPage();
       router.push(href);
     };
 

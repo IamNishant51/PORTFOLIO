@@ -48,6 +48,13 @@
   -webkit-user-drag: none;
 }
 
+/* The phone artwork is a full poster: show all of it instead of cropping the lettering */
+@media (max-width: 768px) {
+  .scroll-expand__media {
+    object-fit: contain;
+  }
+}
+
 .scroll-expand__scrim {
   position: absolute;
   inset: 0;

@@ -87,7 +87,7 @@ export function Act03Temple() {
                 {featured.proof.map((p, idx) => (
                   <span
                     key={idx}
-                    className="meta-label text-[0.6875rem] px-2.5 py-1 bg-paper-edge border border-hairline text-ink-soft rounded-xs"
+                    className="meta-label px-2.5 py-1 bg-paper-edge border border-hairline text-ink-soft rounded-xs"
                   >
                     ✓ {p}
                   </span>
@@ -141,10 +141,10 @@ export function Act03Temple() {
 
         {/* Editorial Project Rows Header */}
         <div className="flex items-center justify-between pt-4 border-b border-hairline pb-3">
-          <span className="meta-label text-ink-soft tracking-[0.2em]">
+          <span className="meta-label text-ink-soft">
             CATALOGUE · ALL FOUR SYSTEMS
           </span>
-          <span className="meta-label text-muted text-[0.6875rem]">
+          <span className="meta-label text-muted">
             01 — 04
           </span>
         </div>

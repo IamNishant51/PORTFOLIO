@@ -11,11 +11,19 @@ import { getAllWorks } from "@/content/projects";
 
 const workTitles = Object.fromEntries(getAllWorks().map((w) => [w.slug, w.title]));
 
+// Upright and italic are separate so only the weights in use are preloaded
 const barlowCondensed = Barlow_Condensed({
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  style: ["normal", "italic"],
   variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const barlowCondensedItalic = Barlow_Condensed({
+  weight: ["400", "800"],
+  subsets: ["latin"],
+  style: "italic",
+  variable: "--font-barlow-condensed-italic",
   display: "swap",
 });
 
@@ -49,13 +57,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const personJsonLd = generatePersonJsonLd();
-  const helloInitScript = `try{document.documentElement.dataset.helloPending='1'}catch(e){}`;
+  const helloInitScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement.dataset;d.helloPending=d.covered='1'}}catch(e){}`;
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${barlowCondensed.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${barlowCondensed.variable} ${barlowCondensedItalic.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: helloInitScript }} />

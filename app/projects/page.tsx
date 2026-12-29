@@ -36,7 +36,7 @@ export default function ProjectsPage() {
             className="meta-label text-ink hover:text-terracotta transition-colors inline-flex items-center gap-2 py-2 pr-3 min-h-[44px]"
           >
             <span aria-hidden="true">←</span>
-            <span>BACK TO PORTFOLIO</span>
+            <span>Back to portfolio</span>
           </Link>
           <span className="meta-label text-muted tabular-nums">
             ARCHIVE · {String(allWorks.length).padStart(2, "0")} WORKS

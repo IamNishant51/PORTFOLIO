@@ -120,7 +120,7 @@ export function MarqueeStrip({ items }: MarqueeStripProps) {
         >
           {items.concat(items).concat(items).map((item, idx) => (
             <div key={idx} className="flex items-center gap-6">
-              <span className="meta-label text-ink-soft tracking-[0.2em] font-medium text-[0.75rem]">
+              <span className="meta-label text-ink-soft font-medium text-[0.75rem]">
                 {item}
               </span>
               <span className="text-terracotta text-xs" aria-hidden="true">

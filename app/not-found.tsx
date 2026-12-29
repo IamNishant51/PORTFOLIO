@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-paper flex flex-col justify-center items-center px-6 text-center">
       <div className="flex flex-col items-center gap-6 max-w-md">
-        <span className="meta-label text-muted tracking-[0.24em]">
+        <span className="meta-label text-muted">
           ACT 404 · THE MISSING ROOM
         </span>
         <h1 className="font-serif text-5xl md:text-7xl text-ink font-normal">

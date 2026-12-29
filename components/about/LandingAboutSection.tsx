@@ -252,14 +252,11 @@ export function LandingAboutSection() {
         {/* Header: Editorial Title & One Concise Subline */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-[54ch] flex flex-col gap-3">
-            <Reveal>
-              <h2 className="display-xl text-ink leading-[0.94]">
-                The apparatus of a{" "}
-                <em className="font-serif text-ink">builder.</em>
-              </h2>
+            <Reveal as="h2" mode="lines" className="display-xl text-ink">
+              The apparatus of a <em>builder.</em>
             </Reveal>
             <Reveal delay={0.07}>
-              <p className="body-sm text-body">
+              <p className="body-editorial">
                 Six visual plates paired with the tracks that built them.
               </p>
             </Reveal>
@@ -367,7 +364,7 @@ export function LandingAboutSection() {
                         className="object-cover"
                         priority
                       />
-                      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-paper/95 text-[0.6875rem] font-mono uppercase tracking-[0.14em] text-ink shadow-sm whitespace-nowrap flex items-center gap-1.5">
+                      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-paper/95 text-xs font-medium text-ink shadow-sm whitespace-nowrap flex items-center gap-1.5">
                         <span className="text-terracotta" aria-hidden="true">⟳</span>
                         <span>Album cover</span>
                       </div>
@@ -385,7 +382,7 @@ export function LandingAboutSection() {
                       }}
                       className="absolute inset-0 w-full h-full rounded-[20px] bg-ink overflow-hidden flex flex-col justify-between p-4 sm:p-5 text-paper gap-3"
                     >
-                      <div className="flex items-center justify-between text-[0.6875rem] font-mono uppercase tracking-[0.14em] text-sand">
+                      <div className="flex items-center justify-between text-xs font-medium text-sand">
                         <span className="text-paper/80">Track 0{activeIdx + 1}</span>
                         <span className="truncate max-w-[140px] sm:max-w-none">{currentTrack.album}</span>
                       </div>
@@ -409,7 +406,7 @@ export function LandingAboutSection() {
                             {currentTrack.artist}
                           </span>
                         </div>
-                        <span className="px-3 py-1 rounded-full bg-paper/15 text-paper text-[0.6875rem] font-mono uppercase tracking-[0.12em] whitespace-nowrap shrink-0">
+                        <span className="px-3 py-1 rounded-full bg-paper/15 text-paper text-xs font-medium whitespace-nowrap shrink-0">
                           ⟳ Artwork
                         </span>
                       </div>

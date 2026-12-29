@@ -1,3 +1,6 @@
+/* This chunk can load before globals.css, and the first file to name the layers sets their order */
+@layer theme, base, components, utilities;
+
 @layer components {
 .specular-button {
   --sb-radius: 999px;

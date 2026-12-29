@@ -84,11 +84,11 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
   }, [allItems, filter]);
 
   const filterTabs: { key: FilterKey; label: string; count: number }[] = [
-    { key: "all", label: "ALL", count: counts.all },
-    { key: "flagship", label: "FLAGSHIP", count: counts.flagship },
-    { key: "ai", label: "AI & AGENTS", count: counts.ai },
-    { key: "vscode", label: "VS CODE", count: counts.vscode },
-    { key: "systems", label: "3D & SYSTEMS", count: counts.systems },
+    { key: "all", label: "All", count: counts.all },
+    { key: "flagship", label: "Flagship", count: counts.flagship },
+    { key: "ai", label: "AI & agents", count: counts.ai },
+    { key: "vscode", label: "VS Code", count: counts.vscode },
+    { key: "systems", label: "3D & systems", count: counts.systems },
   ];
 
   return (
@@ -109,19 +109,13 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                 role="tab"
                 aria-selected={active}
                 onClick={() => runViewTransition(() => setFilter(tab.key))}
-                className={`px-4 py-2 rounded-pill text-xs font-mono tracking-[0.12em] uppercase transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer shrink-0 min-h-11 border ${
+                className={`px-4 py-2 rounded-pill text-sm font-medium transition-[background-color,color,border-color] duration-[var(--dur-fast)] ease-[var(--ease-snappy)] cursor-pointer shrink-0 min-h-11 border ${
                   active
                     ? "bg-ink text-on-ink border-ink font-semibold"
                     : "bg-paper-soft/75 text-body border-hairline hover:border-ink hover:text-ink"
                 }`}
               >
-                {active && (
-                  <span
-                    className="inline-block w-1.5 h-1.5 rounded-full bg-on-ink mr-2 align-middle"
-                    aria-hidden="true"
-                  />
-                )}
-                {tab.label} ({String(tab.count).padStart(2, "0")})
+                {tab.label} <span className="tabular-nums opacity-65">{tab.count}</span>
               </button>
             );
           })}
@@ -136,21 +130,21 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
             type="button"
             onClick={() => runViewTransition(() => setView("cylinder"))}
             aria-pressed={view === "cylinder"}
-            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-11 ${
+            className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer min-h-11 ${
               view === "cylinder" ? "bg-ink text-on-ink font-semibold" : "text-muted hover:text-ink"
             }`}
           >
-            CYLINDER
+            Cylinder
           </button>
           <button
             type="button"
             onClick={() => runViewTransition(() => setView("index"))}
             aria-pressed={view === "index"}
-            className={`px-4 py-2 text-xs font-mono tracking-[0.14em] uppercase transition-colors cursor-pointer min-h-11 border-l border-hairline-strong ${
+            className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer min-h-11 border-l border-hairline-strong ${
               view === "index" ? "bg-ink text-on-ink font-semibold" : "text-muted hover:text-ink"
             }`}
           >
-            INDEX
+            Index
           </button>
         </div>
       </div>
@@ -207,7 +201,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                 <div className="hidden md:flex md:col-span-3 flex-col gap-1">
                   <Link
                     href={`/work/${item.slug}`}
-                    className="font-serif text-2xl lg:text-3xl text-ink group-hover:text-terracotta transition-colors leading-tight"
+                    className="display-md text-ink group-hover:text-terracotta transition-colors leading-tight"
                     style={{
                       viewTransitionName: `project-title-${item.slug.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
                     }}
@@ -216,11 +210,11 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                   </Link>
                 </div>
 
-                <span className="hidden md:block md:col-span-2 font-mono text-xs text-muted uppercase tracking-wider">
+                <span className="hidden md:block md:col-span-2 text-sm text-muted">
                   {item.category}
                 </span>
 
-                <p className="md:col-span-3 body-sm text-body leading-relaxed">
+                <p className="md:col-span-3 body-sm">
                   {item.description}
                 </p>
 
@@ -229,7 +223,7 @@ export function ProjectsCatalogue({ flagships, experiments }: ProjectsCatalogueP
                     href={`/work/${item.slug}`}
                     className="meta-label text-ink font-semibold hover:text-terracotta transition-colors py-2 min-h-11 inline-flex items-center gap-1"
                   >
-                    <span>CASE STUDY</span>
+                    <span>Case study</span>
                     <span aria-hidden="true">→</span>
                   </Link>
                   {(item.links.live || item.links.repo || item.links.marketplace) && (

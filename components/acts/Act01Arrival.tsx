@@ -7,7 +7,7 @@ import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { SunsetSkylineHero } from "@/components/ui/sunset-skyline-hero";
 import GradientText from "@/components/ui/GradientText";
 import SpecularButton from "@/components/ui/SpecularButton";
-import { gsap } from "@/lib/gsap";
+import { gsap, onPageVisible } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/lenis";
 
 const SKY_PLATE =
@@ -19,16 +19,18 @@ export function Act01Arrival() {
   const subRef = useRef<HTMLDivElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const portraitWrapperRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLElement>(null);
+  const heronRef = useRef<HTMLDivElement>(null);
+  const cloudsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
+    let cancelIntro = () => {};
     const ctx = gsap.context(() => {
-      const pendingPreloader =
-        document.documentElement.dataset.helloPending === "1";
-      const introTl = gsap.timeline({ paused: pendingPreloader });
+      const introTl = gsap.timeline({ paused: true });
 
       if (line1Ref.current && line2Ref.current) {
         introTl
@@ -93,22 +95,35 @@ export function Act01Arrival() {
         );
       }
 
-      if (pendingPreloader) {
-        const playPortalReveal = () => {
-          introTl.play();
+      cancelIntro = onPageVisible(() => introTl.play());
+
+      // Depth: the portrait, heron and clouds sit at different distances from the pointer
+      gsap.matchMedia().add("(min-width: 1024px) and (hover: hover) and (pointer: fine)", () => {
+        const layers = [
+          { el: portraitRef.current, reach: -12 },
+          { el: heronRef.current, reach: 26 },
+          { el: cloudsRef.current, reach: 16 },
+        ].map(({ el, reach }) => ({
+          reach,
+          x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3.out" }),
+          y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3.out" }),
+        }));
+        const onMove = (e: PointerEvent) => {
+          if (window.scrollY > window.innerHeight) return;
+          const px = (e.clientX / window.innerWidth) * 2 - 1;
+          const py = (e.clientY / window.innerHeight) * 2 - 1;
+          layers.forEach((l) => {
+            l.x(px * l.reach);
+            l.y(py * l.reach * 0.6);
+          });
         };
-        window.addEventListener("hello:portal-open", playPortalReveal, { once: true });
-        const fallbackTimer = window.setTimeout(() => {
-          if (introTl.paused()) introTl.play();
-        }, 2600);
-        return () => {
-          window.removeEventListener("hello:portal-open", playPortalReveal);
-          window.clearTimeout(fallbackTimer);
-        };
-      }
+        window.addEventListener("pointermove", onMove, { passive: true });
+        return () => window.removeEventListener("pointermove", onMove);
+      });
     });
 
     return () => {
+      cancelIntro();
       ctx.revert();
     };
   }, []);
@@ -125,6 +140,7 @@ export function Act01Arrival() {
         <>
           {/* Cloud layer: Far (bottom-left) */}
           <div
+            ref={cloudsRef}
             className="pointer-events-none absolute -bottom-8 -left-12 h-[200px] w-[320px] opacity-80 sm:h-[300px] sm:w-[480px] md:h-[380px] md:w-[650px]"
             aria-hidden="true"
           >
@@ -139,6 +155,7 @@ export function Act01Arrival() {
 
           {/* Heron floating top right */}
           <div
+            ref={heronRef}
             className="pointer-events-none hidden sm:block absolute right-6 top-20 h-20 w-20 opacity-85 md:right-[10%] md:top-24 md:h-28 md:w-28"
             aria-hidden="true"
           >
@@ -190,17 +207,17 @@ export function Act01Arrival() {
             </h1>
 
             {/* Positioning & CTAs */}
-            <div className="flex flex-col gap-5 max-w-[44ch]">
+            <div className="flex flex-col gap-5 max-w-[30rem]">
               <div ref={subRef} className="flex items-start gap-3.5">
                 <span
                   className="mt-1.5 hidden sm:block h-8 w-[1px] shrink-0 bg-ink/35"
                   aria-hidden="true"
                 />
-                <p className="body-editorial text-[0.9375rem] sm:text-[1rem] leading-relaxed text-ink-soft">
+                <p className="body-editorial text-ink-soft">
                   <span className="font-medium text-ink">
                     I build interfaces, developer tools, and local-first coding agents.
                   </span>{" "}
-                  <span className="font-light text-body">
+                  <span className="text-body">
                     <span className="font-medium text-ink-soft">15+</span> shipped tools with{" "}
                     <span className="font-medium text-ink-soft">10,340</span> community downloads.
                   </span>
@@ -248,7 +265,7 @@ export function Act01Arrival() {
             className="lg:col-span-5 flex justify-center lg:justify-end pt-1 lg:pt-0 relative z-20 will-change-transform"
           >
             <div className="relative w-full max-w-[270px] sm:max-w-[330px] md:max-w-[360px] lg:max-w-[360px]">
-              <figure className="relative z-10 w-full">
+              <figure ref={portraitRef} className="relative z-10 w-full">
                 <div
                   className="w-full p-2 sm:p-[10px] bg-paper-edge border border-hairline-strong rounded-xs overflow-hidden relative shadow-[0_18px_48px_-16px_rgba(27,25,22,0.22)]"
                   style={{ aspectRatio: "3/4" }}

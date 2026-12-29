@@ -623,8 +623,8 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
           <span className="tabular-nums text-ink">
             {String(activeIndex + 1).padStart(2, "0")} / {String(sourceProjects.length).padStart(2, "0")}
           </span>
-          <span className="hidden sm:inline">SCROLL OR DRAG TO ROTATE · CLICK TO INSPECT</span>
-          <span className="sm:hidden">SCROLL OR SWIPE · TAP TO OPEN</span>
+          <span className="hidden sm:inline">Scroll or drag to rotate · Click to inspect</span>
+          <span className="sm:hidden">Scroll or swipe · Tap to open</span>
         </div>
 
         <div
@@ -652,25 +652,25 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
               <span className="font-serif text-base min-[380px]:text-lg sm:text-2xl text-terracotta tabular-nums">
                 {activeProject.index}
               </span>
-              <span className="meta-label text-muted truncate text-[0.625rem] sm:text-[0.6875rem]">
+              <span className="meta-label text-muted truncate">
                 {activeProject.category}
               </span>
             </div>
-            <h2 className="font-serif text-xl min-[380px]:text-2xl sm:text-3xl md:text-4xl text-ink font-normal leading-tight truncate">
+            <h2 className="display-lg text-ink truncate pb-[0.08em]">
               {activeProject.title}
             </h2>
-            <p className="body-sm text-body text-xs sm:text-[0.9375rem] line-clamp-1 max-w-[58ch]">
+            <p className="body-sm line-clamp-1 max-w-[58ch]">
               {activeProject.subtitle || activeProject.description}
             </p>
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 shrink-0">
             <div className="inline-flex items-center rounded-pill border border-hairline-strong bg-paper-soft overflow-hidden shrink-0">
               <button
                 type="button"
                 onClick={() => stepToIndex(activeIndex - 1)}
                 aria-label="Previous project"
-                className="px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
+                className="px-3.5 py-2 text-sm text-ink hover:text-terracotta transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
               >
                 ←
               </button>
@@ -678,7 +678,7 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
                 type="button"
                 onClick={() => stepToIndex(activeIndex + 1)}
                 aria-label="Next project"
-                className="px-3.5 py-2 text-xs font-mono text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
+                className="px-3.5 py-2 text-sm text-ink hover:text-terracotta border-l border-hairline-strong transition-colors cursor-pointer min-h-[44px] sm:min-h-[40px] flex items-center justify-center"
               >
                 →
               </button>
@@ -688,9 +688,9 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
               <SpecularButton
                 href={`/work/${activeProject.slug}`}
                 size="sm"
-                className="px-3.5 sm:px-5 py-2 sm:py-2.5 text-[0.6875rem] sm:text-xs font-mono font-semibold tracking-wider uppercase min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
+                className="px-3.5 sm:px-5 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
               >
-                <span>CASE STUDY</span>
+                <span>Case study</span>
                 <span aria-hidden="true">→</span>
               </SpecularButton>
 
@@ -701,9 +701,9 @@ export function ProjectsCylinder({ projects }: ProjectsCylinderProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   size="sm"
-                  className="px-3 sm:px-4 py-2 sm:py-2.5 text-[0.6875rem] sm:text-xs font-mono uppercase tracking-wider min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
+                  className="px-3 sm:px-4 py-2 sm:py-2.5 min-h-[44px] sm:min-h-[40px] whitespace-nowrap"
                 >
-                  <span>OPEN</span>
+                  <span>Open</span>
                   <span aria-hidden="true">↗</span>
                 </SpecularButton>
               )}

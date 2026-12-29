@@ -32,7 +32,7 @@ export function SunsetSkylineHero({
   imageAlt,
   brandMark,
   scrollHint = "Scroll",
-  scrubDistance = 2000,
+  scrubDistance = 1600,
   id,
   ariaLabel,
   backdrop,
@@ -41,7 +41,7 @@ export function SunsetSkylineHero({
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const markRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLSpanElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,10 +66,11 @@ export function SunsetSkylineHero({
           contentRef.current.toggleAttribute("inert", out > 0.5);
         }
 
-        const mark = clamp01((p - 0.44) / 0.28);
+        // Starts before the copy has fully gone, so the sky is never left empty
+        const rise = 1 - Math.pow(1 - clamp01((p - 0.2) / 0.42), 3);
         if (markRef.current) {
-          markRef.current.style.opacity = String(mark);
-          markRef.current.style.transform = `translate3d(0, ${((1 - mark) * 24).toFixed(1)}px, 0) scale(${(0.96 + mark * 0.04).toFixed(3)})`;
+          markRef.current.style.visibility = rise > 0 ? "visible" : "hidden";
+          markRef.current.style.transform = `translate3d(0, ${((1 - rise) * 115).toFixed(2)}%, 0)`;
         }
 
         if (hintRef.current) {
@@ -134,11 +135,14 @@ export function SunsetSkylineHero({
 
         {brandMark && (
           <div
-            ref={markRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[19] flex items-center justify-center px-6 text-center opacity-0 will-change-transform"
+            className="pointer-events-none absolute inset-0 z-[19] flex items-center justify-center"
           >
-            <span className="display-mega italic text-ink/90">{brandMark}</span>
+            <span className="block overflow-hidden px-[2vw]">
+              <span ref={markRef} className="hero-name invisible italic text-ink will-change-transform">
+                {brandMark}
+              </span>
+            </span>
           </div>
         )}
 

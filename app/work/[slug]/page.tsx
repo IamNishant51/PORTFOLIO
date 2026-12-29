@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllWorks, getWorkBySlug } from "@/content/projects";
 import { profile } from "@/content/profile";
-import { PlateFrame } from "@/components/primitives/PlateFrame";
+import { Reveal } from "@/components/primitives/Reveal";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { generateProjectJsonLd } from "@/lib/seo";
 
@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
             className="meta-label text-ink hover:text-ink-soft transition-colors inline-flex items-center gap-2 py-2 pr-3 min-h-[44px]"
           >
             <span aria-hidden="true">←</span>
-            <span>ALL PROJECTS</span>
+            <span>All projects</span>
           </Link>
           <span className="font-serif text-xl sm:text-2xl text-muted tabular-nums">
             {project.index}
@@ -84,40 +84,35 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           {/* Left Content Stream */}
           <div className="lg:col-span-7 flex flex-col gap-10">
             <header className="flex flex-col gap-5">
-              <h1
-                className="display-xl text-ink font-normal leading-[0.96]"
-                style={{
-                  viewTransitionName: `project-title-${project.slug.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
-                }}
-              >
+              <Reveal as="h1" mode="lines" className="display-mega text-ink break-words">
                 {project.title}
-              </h1>
+              </Reveal>
               {showSubtitle && (
-                <p className="font-serif text-2xl sm:text-3xl text-ink-soft leading-snug">
+                <p className="display-md text-ink-soft">
                   {project.subtitle}
                 </p>
               )}
               <div className="w-full h-[1px] bg-hairline my-1" />
-              <p className="body-editorial text-body text-base sm:text-lg leading-[1.7] max-w-[62ch]">
+              <p className="body-editorial">
                 {project.description}
               </p>
             </header>
 
             {/* Frameless Artwork / Product Plate */}
             {project.image && (
-              <div className="w-full max-w-[560px]">
-                <PlateFrame>
+              <div className="w-full max-w-[680px]">
+                <Reveal mode="plate">
                   <div className="relative w-full aspect-[3/4] overflow-hidden">
                     <SkeletonImage
                       src={project.image}
                       alt={`${project.title} visual showcase`}
                       fill
-                      sizes="(max-width: 768px) 100vw, 560px"
+                      sizes="(max-width: 768px) 100vw, 680px"
                       className="object-contain"
                       priority
                     />
                   </div>
-                </PlateFrame>
+                </Reveal>
               </div>
             )}
 
@@ -127,7 +122,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                 aria-label="Verified highlights"
                 className="flex flex-col gap-4 pt-4"
               >
-                <span className="meta-label text-muted">VERIFIED HIGHLIGHTS</span>
+                <h2 className="display-md text-ink">Verified highlights</h2>
                 <div className="border-t border-hairline divide-y divide-hairline">
                   {project.proof.map((item, idx) => (
                     <div
@@ -161,21 +156,21 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
             <dl className="divide-y divide-hairline text-sm">
               <div className="py-3.5 flex items-baseline justify-between gap-4">
                 <dt className="meta-label text-muted shrink-0">DISCIPLINE</dt>
-                <dd className="font-mono text-xs sm:text-sm text-ink text-right font-medium">
+                <dd className="text-sm text-ink text-right font-medium">
                   {project.category}
                 </dd>
               </div>
               {project.metrics && project.metrics !== project.category && (
                 <div className="py-3.5 flex items-baseline justify-between gap-4">
                   <dt className="meta-label text-muted shrink-0">PROOF</dt>
-                  <dd className="font-mono text-xs sm:text-sm text-ink text-right font-medium">
+                  <dd className="text-sm text-ink text-right font-medium">
                     {project.metrics}
                   </dd>
                 </div>
               )}
               <div className="py-3.5 flex items-baseline justify-between gap-4">
                 <dt className="meta-label text-muted shrink-0">AUTHOR</dt>
-                <dd className="font-mono text-xs sm:text-sm text-ink text-right">
+                <dd className="text-sm text-ink text-right">
                   {profile.name}
                 </dd>
               </div>
@@ -188,7 +183,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                 {project.stack.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1.5 text-xs font-mono border border-hairline bg-paper text-ink"
+                    className="px-3 py-1.5 text-sm border border-hairline bg-paper text-ink"
                   >
                     {tech}
                   </span>
@@ -238,28 +233,28 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         {/* Sequential Pagination */}
         <nav
           aria-label="Project pagination"
-          className="pt-10 border-t border-hairline flex items-center justify-between gap-4"
+          className="pt-8 border-t border-hairline flex flex-col gap-10"
         >
-          <Link
-            href="/projects"
-            className="meta-label text-muted hover:text-ink transition-colors py-2 pr-3 min-h-[44px] inline-flex items-center gap-1.5"
-          >
-            <span aria-hidden="true">←</span>
-            <span>ALL PROJECTS</span>
-          </Link>
-          <Link
-            href={`/work/${nextProject.slug}`}
-            className="flex items-center gap-4 group text-right py-2 pl-3 min-h-[44px]"
-          >
-            <div className="flex flex-col">
-              <span className="meta-label text-muted">NEXT WORK</span>
-              <span className="font-serif text-xl sm:text-2xl text-ink group-hover:text-ink-soft transition-colors">
+          <Link href={`/work/${nextProject.slug}`} className="group flex items-end justify-between gap-6">
+            <span className="flex flex-col gap-3 min-w-0">
+              <span className="meta-label">Next project</span>
+              <span className="display-xl text-ink break-words transition-[translate] duration-[var(--dur-slow)] ease-[var(--ease-move)] group-hover:translate-x-3">
                 {nextProject.title}
               </span>
-            </div>
-            <span className="w-11 h-11 md:w-9 md:h-9 rounded-full border border-hairline-strong flex items-center justify-center text-ink group-hover:border-ink group-hover:bg-ink group-hover:text-on-ink transition-all">
+            </span>
+            <span
+              className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 rounded-full border border-hairline-strong grid place-items-center text-xl sm:text-2xl text-ink transition-colors duration-[var(--dur-base)] group-hover:border-ink group-hover:bg-ink group-hover:text-on-ink"
+              aria-hidden="true"
+            >
               →
             </span>
+          </Link>
+          <Link
+            href="/projects"
+            className="meta-label self-start hover:text-ink transition-colors py-2 pr-3 min-h-[44px] inline-flex items-center gap-1.5"
+          >
+            <span aria-hidden="true">←</span>
+            <span>All projects</span>
           </Link>
         </nav>
       </div>

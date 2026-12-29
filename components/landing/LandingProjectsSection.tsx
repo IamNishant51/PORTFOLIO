@@ -17,10 +17,10 @@ export function LandingProjectsSection() {
         href="/projects"
         size="sm"
         blur={12}
-        className="px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider min-h-[44px]"
+        className="px-7 py-3 min-h-[44px]"
       >
-        <span>ALL PROJECTS</span>
-        <span className="font-serif text-sm">→</span>
+        <span>All projects</span>
+        <span aria-hidden="true">→</span>
       </SpecularButton>
     </div>
   );
@@ -56,10 +56,10 @@ export function LandingProjectsSection() {
             href="/projects"
             size="sm"
             blur={12}
-            className="px-7 py-3 font-mono text-xs font-bold uppercase tracking-wider min-h-[44px]"
+            className="px-7 py-3 min-h-[44px]"
           >
-            <span>ALL PROJECTS</span>
-            <span className="font-serif text-sm">→</span>
+            <span>All projects</span>
+            <span aria-hidden="true">→</span>
           </SpecularButton>
         </div>
       </ScrollExpand>

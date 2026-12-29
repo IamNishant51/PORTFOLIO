@@ -1,6 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { Reveal } from "@/components/primitives/Reveal";
+
+const swatches = [
+  ["Paper", "bg-paper"],
+  ["Ink", "bg-ink"],
+  ["Slate", "bg-terracotta"],
+  ["Sky", "bg-sky"],
+  ["Sage", "bg-sage"],
+  ["Sand", "bg-sand"],
+];
+
+const stack = [
+  "Next.js 15, App Router",
+  "React 19",
+  "TypeScript, strict",
+  "Tailwind CSS v4",
+  "GSAP 3.15, ScrollTrigger and SplitText",
+  "Lenis smooth scroll",
+  "three.js and OGL for the 3D pieces",
+  "next/image with ImageKit",
+];
 
 export const metadata: Metadata = {
   title: "Colophon — Nishant Unavane Portfolio 2027",
@@ -14,7 +35,7 @@ export const metadata: Metadata = {
 export default function ColophonPage() {
   return (
     <article className="min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-24 px-5 sm:px-6 md:px-12 bg-paper text-ink">
-      <div className="max-w-[1000px] mx-auto flex flex-col gap-12 sm:gap-16">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-12 sm:gap-16">
         {/* Header */}
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between meta-label">
@@ -23,99 +44,81 @@ export default function ColophonPage() {
               className="text-ink hover:text-terracotta transition-colors flex items-center gap-1.5 py-2 pr-3 min-h-[44px]"
             >
               <span>←</span>
-              <span>HOME</span>
+              <span>Home</span>
             </Link>
             <span>COLOPHON · 2027 EDITION</span>
           </div>
           <div className="w-full h-[1px] bg-hairline" />
         </div>
 
-        {/* Title */}
         <div className="flex flex-col gap-4">
-          <h1 className="display-xl text-ink font-normal leading-[0.96]">
-            How this site was <em className="font-serif">made.</em>
-          </h1>
-          <p className="body-editorial text-body text-lg">
+          <Reveal as="h1" mode="lines" className="display-mega text-ink">
+            How this site was <em>made.</em>
+          </Reveal>
+          <p className="body-editorial">
             A light-theme, neo-classical editorial portfolio engineered as a continuous
             walk across an estate.
           </p>
         </div>
 
-        {/* Design Laws */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-hairline pt-10">
-          <div className="flex flex-col gap-4">
-            <span className="meta-label text-muted">TYPOGRAPHY</span>
-            <div className="flex flex-col gap-3">
-              <div>
-                <h3 className="font-serif text-2xl text-ink">Instrument Serif</h3>
-                <p className="body-sm text-body">
-                  Set at 400 weight for all display titles. Never bold. High contrast,
-                  condensed, old-style italic.
-                </p>
-              </div>
-              <div>
-                <h3 className="title-ui text-ink">Geist Sans</h3>
-                <p className="body-sm text-body">
-                  Neutral geometric system sans for body copy and navigation.
-                </p>
-              </div>
-              <div>
-                <h3 className="meta-label text-ink">Geist Mono</h3>
-                <p className="body-sm text-body">
-                  Uppercase metadata labels, coordinates, and technology tokens.
-                </p>
-              </div>
-            </div>
+        {/* Type specimens */}
+        <section aria-label="Typography" className="border-t border-hairline divide-y divide-hairline">
+          <div className="py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
+            <h2 className="md:col-span-8 display-mega text-ink">
+              Barlow <em>Condensed</em>
+            </h2>
+            <p className="md:col-span-4 body-sm">
+              Every headline and numeral. Heavy upright for the statement, light italic for the
+              turn of phrase.
+            </p>
           </div>
-
-          <div className="flex flex-col gap-4">
-            <span className="meta-label text-muted">COLOR & MATERIAL</span>
-            <div className="flex flex-col gap-3">
-              <p className="body-sm text-body">
-                The canvas is warm paper (<code className="font-mono text-xs">#F6F2E9</code>)
-                and warm ink (<code className="font-mono text-xs">#1A1815</code>).
-              </p>
-              <p className="body-sm text-body">
-                Color voltage comes entirely from hand-painted plates. Exactly one accent hue
-                exists: Terracotta (<code className="font-mono text-xs">#C05B3C</code>),
-                limited to at most two occurrences per viewport.
-              </p>
-              <p className="body-sm text-body">
-                Exactly one dark band exists across the entire site: Act 05 (The Studio) in
-                deep navy (<code className="font-mono text-xs">#1F2C3D</code>).
-              </p>
-            </div>
+          <div className="py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
+            <h2 className="md:col-span-8 font-sans font-medium text-5xl sm:text-7xl tracking-[-0.04em] text-ink">
+              Geist
+            </h2>
+            <p className="md:col-span-4 body-sm">Running text, navigation, buttons and labels.</p>
           </div>
-        </div>
+          <div className="py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
+            <h2 className="md:col-span-8 font-mono text-4xl sm:text-6xl tracking-[-0.04em] text-ink">
+              Geist Mono
+            </h2>
+            <p className="md:col-span-4 body-sm">Code and plate numbers only.</p>
+          </div>
+        </section>
 
-        {/* Tech Stack */}
-        <div className="border-t border-hairline pt-10 flex flex-col gap-6">
-          <span className="meta-label text-muted">LOCKED STACK</span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-            {[
-              "Next.js 15 (App Router)",
-              "React 19",
-              "TypeScript Strict",
-              "Tailwind CSS v4",
-              "GSAP 3.12 + ScrollTrigger",
-              "Lenis Smooth Scroll",
-              "next/image + sharp",
-              "View Transitions API",
-            ].map((tech, idx) => (
-              <div
-                key={idx}
-                className="p-4 border border-hairline bg-paper-soft rounded-xs text-xs font-mono text-ink-soft break-words"
-              >
-                {tech}
-              </div>
+        {/* Palette */}
+        <section className="border-t border-hairline pt-10 flex flex-col gap-6">
+          <h2 className="display-md text-ink">Colour</h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            {swatches.map(([name, swatch]) => (
+              <li key={name} className="flex flex-col gap-2 body-sm">
+                <span className={`h-24 border border-hairline ${swatch}`} aria-hidden="true" />
+                {name}
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+          <p className="body-sm max-w-[62ch]">
+            Paper and ink carry the interface. The rest of the colour comes from the artwork, and
+            on the About page the whole site takes on the colour of the plate you are looking at.
+          </p>
+        </section>
+
+        {/* Stack */}
+        <section className="border-t border-hairline pt-10 flex flex-col gap-6">
+          <h2 className="display-md text-ink">Stack</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+            {stack.map((tech) => (
+              <li key={tech} className="py-3 border-b border-hairline body-sm text-ink">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Craft Rules */}
         <div className="border-t border-hairline pt-10 flex flex-col gap-4">
-          <span className="meta-label text-muted">PERFORMANCE & ACCESSIBILITY</span>
-          <p className="body-editorial text-body">
+          <h2 className="display-md text-ink">Performance and accessibility</h2>
+          <p className="body-editorial">
             Gated on <code className="font-mono text-xs">prefers-reduced-motion</code> at
             init. Every image uses explicit dimensions and modern WebP compression. The
             entire page remains legible and functional with JavaScript disabled and images

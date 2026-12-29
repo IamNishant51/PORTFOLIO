@@ -37,7 +37,7 @@ export function PaperMosaicSection() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col gap-12 sm:gap-16">
         {/* Section Header */}
         <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 meta-label text-[0.6875rem]">
+          <div className="flex flex-wrap items-center justify-between gap-4 meta-label">
             <span className="text-terracotta tracking-[0.22em]">
               FLAGSHIP ASSEMBLAGE · PHYSICAL JOINER STUDY
             </span>
@@ -70,7 +70,7 @@ export function PaperMosaicSection() {
               </Reveal>
             </div>
 
-            <div className="meta-label text-[0.6875rem] text-muted self-start md:self-end flex flex-col items-start md:items-end gap-1 font-mono">
+            <div className="meta-label text-muted self-start md:self-end flex flex-col items-start md:items-end gap-1 font-mono">
               <span className="text-ink">PLATE 00 · MASTER STUDY</span>
               <span>1200 × 1600 · ARCHIVAL RAG STOCK</span>
             </div>
@@ -141,7 +141,7 @@ export function PaperMosaicSection() {
           </div>
 
           {/* Footer Archival Stamp Strip */}
-          <div className="mt-6 pt-4 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 meta-label text-[0.6875rem] text-muted">
+          <div className="mt-6 pt-4 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 meta-label text-muted">
             <div className="flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
               <span className="font-mono text-ink">REGISTERED ARTIFACT 2027</span>

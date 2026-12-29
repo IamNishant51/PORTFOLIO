@@ -54,7 +54,7 @@ const CardDescription = React.forwardRef<
     ref={ref}
     data-slot="card-description"
     className={cn(
-      "meta-label text-[0.6875rem] text-muted tracking-[0.16em] uppercase",
+      "meta-label text-muted uppercase",
       className
     )}
     {...props}

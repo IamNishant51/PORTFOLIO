@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { experiments } from "@/content/experiments";
 import { ActHeader } from "@/components/primitives/ActHeader";
+import { Reveal } from "@/components/primitives/Reveal";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import { gsap } from "@/lib/gsap";
 
@@ -20,26 +21,7 @@ export function Act04Sea() {
       if (!cardsRef.current) return;
       const items = Array.from(cardsRef.current.children) as HTMLElement[];
 
-      gsap.fromTo(
-        items,
-        { opacity: 0, y: 36, scale: 0.97 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          stagger: 0.08,
-          duration: 0.75,
-          ease: "expo.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: "top 84%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Gentle Apple-like multi-lane scroll float on desktop
+      // Lanes drift at different speeds on desktop; entrances live on the children (Reveal)
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px)", () => {
         items.forEach((item, idx) => {
@@ -81,7 +63,7 @@ export function Act04Sea() {
             href="/projects"
             className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors py-2 shrink-0 min-h-[44px]"
           >
-            <span>VIEW ALL {experiments.length} EXPERIMENTS</span>
+            <span>View all {experiments.length} experiments</span>
             <span className="font-serif text-sm" aria-hidden="true">
               →
             </span>
@@ -96,21 +78,16 @@ export function Act04Sea() {
           {experiments.slice(0, 6).map((item, idx) => (
             <article
               key={item.title}
-              className="group relative flex flex-col justify-between pt-5 border-t border-hairline hover:border-ink transition-colors duration-[var(--dur-base)] ease-[var(--ease-smooth)]"
+              className="group relative flex flex-col justify-between"
             >
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <span className="meta-label text-terracotta text-xs font-semibold">
-                    ( {String(idx + 1).padStart(2, "0")} )
-                  </span>
-                  <span className="meta-label text-muted text-[0.625rem]">
-                    {item.tag}
-                  </span>
-                </div>
-
                 {item.image && (
-                  <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] p-3 bg-paper-edge/65 border border-hairline rounded-xs overflow-hidden">
-                    <div className="relative w-full h-full overflow-hidden">
+                  <Reveal
+                    mode="plate"
+                    delay={(idx % 3) * 0.09}
+                    className="relative w-full aspect-[4/5] sm:aspect-[3/4] p-3 bg-paper-edge/65 border border-hairline rounded-xs overflow-hidden"
+                  >
+                    <div className="relative w-full h-full transition-[scale] duration-[600ms] ease-[var(--ease-move)] group-hover:scale-[1.035]">
                       <SkeletonImage
                         src={item.image}
                         alt={`${item.title} preview`}
@@ -119,30 +96,27 @@ export function Act04Sea() {
                         className="object-contain"
                       />
                     </div>
-                  </div>
+                  </Reveal>
                 )}
 
-                <h3 className="display-md text-ink font-normal">
-                  {item.title}
-                </h3>
-
-                <p className="body-sm text-body leading-relaxed">
-                  {item.line}
-                </p>
+                <Reveal delay={(idx % 3) * 0.09} className="flex flex-col gap-2">
+                  <h3 className="display-md text-ink">{item.title}</h3>
+                  <p className="body-sm">{item.line}</p>
+                </Reveal>
               </div>
 
-              <div className="pt-5 mt-4 border-t border-hairline/60 flex justify-between items-center">
-                <span className="meta-label text-muted text-[0.625rem]">FIELD STUDY</span>
+              <div className="pt-3 mt-4 border-t border-hairline group-hover:border-ink transition-colors duration-[var(--dur-base)] flex justify-between items-center gap-4">
+                <span className="meta-label">{item.tag}</span>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors group/link py-2 px-2 -my-1 -mr-2 min-h-[44px]"
+                  className="inline-flex items-center gap-2 meta-label text-ink hover:text-terracotta transition-colors py-2 min-h-[44px] after:absolute after:inset-0 after:content-['']"
                   aria-label={`Explore ${item.title}`}
                 >
-                  <span>EXPLORE</span>
+                  <span>Explore</span>
                   <span
-                    className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover/link:translate-x-1"
+                    className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-snappy)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   >
                     ↗

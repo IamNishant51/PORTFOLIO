@@ -29,6 +29,7 @@
   --color-error: #2F3840;
 
   --font-display: var(--font-barlow-condensed), sans-serif;
+  --font-display-italic: var(--font-barlow-condensed-italic), sans-serif;
   --font-serif: var(--font-barlow-condensed), var(--font-geist), sans-serif;
   --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -300,10 +301,10 @@ body {
 
 .display-xl {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  font-size: clamp(2.875rem, 6.2vw, 6rem);
   font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.015em;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -351,10 +352,9 @@ body {
 
   .body-editorial {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: clamp(1rem, 0.94rem + 0.25vw, 1.1875rem);
     font-weight: 400;
-    line-height: 1.65;
-    letter-spacing: 0.002em;
+    line-height: 1.6;
     text-wrap: pretty;
     max-width: 62ch;
     color: var(--color-body);
@@ -362,7 +362,7 @@ body {
 
   .body-sm {
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
+    font-size: clamp(0.9375rem, 0.9rem + 0.13vw, 1rem);
     font-weight: 400;
     line-height: 1.6;
     text-wrap: pretty;
@@ -371,10 +371,10 @@ body {
 
   .meta-label {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
     color: var(--color-muted);
@@ -382,7 +382,27 @@ body {
 }
 
 em, .italic {
+  font-family: var(--font-display-italic);
   font-style: italic;
+}
+
+/* Masked line reveal (Reveal mode="lines"): room for descenders and italic overhang.
+   Pulled back with one margin plus an offset, since two facing margins would collapse and shift the layout. */
+.line-mask {
+  top: -0.1em;
+  padding: 0.1em 0.06em 0.18em;
+  margin: 0 -0.06em -0.28em;
+}
+
+/* The name that rises over the sky while the hero is locked */
+.hero-name {
+  display: block;
+  font-family: var(--font-display-italic);
+  font-size: min(15.4vw, 40svh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 @keyframes skeleton-pulse {
@@ -396,12 +416,6 @@ em, .italic {
 
 .animate-skeleton {
   animation: skeleton-pulse 1.4s ease-in-out infinite;
-}
-
-@media (max-width: 639px) {
-  .meta-label {
-    letter-spacing: 0.12em;
-  }
 }
 
 /* iOS Safe Area Utilities */
@@ -529,6 +543,25 @@ em, .italic {
 
 html[data-hello-pending="1"] .hello-preloader {
   display: flex;
+}
+
+/* Nav steps aside while reading down, returns on the way up or on keyboard focus */
+.site-header {
+  transition: translate 0.5s var(--ease-move);
+}
+html[data-nav-hidden="1"] .site-header:not(:focus-within) {
+  translate: 0 -110%;
+}
+
+.sheet-item {
+  transition: opacity var(--dur-slow) ease-out, translate 0.6s var(--ease-move);
+  transition-delay: calc(var(--n) * 45ms + 60ms);
+}
+@starting-style {
+  .sheet-item {
+    opacity: 0;
+    translate: 0 28px;
+  }
 }
 
 .mobile-sheet-enter {

@@ -251,7 +251,7 @@ export function SpotifyPlatePlayer({
 
           <div className="flex flex-col min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-serif text-lg text-ink font-normal leading-tight truncate">
+              <span className="font-serif text-xl text-ink font-medium leading-tight truncate">
                 {currentTrack.songTitle}
               </span>
               {isPlaying && (
@@ -272,11 +272,11 @@ export function SpotifyPlatePlayer({
               )}
             </div>
 
-            <span className="font-sans text-[0.9375rem] text-body truncate">
+            <span className="text-sm text-body truncate">
               {currentTrack.artist}
             </span>
 
-            <span className="text-[0.6875rem] font-mono uppercase tracking-[0.14em] text-terracotta truncate mt-0.5">
+            <span className="text-xs text-muted truncate mt-0.5">
               0{activeIdx + 1} · {currentTrack.title}
             </span>
           </div>
@@ -390,7 +390,7 @@ export function SpotifyPlatePlayer({
             </button>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full font-mono text-[0.6875rem] text-body">
+          <div className="flex items-center gap-2.5 w-full text-xs tabular-nums text-body">
             <span className="w-9 text-right tabular-nums">{formatTime(currentTime)}</span>
             <div className="relative flex-1 flex items-center group cursor-pointer h-5">
               <div className="w-full h-1.5 bg-paper-deep rounded-full overflow-hidden">

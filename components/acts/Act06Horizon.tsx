@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { profile } from "@/content/profile";
 import { gsap } from "@/lib/gsap";
+import { Reveal } from "@/components/primitives/Reveal";
 import { PlateFrame } from "@/components/primitives/PlateFrame";
 import { SkeletonImage } from "@/components/primitives/SkeletonImage";
 import SpecularButton from "@/components/ui/SpecularButton";
@@ -12,7 +13,6 @@ export function Act06Horizon() {
   const containerRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
   const birdsRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -52,25 +52,6 @@ export function Act06Horizon() {
           });
         }
       });
-
-      if (headlineRef.current) {
-        gsap.fromTo(
-          headlineRef.current,
-          { opacity: 0, clipPath: "inset(0 0 100% 0)" },
-          {
-            opacity: 1,
-            clipPath: "inset(0 0 0% 0)",
-            duration: 0.8,
-            ease: "expo.out",
-            clearProps: "clipPath,willChange",
-            scrollTrigger: {
-              trigger: headlineRef.current,
-              start: "top 86%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      }
     }, containerRef);
 
     return () => ctx.revert();
@@ -123,14 +104,11 @@ export function Act06Horizon() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           {/* Left: Invitation Copy & Contact */}
           <div className="lg:col-span-8 flex flex-col gap-6 sm:gap-8">
-            <h2
-              ref={headlineRef}
-              className="display-mega text-ink leading-[0.92] will-change-transform"
-            >
-              Let&apos;s make something
+            <Reveal as="h2" mode="lines" className="display-mega text-ink">
+              Let&rsquo;s make something
               <br />
-              <em className="font-serif">worth keeping.</em>
-            </h2>
+              <em>worth keeping.</em>
+            </Reveal>
 
             <div className="flex flex-col gap-5 pt-4 sm:pt-6">
               <div>
@@ -150,7 +128,7 @@ export function Act06Horizon() {
                   rel="noopener noreferrer"
                   className="meta-label text-ink hover:text-terracotta transition-colors text-xs font-semibold py-2 pr-2 inline-flex items-center min-h-[44px]"
                 >
-                  GITHUB ↗
+                  GitHub ↗
                 </a>
                 <span className="text-hairline-strong hidden sm:inline">/</span>
                 <a
@@ -159,7 +137,7 @@ export function Act06Horizon() {
                   rel="noopener noreferrer"
                   className="meta-label text-ink hover:text-terracotta transition-colors text-xs font-semibold py-2 px-2 inline-flex items-center min-h-[44px]"
                 >
-                  LINKEDIN ↗
+                  LinkedIn ↗
                 </a>
                 <span className="text-hairline-strong hidden sm:inline">/</span>
                 <a
@@ -168,7 +146,7 @@ export function Act06Horizon() {
                   rel="noopener noreferrer"
                   className="meta-label text-ink hover:text-terracotta transition-colors text-xs font-semibold py-2 px-2 inline-flex items-center min-h-[44px]"
                 >
-                  RÉSUMÉ ↗
+                  Résumé ↗
                 </a>
               </div>
             </div>
@@ -177,8 +155,8 @@ export function Act06Horizon() {
           {/* Right: Editorial Dispatch Note */}
           <div className="lg:col-span-4 flex flex-col gap-5 lg:mb-2">
             <div className="flex flex-col gap-4 border-t border-hairline-strong pt-5">
-              <span className="meta-label text-muted">DISPATCH · {profile.location.toUpperCase()}</span>
-              <p className="body-sm text-body leading-relaxed">
+              <span className="meta-label text-muted">{profile.location}</span>
+              <p className="body-sm text-ink-soft">
                 Open to full-stack and creative-engineering roles. Based in Pune, working remotely.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -186,17 +164,17 @@ export function Act06Horizon() {
                   variant="light"
                   href="/about"
                   size="sm"
-                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-11"
+                  className="min-h-11"
                 >
-                  <span>ABOUT & PASS</span>
+                  <span>About &amp; pass</span>
                   <span aria-hidden="true">→</span>
                 </SpecularButton>
                 <SpecularButton
                   href="/projects"
                   size="sm"
-                  className="text-[0.6875rem] uppercase tracking-[0.14em] min-h-11"
+                  className="min-h-11"
                 >
-                  <span>ALL PROJECTS</span>
+                  <span>All projects</span>
                   <span aria-hidden="true">→</span>
                 </SpecularButton>
               </div>

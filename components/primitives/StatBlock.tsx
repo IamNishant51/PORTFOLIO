@@ -21,7 +21,7 @@ export function StatBlock({
         {figure}
       </span>
       <span
-        className={`meta-label text-[0.6875rem] ${
+        className={`meta-label ${
           isDark ? "text-muted" : "text-muted"
         }`}
       >

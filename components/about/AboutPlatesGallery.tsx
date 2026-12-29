@@ -238,30 +238,47 @@ export function AboutPlatesGallery() {
         }
       });
 
-      // 1. Lead-in smooth color blend from AboutHero cream (#FEFEF9) into Plate I ochre (#F8A907)
+      // The three scrubs below only move these numbers. One painter turns them into a page colour,
+      // so a ScrollTrigger refresh can never leave the wrong one on screen.
       const leadProxy = { t: 0 };
+      const colorProxy = { p: 0 };
+      const exitProxy = { t: 0 };
+      const paint = () => {
+        if (leadProxy.t <= 0 || exitProxy.t >= 1) {
+          clearRootPalette();
+          document.documentElement.dataset.plateScrub = "1";
+          return;
+        }
+        if (exitProxy.t > 0) {
+          applyPaletteToRoot(
+            interpolatePalette(plateThemePalettes[count - 1], defaultPaperTheme, exitProxy.t)
+          );
+          return;
+        }
+        if (leadProxy.t < 1) {
+          applyPaletteToRoot(interpolatePalette(defaultPaperTheme, plateThemePalettes[0], leadProxy.t));
+          return;
+        }
+        const idx = Math.min(transitions - 1, Math.floor(colorProxy.p));
+        applyPaletteToRoot(
+          interpolatePalette(plateThemePalettes[idx], plateThemePalettes[idx + 1], colorProxy.p - idx)
+        );
+      };
+
+      // 1. Lead-in: hero cream into the first plate
       gsap.to(leadProxy, {
         t: 1,
         ease: "none",
-        onUpdate: () => {
-          applyPaletteToRoot(
-            interpolatePalette(defaultPaperTheme, plateThemePalettes[0], leadProxy.t)
-          );
-        },
+        onUpdate: paint,
         scrollTrigger: {
           trigger: section,
           start: "top 92%",
           end: "top top",
           scrub: 0.8,
-          onLeaveBack: () => {
-            clearRootPalette();
-            document.documentElement.dataset.plateScrub = "1";
-          },
         },
       });
 
       // 2. Pinned card-stack choreography + continuous whole-page scrubbed color morphing
-      const colorProxy = { p: 0 };
       const stackTl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -272,14 +289,6 @@ export function AboutPlatesGallery() {
           scrub: 0.85,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onEnter: () => {
-            applyPaletteToRoot(plateThemePalettes[0]);
-            setActiveIdx(0);
-          },
-          onEnterBack: () => {
-            applyPaletteToRoot(plateThemePalettes[count - 1]);
-            setActiveIdx(count - 1);
-          },
         },
       });
 
@@ -299,7 +308,6 @@ export function AboutPlatesGallery() {
             {
               scale: 0.93 - i * 0.005,
               yPercent: -3.5,
-              opacity: 0.42,
               duration: moveDur,
               ease: "power1.inOut",
             },
@@ -332,14 +340,8 @@ export function AboutPlatesGallery() {
             duration: moveDur,
             ease: "none",
             onUpdate: () => {
-              const p = Math.max(0, Math.min(transitions, colorProxy.p));
-              const idx = Math.min(transitions - 1, Math.floor(p));
-              const frac = p - idx;
-              applyPaletteToRoot(
-                interpolatePalette(plateThemePalettes[idx], plateThemePalettes[idx + 1], frac)
-              );
-
-              const nearest = Math.round(p);
+              paint();
+              const nearest = Math.round(colorProxy.p);
               setActiveIdx((prev) => (prev === nearest ? prev : nearest));
             },
           },
@@ -352,29 +354,22 @@ export function AboutPlatesGallery() {
       timelineDurationRef.current = stackTl.duration();
 
       // 3. Lead-out smooth color blend back to warm paper into AboutBio
-      const exitProxy = { t: 0 };
       gsap.to(exitProxy, {
         t: 1,
         ease: "none",
-        onUpdate: () => {
-          applyPaletteToRoot(
-            interpolatePalette(plateThemePalettes[count - 1], defaultPaperTheme, exitProxy.t)
-          );
-        },
+        onUpdate: paint,
         scrollTrigger: {
           trigger: section,
           start: "bottom bottom",
           end: "bottom 18%",
           scrub: 0.85,
-          onLeave: () => {
-            clearRootPalette();
-            document.documentElement.dataset.plateScrub = "1";
-          },
         },
       });
     }, section);
 
     const rafId = requestAnimationFrame(() => {
+      // This pin is created after the triggers of the sections below it, which need its spacer
+      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     });
 
@@ -432,7 +427,7 @@ export function AboutPlatesGallery() {
                   <div className="lg:col-span-6 flex flex-col gap-2.5 sm:gap-4">
                     <span
                       style={{ color: theme.muted }}
-                      className="font-mono text-[0.6875rem] uppercase tracking-[0.2em]"
+                      className="font-mono text-xs uppercase tracking-[0.08em]"
                     >
                       0{idx + 1} / 0{count}
                     </span>
@@ -444,7 +439,7 @@ export function AboutPlatesGallery() {
                     </h2>
                     <p
                       style={{ color: theme.body }}
-                      className="font-sans font-light text-[0.9375rem] sm:text-[1rem] max-w-[34ch]"
+                      className="font-sans text-[1rem] sm:text-[1.125rem] max-w-[34ch]"
                     >
                       {plate.subtitle}
                     </p>
@@ -489,23 +484,22 @@ export function AboutPlatesGallery() {
             <span className="font-display font-bold text-2xl sm:text-3xl text-ink tabular-nums leading-none">
               0{activeIdx + 1}
             </span>
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-muted">
+            <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
               / 0{count}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Plate slides">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Plate slides">
             {plates.map((plate, idx) => {
               const isCurrent = idx === activeIdx;
               return (
                 <button
                   key={plate.id}
                   type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
+                  aria-current={isCurrent}
                   aria-label={`Jump to ${plate.title}`}
                   onClick={() => scrollToPlate(idx)}
-                  className={`h-2 rounded-full transition-[width,background-color,opacity] duration-300 cursor-pointer ${
+                  className={`relative h-2 rounded-full before:absolute before:-inset-y-4 before:-inset-x-1 before:content-[''] transition-[width,background-color,opacity] duration-300 cursor-pointer ${
                     isCurrent ? "w-7 bg-ink opacity-100" : "w-2 bg-ink opacity-30 hover:opacity-65"
                   }`}
                 />
@@ -545,7 +539,7 @@ export function AboutPlatesGallery() {
                     >
                       <span
                         style={{ color: theme.muted }}
-                        className="font-mono text-[0.6875rem] uppercase tracking-[0.2em]"
+                        className="font-mono text-xs uppercase tracking-[0.08em]"
                       >
                         {plate.plate} · {plate.year}
                       </span>
@@ -559,7 +553,7 @@ export function AboutPlatesGallery() {
 
                       <p
                         style={{ color: theme.body }}
-                        className="font-sans font-light text-[0.9375rem] sm:text-[1rem] max-w-[34ch] leading-snug"
+                        className="font-sans text-[1rem] sm:text-[1.125rem] max-w-[34ch] leading-snug"
                       >
                         {plate.subtitle}
                       </p>
@@ -588,7 +582,7 @@ export function AboutPlatesGallery() {
         </div>
 
         {/* Bottom Quiet Scroll Hint */}
-        <div className="relative z-40 max-w-[1360px] mx-auto w-full px-4 sm:px-6 md:px-10 mt-3 flex items-center justify-between meta-label text-muted">
+        <div className="relative z-0 max-w-[1360px] mx-auto w-full px-4 sm:px-6 md:px-10 mt-3 flex items-center justify-between meta-label text-muted">
           <span>Scroll to stack plates</span>
           <span>{plates[activeIdx]?.title}</span>
         </div>

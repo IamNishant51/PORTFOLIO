@@ -26,7 +26,7 @@ export function PlateFrame({
         </div>
       </div>
       {caption && (
-        <figcaption className="w-full meta-label text-muted text-[0.6875rem] tracking-[0.16em] leading-normal break-words sm:break-normal">
+        <figcaption className="w-full meta-label text-muted leading-normal break-words sm:break-normal">
           {caption}
         </figcaption>
       )}

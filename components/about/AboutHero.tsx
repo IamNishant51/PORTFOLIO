@@ -37,7 +37,7 @@ export function AboutHero() {
 
   return (
     <section className="relative w-full min-h-[100svh] flex flex-col justify-center pt-28 sm:pt-32 pb-14 sm:pb-16 bg-paper overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-10">
+      <div className="max-w-[1440px] mx-auto w-full px-6 md:px-12 flex flex-col gap-10">
         {/* Clean Floating Breadcrumb Row (Zero Divider Line) */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SpecularButton
@@ -59,15 +59,13 @@ export function AboutHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="flex flex-col gap-5">
-              <Reveal>
-                <h1 className="display-mega text-ink leading-[0.9]">
-                  The mind behind
-                  <br />
-                  the <em className="font-serif">machine.</em>
-                </h1>
+              <Reveal as="h1" mode="lines" className="display-mega text-ink">
+                The mind behind
+                <br />
+                the <em>machine.</em>
               </Reveal>
               <Reveal delay={0.08}>
-                <p className="body-editorial text-body text-lg sm:text-xl max-w-[46ch]">
+                <p className="body-editorial text-lg sm:text-xl max-w-[46ch]">
                   {aboutData.bioLead}
                 </p>
               </Reveal>

@@ -171,7 +171,7 @@ const VARIANTS = {
   dark: {
     tint: 'var(--color-ink)',
     tintOpacity: 1,
-    textColor: 'var(--color-on-ink)',
+    textColor: 'var(--color-paper)',
     lineColor: 'var(--color-paper)',
     baseColor: 'var(--color-ink-soft)'
   },
