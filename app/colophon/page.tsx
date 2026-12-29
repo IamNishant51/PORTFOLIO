@@ -65,7 +65,7 @@ export default function ColophonPage() {
         <section aria-label="Typography" className="border-t border-hairline divide-y divide-hairline">
           <div className="py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
             <h2 className="md:col-span-8 display-mega text-ink">
-              Barlow <em>Condensed</em>
+              Barlow <em className="block sm:inline">Condensed</em>
             </h2>
             <p className="md:col-span-4 body-sm">
               Every headline and numeral. Heavy upright for the statement, light italic for the

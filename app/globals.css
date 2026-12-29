@@ -290,6 +290,27 @@ body {
 }
 
 /* Editorial condensed display & crisp sans hierarchy: Barlow Condensed + Geist + Geist Mono */
+/* next/font sizes its stand-in for regular weight only. Bold and italic ones keep headings on the
+   same lines while Barlow Condensed loads, so nothing below them jumps. */
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 75.5%;
+  ascent-override: 132.45%;
+  descent-override: 26.49%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Barlow Condensed Fallback";
+  font-style: italic;
+  src: local("Arial Italic"), local("Arial-ItalicMT");
+  size-adjust: 74%;
+  ascent-override: 135.14%;
+  descent-override: 27.03%;
+  line-gap-override: 0%;
+}
+
 .display-mega {
   font-family: var(--font-display);
   font-size: clamp(3.5rem, 8.8vw, 8.5rem);
@@ -474,7 +495,7 @@ em, .italic {
   animation: eq-bar 680ms var(--ease-smooth) infinite;
 }
 
-/* Page transition: five strips, each a 20% slice of one viewport-sized plate */
+/* Page transition: a painted doorway per section, flowers in the near corners, petals and doves in flight */
 .page-cut {
   position: fixed;
   top: 0;
@@ -486,54 +507,143 @@ em, .italic {
   visibility: hidden;
   contain: strict;
   user-select: none;
-  --room: var(--color-sky-pale);
 }
-.page-cut[data-room="projects"] { --room: var(--color-sand); }
-.page-cut[data-room="about"] { --room: var(--color-sage); }
-.page-cut[data-room="work"] { --room: var(--color-sky); }
-.page-cut[data-room="colophon"] { --room: var(--color-rose); }
+/* Artwork was not ready in time: a plain paper fade instead */
+.page-cut[data-plain] {
+  background: var(--color-paper-deep);
+}
+.page-cut[data-plain] > * {
+  visibility: hidden;
+}
 
-/* 200vw strip: 40vw ink edge, 120vw room colour, 40vw ink edge */
-.page-cut__band {
+/* Square painting, tall enough to show the lintel; --l --t --w --h place its opening */
+.page-cut__scene {
+  --s: max(104lvh, 72vw);
+  --name: var(--color-ink);
   position: absolute;
-  top: calc(var(--i) * 20lvh);
-  left: -50vw;
-  width: 200vw;
-  height: calc(20lvh + 1px);
-  overflow: hidden;
-  background: linear-gradient(90deg, var(--color-ink) 20%, var(--room) 20% 80%, var(--color-ink) 80%);
+  top: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  display: none;
+  will-change: transform;
 }
-.page-cut__band:nth-child(1) { --i: 0; }
-.page-cut__band:nth-child(2) { --i: 1; }
-.page-cut__band:nth-child(3) { --i: 2; }
-.page-cut__band:nth-child(4) { --i: 3; }
-.page-cut__band:nth-child(5) { --i: 4; }
+.page-cut__scene[data-active] { display: block; }
+.page-cut__scene[data-room="home"] { --l: 33.5%; --t: 34.85%; --w: 33%; --h: 56.55%; }
+.page-cut__scene[data-room="projects"] { --l: 33.9%; --t: 30.2%; --w: 32.2%; --h: 60.2%; --name: var(--color-paper); }
+.page-cut__scene[data-room="about"] { --l: 33.45%; --t: 34.9%; --w: 33.05%; --h: 56.5%; }
+.page-cut__scene[data-room="work"] { --l: 33.7%; --t: 34.95%; --w: 32.65%; --h: 55.85%; --name: var(--color-paper); }
+.page-cut__scene[data-room="colophon"] { --l: 34.05%; --t: 35.5%; --w: 31.95%; --h: 58.85%; }
 
-.page-cut__plate {
+.page-cut__wall {
   position: absolute;
-  top: calc(var(--i) * -20lvh);
-  left: 50vw;
-  width: 100vw;
-  height: 100lvh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
+  inset: 0;
 }
-.page-cut__name,
-.page-cut__type {
+.page-cut__wall img,
+.page-cut__face img,
+.page-cut__corner img {
   display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.page-cut__wall--left { transform: translateX(calc(-100% + 1px)) scaleX(-1); }
+.page-cut__wall--right { transform: translateX(calc(100% - 1px)) scaleX(-1); }
+@media (orientation: portrait) {
+  .page-cut__wall--left,
+  .page-cut__wall--right { display: none; }
+}
+
+.page-cut__doorway {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  perspective: calc(var(--s) * 1);
+}
+.page-cut__leaf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.page-cut__leaf:last-child {
+  inset: 0 0 0 50%;
+  transform-origin: 100% 50%;
+}
+.page-cut__face {
+  position: absolute;
+  inset: 0 -100% 0 0;
+}
+.page-cut__leaf:last-child .page-cut__face { inset: 0 0 0 -100%; }
+.page-cut__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  opacity: 0;
 }
 .page-cut__type {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  translate: -50% -50%;
   font-family: var(--font-display);
   font-size: var(--fit, 100px);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-  color: var(--color-ink);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: pre;
+  color: var(--name);
 }
-@media (orientation: portrait) {
-  .page-cut__type { rotate: -90deg; }
+
+.page-cut__corner {
+  position: absolute;
+  width: min(56vw, 46lvh);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.page-cut__corner:nth-child(1 of .page-cut__corner) { top: -2vmin; left: -2vmin; }
+.page-cut__corner:nth-child(2 of .page-cut__corner) { top: -2vmin; right: -2vmin; }
+.page-cut__corner:nth-child(3 of .page-cut__corner) { bottom: -2vmin; left: -2vmin; }
+.page-cut__corner:nth-child(4 of .page-cut__corner) { bottom: -2vmin; right: -2vmin; }
+.page-cut__corner:nth-child(2 of .page-cut__corner) img { scale: -1 1; }
+.page-cut__corner:nth-child(3 of .page-cut__corner) img { scale: 1 -1; }
+.page-cut__corner:nth-child(4 of .page-cut__corner) img { scale: -1 -1; }
+
+/* 4 x 4 sheet: two rows of petals, one of leaves, one of doves */
+.page-cut__flyer {
+  --size: clamp(6rem, 12vmax, 12rem);
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  will-change: transform;
+}
+.page-cut__petal,
+.page-cut__dove {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("/assets/10-transitions/petals-sheet.webp") calc(var(--col) * 100% / 3) calc(var(--row) * 100% / 3) / 400% 400%;
+}
+.page-cut__flyer:nth-child(4n) { --col: 0; }
+.page-cut__flyer:nth-child(4n + 1) { --col: 1; }
+.page-cut__flyer:nth-child(4n + 2) { --col: 2; }
+.page-cut__flyer:nth-child(4n + 3) { --col: 3; }
+.page-cut__flyer:nth-child(3n) { --row: 0; }
+.page-cut__flyer:nth-child(3n + 1) { --row: 1; }
+.page-cut__flyer:nth-child(3n + 2) { --row: 2; }
+/* Two frames of the same bird, wings up and wings down */
+.page-cut .page-cut__dove { --row: 3; --col: 0; }
+.page-cut[data-flying] .page-cut__dove { animation: dove-flap 0.26s steps(1) infinite; }
+@keyframes dove-flap {
+  50% { background-position: 66.667% 100%; }
 }
 
 /* Preloader visibility gate (stays hidden when JS is disabled) */
